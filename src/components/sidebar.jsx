@@ -1,20 +1,9 @@
 import { NavLink, Link } from 'react-router-dom';
-import {
-  LayoutDashboard,
-  CalendarDays,
-  Ticket,
-  User,
-  Info,
-  CirclePlus,
-  Users,
-  ClipboardList,
-  LogOut,
-  LogIn,
-  UserPlus,
-  FlaskConical,
-} from 'lucide-react';
+import { useDispatch, useSelector } from 'react-redux';
+import { LayoutDashboard, CalendarDays, Ticket, User, Info, CirclePlus, Users, ClipboardList, LogOut, LogIn, UserPlus, FlaskConical } from 'lucide-react';
 
 import logo from '../assets/logo-mark.png';
+import { deconnecter } from '../store/public/public_ac';
 import './sidebar.css';
 
 const links = {
@@ -25,31 +14,33 @@ const links = {
     { path: '/creer-un-compte', label: 'Créer un compte', Icon: UserPlus },
   ],
   participant: [
-    { path: '/participant/tableau-de-bord', label: 'Tableau de bord', Icon: LayoutDashboard },
+    { path: '/participant/dashboard', label: 'Tableau de bord', Icon: LayoutDashboard },
     { path: '/evenements', label: 'Événements', Icon: CalendarDays },
     { path: '/participant/reservations', label: 'Mes réservations', Icon: Ticket },
     { path: '/participant/profil', label: 'Profil', Icon: User },
     { path: '/a-propos', label: 'À propos', Icon: Info },
   ],
   organisateur: [
-    { path: '/organisateur/tableau-de-bord', label: 'Tableau de bord', Icon: LayoutDashboard },
+    { path: '/organisateur/dashboard', label: 'Tableau de bord', Icon: LayoutDashboard },
     { path: '/organisateur/evenements', label: 'Mes événements', Icon: CalendarDays },
     { path: '/organisateur/evenements/nouveau', label: 'Créer un événement', Icon: CirclePlus },
     { path: '/organisateur/profil', label: 'Profil', Icon: User },
     { path: '/a-propos', label: 'À propos', Icon: Info },
   ],
   administrateur: [
-    { path: '/admin/tableau-de-bord', label: 'Tableau de bord', Icon: LayoutDashboard },
-    { path: '/admin/utilisateurs', label: 'Utilisateurs', Icon: Users },
+    { path: '/administrateur/dashboard', label: 'Tableau de bord', Icon: LayoutDashboard },
+    { path: '/administrateur/utilisateurs', label: 'Utilisateurs', Icon: Users },
     { path: '/evenements', label: 'Événements', Icon: CalendarDays },
-    { path: '/admin/gestion/paiements', label: 'Gestion', Icon: ClipboardList },
-    { path: '/admin/profil', label: 'Profil', Icon: User },
+    { path: '/administrateur/gestion/paiements', label: 'Gestion', Icon: ClipboardList },
+    { path: '/administrateur/profil', label: 'Profil', Icon: User },
     { path: '/a-propos', label: 'À propos', Icon: Info },
   ],
 };
 
-export default function Sidebar(props) {
-  const role = props.role || 'visiteur';
+export default function Sidebar() {
+  const dispatch = useDispatch();
+  const utilisateur = useSelector((state) => state.public.utilisateur);
+  const role = utilisateur ? utilisateur.role : 'visiteur';
 
   return (
     <nav className="sidebar">
@@ -70,13 +61,13 @@ export default function Sidebar(props) {
         </NavLink>
       ))}
 
-      <Link to="/test" className="sidebar_item sidebar_bottom">
+      <NavLink to="/test" className="sidebar_item sidebar_bottom">
         <FlaskConical size={22} strokeWidth={1.7} />
         <span className="sidebar_label">Components</span>
-      </Link>
-      
-      {props.role && (
-        <Link to="/connexion" className="sidebar_item">
+      </NavLink>
+
+      {utilisateur && (
+        <Link to="/connexion" className="sidebar_item" onClick={() => dispatch(deconnecter())}>
           <LogOut size={22} strokeWidth={1.7} />
           <span className="sidebar_label">Se déconnecter</span>
         </Link>

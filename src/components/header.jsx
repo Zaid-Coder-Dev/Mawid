@@ -1,95 +1,58 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
-import { setEventSearch } from '../store/evenementActions'; // Ajustez le chemin
-import './header.css';
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { SearchInput } from "../components/inputs";
+import { rechercher } from "../store/public/public_ac";
+import "./header.css";
 
-const USERS = {
-  participant: { initials: 'PA', name: 'Participant' },
-  organisateur: { initials: 'OR', name: 'Organisateur' },
-  administrateur: { initials: 'AD', name: 'Administrateur' },
-  visiteur: { initials: 'VI', name: 'Visiteur' },
-};
+const pagesAvecRecherche = [
+  "/",
+  "/evenements",
+  "/organisateur/evenements",
+  "/administrateur/evenements",
+  "/administrateur/utilisateurs",
+];
 
-export default function Header(props) {
-  const user = USERS[props.role || 'visiteur'];
+export default function Header() {
   const dispatch = useDispatch();
-  const navigate = useNavigate();
-  
-  // On récupère la recherche et les événements depuis Redux
-  const { search, evenements } = useSelector((state) => state.evenements || {});
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const dropdownRef = useRef(null);
+  const location = useLocation();
+  const utilisateur = useSelector((state) => state.public.utilisateur);
+  const recherche = useSelector((state) => state.public.recherche);
+  const resultats = useSelector((state) => state.public.resultats);
 
-  // Filtrer les événements selon la recherche
-  const filteredEvents = search.trim().length > 0
-    ? evenements?.filter(evt => 
-        evt.titre.toLowerCase().includes(search.toLowerCase()) ||
-        evt.ville.toLowerCase().includes(search.toLowerCase())
-      ).slice(0, 5) // On affiche max 5 résultats
-    : [];
+  const masquer = pagesAvecRecherche.includes(location.pathname);
 
-  const handleSearchChange = (e) => {
-    const value = e.target.value;
-    dispatch(setEventSearch(value));
-    setIsDropdownOpen(true);
-  };
-
-  const handleEventClick = (id) => {
-    setIsDropdownOpen(false);
-    dispatch(setEventSearch('')); // On vide la recherche après le clic
-    navigate(`/organisateur/evenements/${id}`); // Redirection
-  };
-
-  // Fermer le menu si on clique ailleurs
   useEffect(() => {
-    function handleClickOutside(event) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        setIsDropdownOpen(false);
-      }
+    if (location.pathname !== "/evenements") {
+      dispatch(rechercher(""));
     }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  }, [location.pathname, dispatch]);
 
   return (
     <header className="header">
-      <div className="header_search-container" ref={dropdownRef} style={{ position: 'relative' }}>
-        <input
-          className="header_search"
-          type="search"
-          placeholder="Rechercher un événement…"
-          value={search}
-          onChange={handleSearchChange}
-          onFocus={() => setIsDropdownOpen(true)}
-        />
-        
-        {/* Liste déroulante des résultats */}
-        {isDropdownOpen && filteredEvents.length > 0 && (
-          <ul className="header_search-dropdown">
-            {filteredEvents.map(evt => (
-              <li key={evt.id} onClick={() => handleEventClick(evt.id)}>
-                <div style={{ fontWeight: 600 }}>{evt.titre}</div>
-                <div style={{ fontSize: '11px', color: '#8a8694' }}>
-                  {evt.ville} · {new Date(evt.dateDebut).toLocaleDateString('fr-FR')}
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
+      {!masquer && (
+        <div className="header_search_box">
+          <SearchInput
+            placeholder="Rechercher un événement…"
+            value={recherche}
+            onChange={(e) => dispatch(rechercher(e.target.value))}
+            emptyText="Aucun événement trouvé"
+            options={resultats.slice(0, 5).map((ev) => ({
+              id: ev.id,
+              title: ev.titre,
+              detail: ev.ville,
+              to: `/evenements/${ev.id}`,
+            }))}
+          />
+        </div>
+      )}
 
-        {/* Message si aucun résultat */}
-        {isDropdownOpen && search.trim().length > 0 && filteredEvents.length === 0 && (
-          <ul className="header_search-dropdown">
-            <li style={{ color: '#8a8694', cursor: 'default' }}>Aucun événement trouvé.</li>
-          </ul>
-        )}
-      </div>
-
-      <div className="header_user">
-        <span className="header_avatar">{user.initials}</span>
-        {user.name}
-      </div>
+      {utilisateur && (
+        <div className="header_user">
+          <span className="header_avatar">{utilisateur.prenom[0] + utilisateur.nom[0]}</span>
+          {utilisateur.prenom + " " + utilisateur.nom}
+        </div>
+      )}
     </header>
   );
 }

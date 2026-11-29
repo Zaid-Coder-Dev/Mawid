@@ -13,7 +13,8 @@ export function Popup(props) {
         {props.textArea && <TextArea label={props.textAreaLabel} value={props.textAreaValue} onChange={props.onTextAreaChange} />}
 
         <div className="dialog_actions">
-          <SecondaryButton text="Annuler" onClick={props.onCancel} />
+          {/* annuler button deja existe, n'ajoute aucun */}
+          {props.onCancel && <SecondaryButton text="Annuler" onClick={props.onCancel} />} 
           {props.tone === 'danger' ? (
             <DangerButton text={props.confirmLabel} onClick={props.onConfirm} />
           ) : (

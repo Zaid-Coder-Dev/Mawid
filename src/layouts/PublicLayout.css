@@ -1,0 +1,134 @@
+.public_layout {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.public_nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 56px;
+}
+
+.public_logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.public_logo img {
+  width: 32px;
+  height: 32px;
+}
+
+.public_links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-size: 15px;
+}
+
+.public_links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.public_split {
+  display: flex;
+  border: 1px solid var(--indigo);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.public_split button {
+  border: none;
+  padding: 12px 22px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.public_split_left {
+  background: var(--white);
+  color: var(--indigo);
+}
+
+.public_split_left:hover {
+  background: var(--indigo-50);
+}
+
+.public_split_right {
+  background: var(--indigo);
+  color: var(--white);
+}
+
+.public_split_right:hover {
+  background: var(--indigo-deep);
+}
+
+
+/* Tablet */
+@media (max-width: 768px) {
+  .public_nav {
+    padding: 20px 28px;
+  }
+
+  .public_links {
+    gap: 18px;
+  }
+
+  .public_split button {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+}
+
+/* Phone */
+@media (max-width: 550px) {
+  .public_nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 18px 20px;
+  }
+
+  .public_links {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 14px;
+  }
+
+  .public_split {
+    width: 100%;
+  }
+
+  .public_split button {
+    flex: 1;
+    padding: 11px 10px;
+    font-size: 13px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 360px) {
+  .public_nav {
+    padding: 16px;
+  }
+
+  .public_links {
+    gap: 12px;
+  }
+
+  .public_split button {
+    padding: 10px 6px;
+    font-size: 12px;
+  }
+}

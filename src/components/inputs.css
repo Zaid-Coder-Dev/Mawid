@@ -33,6 +33,51 @@ textarea.input {
   border-radius: 999px;
 }
 
+.search_box {
+  position: relative;
+}
+
+.search_options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 6px;
+  padding: 6px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  z-index: 10;
+}
+
+.search_option {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.search_option:hover {
+  background: var(--indigo-50);
+}
+
+.search_option_title {
+  color: var(--ink);
+}
+
+.search_option_detail {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.search_options_empty {
+  margin: 0;
+  padding: 10px 12px;
+  color: var(--muted);
+}
+
 .input_select {
   appearance: none;
   padding-right: 40px;

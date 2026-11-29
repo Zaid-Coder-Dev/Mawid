@@ -357,3 +357,8 @@
     font-size: 10px;
   }
 }
+
+.demo_event_card {
+  width: 100%;
+  max-width: 380px;
+}

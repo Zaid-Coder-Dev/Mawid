@@ -1,4 +1,6 @@
 import './inputs.css';
+import { Link } from "react-router-dom";
+
 
 export function TextInput(props) {
   return (
@@ -54,17 +56,33 @@ export function TimeInput(props) {
   );
 }
 
-export function SearchInput(props) {
-  return (
-    <input
-      className="input input_search"
-      type="search"
-      placeholder={props.placeholder}
-      value={props.value}
-      onChange={props.onChange}
-    />
-  );
-}
+
+  export function SearchInput(props) {
+    return (
+      <div className="search_box">
+        <input
+          className="input input_search"
+          type="search"
+          placeholder={props.placeholder}
+          value={props.value}
+          onChange={props.onChange}
+        />
+        {props.options && props.value !== "" && (
+          <div className="search_options">
+            {props.options.length === 0 && (
+              <p className="search_options_empty">{props.emptyText}</p>
+            )}
+            {props.options.map((option) => (
+              <Link key={option.id} to={option.to} className="search_option">
+                <span className="search_option_title">{option.title}</span>
+                <span className="search_option_detail">{option.detail}</span>
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  }
 
 export function TextArea(props) {
   return (

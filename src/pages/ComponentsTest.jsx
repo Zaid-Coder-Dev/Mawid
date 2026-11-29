@@ -24,7 +24,7 @@ import {
   Segmented,
 } from "../components/inputs";
 import PageTitle from "../components/titles";
-import Card from "../components/cards";
+import {Card , EventCard} from "../components/cards";
 import {
   StatusTag,
   Chip,
@@ -266,8 +266,39 @@ export default function ComponentsTest() {
                 <p>Amine Berrada</p>
               </Card>
             </Demo>
+            <Demo
+              name="EventCard"
+              example={`<EventCard event={event} />`}
+              params={[
+                {
+                  name: "event",
+                  required: true,
+                  description: "Objet contenant les informations de l'événement.",
+                  options: [
+                    "{ id, dateDebut, categorie, titre, ville, inscrits, capacite, prix }",
+                  ],
+                },
+              ]}
+            >
+              <div className="demo_event_card">
+                <EventCard
+                  event={{
+                    id: 1,
+                    dateDebut: "2026-12-15",
+                    categorie: "Conférence",
+                    titre: "Innovation et entrepreneuriat",
+                    ville: "Rabat",
+                    inscrits: 36,
+                    capacite: 50,
+                    prix: 0,
+                  }}
+                />
+              </div>
+            </Demo>
           </div>
+          
         </section>
+        
 
         <section className="demo_section">
           <h2>Boutons</h2>

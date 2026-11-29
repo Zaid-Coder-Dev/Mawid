@@ -146,7 +146,8 @@
       "image": "/images/evenements/atelier.svg",
       "statut": "publie",
       "validationManuelle": false,
-      "organisateurId": 8
+      "organisateurId": 8,
+      "inscrits": 2
     },
     {
       "id": 2,
@@ -162,7 +163,8 @@
       "image": "/images/evenements/conference.svg",
       "statut": "publie",
       "validationManuelle": false,
-      "organisateurId": 8
+      "organisateurId": 8,
+      "inscrits": 1
     },
     {
       "id": 3,
@@ -178,7 +180,8 @@
       "image": "/images/evenements/concert.svg",
       "statut": "complet",
       "validationManuelle": false,
-      "organisateurId": 6
+      "organisateurId": 6,
+      "inscrits": 4
     },
     {
       "id": 4,
@@ -194,7 +197,8 @@
       "image": "/images/evenements/salon.svg",
       "statut": "termine",
       "validationManuelle": false,
-      "organisateurId": 8
+      "organisateurId": 8,
+      "inscrits": 3
     },
     {
       "id": 5,
@@ -210,7 +214,8 @@
       "image": "/images/evenements/sport.svg",
       "statut": "encours",
       "validationManuelle": false,
-      "organisateurId": 6
+      "organisateurId": 6,
+      "inscrits": 2
     },
     {
       "id": 6,
@@ -226,7 +231,8 @@
       "image": "/images/evenements/formation.svg",
       "statut": "complet",
       "validationManuelle": false,
-      "organisateurId": 8
+      "organisateurId": 8,
+      "inscrits": 3
     },
     {
       "id": 7,
@@ -242,7 +248,8 @@
       "image": "/images/evenements/atelier.svg",
       "statut": "publie",
       "validationManuelle": true,
-      "organisateurId": 6
+      "organisateurId": 6,
+      "inscrits": 0
     },
     {
       "id": 8,
@@ -258,7 +265,8 @@
       "image": "/images/evenements/atelier.svg",
       "statut": "publie",
       "validationManuelle": false,
-      "organisateurId": 6
+      "organisateurId": 6,
+      "inscrits": 0
     },
     {
       "id": 9,
@@ -274,7 +282,8 @@
       "image": "/images/evenements/atelier.svg",
       "statut": "termine",
       "validationManuelle": false,
-      "organisateurId": 8
+      "organisateurId": 8,
+      "inscrits": 3
     },
     {
       "id": 10,
@@ -290,7 +299,8 @@
       "image": "/images/evenements/concert.svg",
       "statut": "annule",
       "validationManuelle": false,
-      "organisateurId": 6
+      "organisateurId": 6,
+      "inscrits": 0
     },
     {
       "id": 11,
@@ -306,7 +316,8 @@
       "image": "/images/evenements/conference.svg",
       "statut": "brouillon",
       "validationManuelle": false,
-      "organisateurId": 8
+      "organisateurId": 8,
+      "inscrits": 0
     }
   ],
   "intervenants": [

@@ -11,3 +11,90 @@
   font-weight: 600;
   color: var(--ink);
 }
+
+.event_card {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 0.2s ease-out;
+}
+
+.event_card:hover {
+  transform: translateY(-4px);
+}
+
+.event_card_top {
+  position: relative;
+  height: 150px;
+  box-sizing: border-box;
+  padding: 18px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.event_card_top::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, var(--glass), transparent 85%);
+  opacity: 0.7;
+  backdrop-filter: blur(3px);
+}
+
+.event_card_top > * {
+  position: relative;
+}
+
+.event_card_row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  align-self: stretch;
+}
+
+.event_card_conference { --glass: var(--indigo); }
+.event_card_concert { --glass: var(--coral); }
+.event_card_atelier { --glass: var(--cat-atelier); }
+.event_card_formation { --glass: var(--cat-formation); }
+.event_card_salon { --glass: var(--cat-salon); }
+.event_card_sport { --glass: var(--cat-sport); }
+
+.event_card_body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.event_card_title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.event_card_place {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.event_card_bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.event_card_price {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.event_card_left {
+  font-size: 13px;
+  color: var(--muted);
+}

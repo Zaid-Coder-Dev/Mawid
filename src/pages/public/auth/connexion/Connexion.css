@@ -1,0 +1,67 @@
+.connexion_page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.connexion_form_side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.connexion_box {
+  width: 100%;
+  max-width: 400px;
+}
+
+.connexion_box h1 {
+  font-family: "Fraunces", serif;
+  font-size: 32px;
+  color: var(--ink);
+  margin: 0 0 8px;
+}
+
+.connexion_sub {
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+
+.connexion_form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.connexion_form button {
+  width: 100%;
+}
+
+.connexion_footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.connexion_footer a {
+  color: var(--indigo);
+}
+
+.connexion_art_side {
+  background: var(--indigo-50);
+}
+
+.connexion_forgot {
+  align-self: flex-end;
+  font-size: 14px;
+  color: var(--indigo);
+}
+
+.connexion_field_error {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--danger);
+}
