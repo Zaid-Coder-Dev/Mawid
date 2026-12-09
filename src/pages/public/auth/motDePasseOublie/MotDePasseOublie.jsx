@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { PrimaryButton } from "../../../../components/buttons";
 import { EmailInput } from "../../../../components/inputs";
-import { demanderReinitialisation } from "../../../../store/public/public_ac";
+import { demanderReinitialisation } from "../../../../store/slices/auth_slice";
 import "./MotDePasseOublie.css";
 
 export default function MotDePasseOublie() {
@@ -25,7 +25,7 @@ export default function MotDePasseOublie() {
     }
 
     const code = String(Math.floor(100000 + Math.random() * 900000));
-    dispatch(demanderReinitialisation(emailClean, code));
+    dispatch(demanderReinitialisation({ email: emailClean, code: code }));
     navigate("/lien-envoye");
   }
 

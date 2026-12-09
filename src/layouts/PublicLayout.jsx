@@ -15,7 +15,6 @@ function PublicLayout(props) {
         <div className="public_links">
           <Link to="/">Accueil</Link>
           <Link to="/evenements">Événements</Link>
-          <Link to="/inscription">Organiser</Link>
           <div className="public_split">
             <button className="public_split_left" onClick={() => navigate("/connexion")}>
               Connexion

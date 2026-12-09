@@ -1,9 +1,14 @@
 import PublicLayout from "../../../layouts/PublicLayout";
+import Hero from "./components/Hero";
+import ProchainsEvenements from "./components/ProchainsEvenements";
 
-export default function Accueil() {
+function Accueil() {
   return (
     <PublicLayout>
-      <h1>Accueil</h1>
+      <Hero />
+      <ProchainsEvenements />
     </PublicLayout>
   );
 }
+
+export default Accueil;

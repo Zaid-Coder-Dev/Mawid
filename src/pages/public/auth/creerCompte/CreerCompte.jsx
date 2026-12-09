@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { PrimaryButton } from "../../../../components/buttons";
 import { TextInput, EmailInput, PasswordInput, Radio } from "../../../../components/inputs";
-import { ajouterUtilisateur, connecter } from "../../../../store/public/public_ac";
+import { ajouterUtilisateur, connecter } from "../../../../store/slices/auth_slice";
 import "./CreerCompte.css";
 
 export default function CreerCompte() {
@@ -18,7 +18,7 @@ export default function CreerCompte() {
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const utilisateurs = useSelector((state) => state.public.utilisateurs);
+  const utilisateurs = useSelector((state) => state.auth.utilisateurs);
 
   function handleform(e) {
     e.preventDefault();

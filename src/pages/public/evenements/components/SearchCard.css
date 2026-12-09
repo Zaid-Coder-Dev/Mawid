@@ -1,0 +1,31 @@
+.search_card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+
+.search_row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.search_row_end {
+  align-items: flex-end;
+}
+
+.search_grow {
+  flex: 1;
+}
+
+@media (max-width: 640px) {
+  .search_row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { SearchInput } from "../components/inputs";
-import { rechercher } from "../store/public/public_ac";
+import { rechercher, filtrerEvenements } from "../store/slices/filtres_slice";
 import "./header.css";
 
 const pagesAvecRecherche = [
@@ -16,9 +16,10 @@ const pagesAvecRecherche = [
 export default function Header() {
   const dispatch = useDispatch();
   const location = useLocation();
-  const utilisateur = useSelector((state) => state.public.utilisateur);
-  const recherche = useSelector((state) => state.public.recherche);
-  const resultats = useSelector((state) => state.public.resultats);
+  const utilisateur = useSelector((state) => state.auth.utilisateur);
+  const filtres = useSelector((state) => state.filtres);
+  const evenements = useSelector((state) => state.evenements);
+  const resultats = filtrerEvenements(evenements, { recherche: filtres.recherche, categorie: "Tous", ville: "", gratuits: false });
 
   const masquer = pagesAvecRecherche.includes(location.pathname);
 
@@ -34,7 +35,7 @@ export default function Header() {
         <div className="header_search_box">
           <SearchInput
             placeholder="Rechercher un événement…"
-            value={recherche}
+            value={filtres.recherche}
             onChange={(e) => dispatch(rechercher(e.target.value))}
             emptyText="Aucun événement trouvé"
             options={resultats.slice(0, 5).map((ev) => ({

@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { PrimaryButton, SecondaryButton } from "../../../../components/buttons";
 import { TextInput } from "../../../../components/inputs";
 import { Popup } from "../../../../components/popups";
-import { verifierCode } from "../../../../store/public/public_ac";
+import { verifierCode } from "../../../../store/slices/auth_slice";
 import "./LienEnvoye.css";
 
 export default function LienEnvoye() {
@@ -14,8 +14,8 @@ export default function LienEnvoye() {
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const utilisateurs = useSelector((state) => state.public.utilisateurs);
-  const reinitialisation = useSelector((state) => state.public.reinitialisation);
+  const utilisateurs = useSelector((state) => state.auth.utilisateurs);
+  const reinitialisation = useSelector((state) => state.auth.reinitialisation);
 
   function handleform(e) {
     e.preventDefault();

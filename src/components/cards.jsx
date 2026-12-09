@@ -1,18 +1,9 @@
 import { Link } from "react-router-dom";
 import { Chip, DateBadge, StatusTag } from "./tags";
 import { ProgressBar } from "./Diagram";
+import { categories } from "../data/lists";
 import "./cards.css";
 
-const images = {
-  "Conférence": "conference",
-  "Concert": "concert",
-  "Atelier": "atelier",
-  "Formation": "formation",
-  "Salon": "salon",
-  "Sport": "sport",
-};
-
-// white card that exists in the background , a white div that you fill it with content
 export function Card(props) {
   return (
     <section className="card">
@@ -23,7 +14,7 @@ export function Card(props) {
 }
 
 export function EventCard(props) {
-  const file = images[props.event.categorie];
+  const categorie = categories.find((item) => item.value === props.event.categorie);
   const date = new Date(props.event.dateDebut);
   const day = date.getDate();
   const month = date.toLocaleDateString("fr-FR", { month: "short" });
@@ -33,8 +24,8 @@ export function EventCard(props) {
   return (
     <Link to={"/evenements/" + props.event.id} className="card event_card">
       <div
-        className={"event_card_top event_card_" + file}
-        style={{ backgroundImage: "url(" + process.env.PUBLIC_URL + "/images/covers/" + file + ".svg)" }}
+        className="event_card_top"
+        style={{ "--glass": categorie.couleur, backgroundImage: "url(" + process.env.PUBLIC_URL + categorie.image + ")" }}
       >
         <div className="event_card_row">
           <Chip text={props.event.categorie} />

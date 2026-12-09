@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Poppins:wght@400;500;600&display=swap');
 
 :root {
   --bg: #FAF7F2;
@@ -16,6 +16,8 @@
 --cat-formation: #1D4F91;
 --cat-salon: #343B4F;
 --cat-sport: #3C6A2A;
+
+
 }
 
 body {

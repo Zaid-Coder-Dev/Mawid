@@ -1,4 +1,9 @@
 .footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
   padding: 16px 48px;
   border-top: 1px solid var(--line);
   font-size: 12px;
@@ -7,4 +12,18 @@
 
 .footer p {
   margin: 0;
+}
+
+.footer_links {
+  display: flex;
+  gap: 20px;
+}
+
+.footer_links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.footer_links a:hover {
+  color: var(--ink);
 }

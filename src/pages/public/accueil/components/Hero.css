@@ -1,0 +1,132 @@
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 540px;
+}
+
+.hero_left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 40px 56px 72px;
+}
+
+.hero_title {
+  margin: 0;
+  max-width: 470px;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 64px;
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.hero_text {
+  margin: 0;
+  max-width: 420px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.hero_search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 430px;
+  padding: 8px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.hero_select {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--muted);
+  background: none;
+  border: 0;
+}
+
+.hero_search_button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  color: var(--white);
+  background: var(--indigo);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.hero_link {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--indigo);
+  text-decoration: none;
+}
+
+.hero_right {
+  position: relative;
+  overflow: hidden;
+  background: var(--indigo-deep);
+}
+
+.hero_circle {
+  position: absolute;
+  right: -130px;
+  bottom: -150px;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: var(--indigo);
+}
+
+.hero_ring {
+  position: absolute;
+  right: 70px;
+  top: 48px;
+  box-sizing: border-box;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 6px solid var(--coral);
+}
+
+.hero_card {
+  position: absolute;
+  top: 36px;
+  left: calc(50% - 170px);
+  width: 380px;
+  transform: rotate(-2.5deg);
+  filter: drop-shadow(0 24px 40px color-mix(in srgb, var(--indigo-deep) 35%, transparent));
+}
+
+@media (max-width: 1000px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .hero_left {
+    padding: 24px 20px 48px;
+  }
+
+  .hero_title {
+    font-size: clamp(34px, 8vw, 52px);
+  }
+
+  .hero_right,
+  .hero_card {
+    display: none;
+  }
+}

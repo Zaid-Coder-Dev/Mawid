@@ -30,3 +30,30 @@
   opacity: 0.4;
   cursor: default;
 }
+
+
+/* filter */
+
+.filter_pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter_pill {
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--pill, var(--ink));
+  background: var(--white);
+  border: 1px solid var(--pill, var(--line));
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.filter_pill_active {
+  color: var(--white);
+  background: var(--pill, var(--indigo));
+  border-color: var(--pill, var(--indigo));
+}
+

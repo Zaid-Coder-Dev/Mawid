@@ -1,9 +1,14 @@
-import { createStore } from 'redux';
-import rootReducer from './root_reducer';
+import { configureStore } from "@reduxjs/toolkit";
+import auth_reducer from "./slices/auth_slice";
+import evenements_reducer from "./slices/evenements_slice";
+import filtres_reducer from "./slices/filtres_slice";
 
-const store = createStore(
-  rootReducer,
-  window.__REDUX_DEVTOOLS_EXTENSION__ && window.__REDUX_DEVTOOLS_EXTENSION__()
-);
+const store = configureStore({
+  reducer: {
+    auth: auth_reducer,
+    evenements: evenements_reducer,
+    filtres: filtres_reducer,
+  },
+});
 
 export default store;

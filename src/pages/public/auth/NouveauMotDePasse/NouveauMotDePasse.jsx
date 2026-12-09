@@ -3,18 +3,18 @@ import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { PrimaryButton } from "../../../../components/buttons";
 import { PasswordInput } from "../../../../components/inputs";
-import { changerMotDePasse , connecter } from "../../../../store/public/public_ac";
+import { changerMotDePasse , connecter } from "../../../../store/slices/auth_slice";
 import "./NouveauMotDePasse.css";
 
 export default function NouveauMotDePasse() {
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [errors, setErrors] = useState({});
-  const utilisateurs = useSelector((state) => state.public.utilisateurs);
+  const utilisateurs = useSelector((state) => state.auth.utilisateurs);
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const reinitialisation = useSelector((state) => state.public.reinitialisation);
+  const reinitialisation = useSelector((state) => state.auth.reinitialisation);
 
   function handleform(e) {
     e.preventDefault();
@@ -26,7 +26,7 @@ export default function NouveauMotDePasse() {
     setErrors(newErrors);
     if (Object.keys(newErrors).length > 0) return;
 
-    dispatch(changerMotDePasse(reinitialisation.email, password));
+    dispatch(changerMotDePasse({ email: reinitialisation.email, motDePasse: password }));
 
     const user = utilisateurs.find((u) => u.email === reinitialisation.email);
 

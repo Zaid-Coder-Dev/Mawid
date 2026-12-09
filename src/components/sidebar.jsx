@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { LayoutDashboard, CalendarDays, Ticket, User, Info, CirclePlus, Users, ClipboardList, LogOut, LogIn, UserPlus, FlaskConical } from 'lucide-react';
 
 import logo from '../assets/logo-mark.png';
-import { deconnecter } from '../store/public/public_ac';
+import { deconnecter } from '../store/slices/auth_slice';
 import './sidebar.css';
 
 const links = {
@@ -39,7 +39,7 @@ const links = {
 
 export default function Sidebar() {
   const dispatch = useDispatch();
-  const utilisateur = useSelector((state) => state.public.utilisateur);
+  const utilisateur = useSelector((state) => state.auth.utilisateur);
   const role = utilisateur ? utilisateur.role : 'visiteur';
 
   return (

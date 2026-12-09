@@ -38,6 +38,11 @@
   text-decoration: none;
 }
 
+.public_links a:hover {
+  color: var(--ink);
+}
+
+
 .public_split {
   display: flex;
   border: 1px solid var(--indigo);

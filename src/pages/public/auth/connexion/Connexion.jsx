@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { connecter } from "../../../../store/public/public_ac";
+import { connecter } from "../../../../store/slices/auth_slice";
 
 import { PrimaryButton } from "../../../../components/buttons";
 import { EmailInput, PasswordInput } from "../../../../components/inputs";
@@ -14,7 +14,7 @@ import { Banner } from "../../../../components/messages";
 
 export default function Connexion() {
   const dispatch = useDispatch();
-  const utilisateurs = useSelector((state) => state.public.utilisateurs);
+  const utilisateurs = useSelector((state) => state.auth.utilisateurs);
   const [email,setEmail]=useState('');
   const [password,setPassword]=useState('');
   const [emailError, setEmailError] = useState("");

@@ -36,3 +36,22 @@ export function Pagination(props) {
     </div>
   );
 }
+export function FilterPills(props) {
+  return (
+    <div className="filter_pills">
+      {props.items.map(item => (
+        <button
+          key={item.value}
+          style={{ "--pill": item.couleur }}
+          className={
+            "filter_pill" +
+            (props.value === item.value ? " filter_pill_active" : "")
+          }
+          onClick={() => props.onChange(item.value)}
+        >
+          {item.label}
+        </button>
+      ))}
+    </div>
+  );
+}

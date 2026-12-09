@@ -1,9 +1,9 @@
 .evenements {
-  max-width: 1240px;
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 28px;
+  max-width: 1240px;
+  margin: 0 auto;
 }
 
 .evenements_public {
@@ -12,38 +12,19 @@
 
 .evenements_title {
   margin: 0;
-  font-size: 44px;
+  font-size: clamp(30px, 3.2vw, 40px);
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 
 .evenements_subtitle {
   margin: 8px 0 0;
-  font-size: 16px;
+  font-size: 15px;
   color: var(--muted);
 }
 
-.evenements_count {
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.evenements_grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 28px;
-  align-items: start;
-}
-
-
-
 @media (max-width: 640px) {
-
   .evenements_public {
-    padding: 16px 20px 32px;
-  }
-
-  .evenements_title {
-    font-size: 32px;
+    padding: 8px 20px 32px;
   }
 }
