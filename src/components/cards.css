@@ -100,3 +100,41 @@
   font-size: 12px;
   color: var(--muted);
 }
+
+.kpi_strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--line);
+}
+
+.kpi {
+  padding: 18px 20px;
+  background: var(--white);
+}
+
+.kpi_label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.kpi_link {
+  font-size: 18px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.kpi_value {
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.kpi_hint {
+  font-size: 12px;
+  color: var(--muted);
+}

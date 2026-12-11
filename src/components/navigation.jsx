@@ -1,4 +1,3 @@
-
 import "./navigation.css";
 
 export function Pagination(props) {
@@ -50,6 +49,23 @@ export function FilterPills(props) {
           onClick={() => props.onChange(item.value)}
         >
           {item.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function Tabs(props) {
+  return (
+    <div className="tabs">
+      {props.items.map(item => (
+        <button
+          key={item.value}
+          className={"tab" + (props.value === item.value ? " tab_active" : "")}
+          onClick={() => props.onChange(item.value)}
+        >
+          {item.label}
+          {item.count !== undefined ? " (" + item.count + ")" : ""}
         </button>
       ))}
     </div>

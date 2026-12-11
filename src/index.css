@@ -1,6 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Poppins:wght@400;500;600&display=swap');
 
 :root {
+  --code-tag: #0e7c86;
+  --code-attr: #d11a2a;
+  --code-value: #8b3a2b;
   --bg: #FAF7F2;
   --white: #FFFFFF;
   --ink: #1B1633;

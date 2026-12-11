@@ -57,3 +57,27 @@
   border-color: var(--pill, var(--indigo));
 }
 
+.tabs {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+}
+
+.tab {
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab_active {
+  border-bottom-color: var(--indigo);
+  color: var(--indigo);
+  font-weight: 600;
+}

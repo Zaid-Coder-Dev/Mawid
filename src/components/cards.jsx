@@ -56,3 +56,20 @@ export function EventCard(props) {
     </Link>
   );
 }
+
+export function KpiStrip(props) {
+  return (
+    <div className="kpi_strip">
+      {props.items.map(item => (
+        <div key={item.label} className="kpi">
+          <div className="kpi_label">
+            {item.label}
+            {item.to ? <Link className="kpi_link" to={item.to}>›</Link> : null}
+          </div>
+          <div className="kpi_value">{item.value}</div>
+          <div className="kpi_hint">{item.hint}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
