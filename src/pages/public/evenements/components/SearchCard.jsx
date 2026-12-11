@@ -1,17 +1,14 @@
-
 import { useSelector, useDispatch } from "react-redux";
-import { rechercher, filtrer } from "../../../../store/slices/filtres_slice";
-import { getVilles, categories } from "../../../../data/lists";
 import { SearchInput, Select, Checkbox } from "../../../../components/inputs";
 import { FilterPills } from "../../../../components/navigation";
+import { categories, getVilles } from "../../../../data/lists";
+import { rechercher, filtrer } from "../../../../store/slices/filtres_slice";
 import "./SearchCard.css";
 
 function SearchCard() {
   const dispatch = useDispatch();
-
   const filtres = useSelector(state => state.filtres);
   const evenements = useSelector(state => state.evenements);
-
   const villes = getVilles(evenements);
 
   const pills = [{ value: "Tous", label: "Tous" }];
@@ -34,7 +31,6 @@ function SearchCard() {
             onChange={event => dispatch(rechercher(event.target.value))}
           />
         </div>
-
         <Select
           label="Ville"
           options={options}
@@ -44,12 +40,7 @@ function SearchCard() {
       </div>
 
       <div className="search_row">
-        <FilterPills
-          items={pills}
-          value={filtres.categorie}
-          onChange={value => dispatch(filtrer({ categorie: value }))}
-        />
-
+        <FilterPills items={pills} value={filtres.categorie} onChange={value => dispatch(filtrer({ categorie: value }))} />
         <Checkbox
           label="Gratuits uniquement"
           checked={filtres.gratuits}

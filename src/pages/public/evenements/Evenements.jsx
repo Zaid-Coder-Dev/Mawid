@@ -1,14 +1,13 @@
 import { useSelector } from "react-redux";
 import AppShell from "../../../layouts/AppShell";
 import PublicLayout from "../../../layouts/PublicLayout";
-import PageTitle from "../../../components/titles";
 import SearchCard from "./components/SearchCard";
 import ListeEvenements from "./components/ListeEvenements";
 import { filtrerEvenements } from "../../../store/slices/filtres_slice";
+import PageTitle from "../../../components/titles";
 import "./Evenements.css";
 
 function Evenements() {
-  
   const user = useSelector(state => state.auth.utilisateur);
   const evenements = useSelector(state => state.evenements);
   const filtres = useSelector(state => state.filtres);
@@ -24,7 +23,7 @@ function Evenements() {
         subtitle="Conférences, ateliers, concerts, salons : trouvez celui qui vous ressemble."
       />
 
-      <SearchCard/>
+      <SearchCard />
 
       <ListeEvenements evenements={visibles} filtres={filtres} showStatus={staff} />
     </div>
@@ -33,7 +32,6 @@ function Evenements() {
   if (user) {
     return <AppShell>{content}</AppShell>;
   }
-
   return <PublicLayout>{content}</PublicLayout>;
 }
 

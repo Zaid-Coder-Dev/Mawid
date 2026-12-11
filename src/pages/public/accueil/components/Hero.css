@@ -2,7 +2,7 @@
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: 540px;
+  min-height: 440px;
 }
 
 .hero_left {
@@ -10,15 +10,15 @@
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  gap: 24px;
-  padding: 40px 56px 72px;
+  gap: 18px;
+  padding: 24px 170px 24px 40px;
 }
 
 .hero_title {
   margin: 0;
   max-width: 470px;
   font-family: Fraunces, Georgia, serif;
-  font-size: 64px;
+  font-size: clamp(36px, 4vw, 56px);
   line-height: 1.02;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -43,29 +43,6 @@
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: 999px;
-}
-
-.hero_select {
-  flex: 1;
-  min-width: 0;
-  padding: 10px 12px;
-  font-family: inherit;
-  font-size: 14px;
-  color: var(--muted);
-  background: none;
-  border: 0;
-}
-
-.hero_search_button {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  color: var(--white);
-  background: var(--indigo);
-  border: 0;
-  border-radius: 50%;
-  cursor: pointer;
 }
 
 .hero_link {
@@ -104,11 +81,39 @@
 
 .hero_card {
   position: absolute;
-  top: 36px;
+  top: 40px;
   left: calc(50% - 170px);
-  width: 380px;
+  width: 340px;
   transform: rotate(-2.5deg);
   filter: drop-shadow(0 24px 40px color-mix(in srgb, var(--indigo-deep) 35%, transparent));
+}
+
+.hero_search .field {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero_search .input_select {
+  width: 100%;
+  border: 0;
+  box-shadow: none;
+}
+
+.hero_search .iconbtn {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  background: var(--indigo);
+  color: var(--white);
+}
+
+.hero_search .iconbtn:hover {
+  background: var(--indigo-deep);
+}
+
+.shell_content .hero_left {
+  padding-left: 8px;
 }
 
 @media (max-width: 1000px) {

@@ -4,12 +4,12 @@
   bottom: 0;
   left: 0;
   z-index: 5;
-  width: 72px;
+  width: 64px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 24px 12px;
+  padding: 20px 8px;
   overflow: hidden;
   background: var(--white);
   border-right: 1px solid var(--line);
@@ -29,6 +29,8 @@
   gap: 14px;
   margin-bottom: 14px;
   padding-left: 6px;
+  color: var(--ink);
+  text-decoration: none;
   font-size: 20px;
   font-weight: 600;
   white-space: nowrap;
@@ -146,7 +148,9 @@
   }
 
   .sidebar_logo {
-    display: none;
+    flex: none;
+    margin-bottom: 0;
+    padding: 0 6px;
   }
 
   .sidebar_label {
@@ -191,4 +195,33 @@
     padding-bottom: 85px;
   }
 }
+}
+
+.sidebar_user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 6px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.sidebar_avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--coral);
+  color: var(--white);
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .sidebar_user {
+    display: none;
+  }
 }

@@ -32,9 +32,12 @@ import {
   DateBadge,
 } from "../components/tags";
 import {
-  DonutChart,
   ProgressBar,
-  ProgressRing,
+  LineGraph,
+  BarGraph,
+  RankingGraph,
+  DonutGraph,
+  RateGraph,
 } from "../components/Diagram";
 import {
   Banner,
@@ -539,23 +542,36 @@ export default function ComponentsTest() {
 
         <section className="demo_section">
           <h2>Diagrammes (Diagram)</h2>
-          <div className="demo_row">
-            <Demo name="DonutChart" example={`<DonutChart\n  segments={[1194, 86, 4]}\n  label="1 284"\n/>`} params={[
-              { name: "segments", required: true, description: "Tableau de nombres représentant les valeurs de chaque groupe." },
-              { name: "label", required: true, description: "Texte affiché au centre du diagramme." },
-            ]}>
-              <DonutChart segments={[1194, 86, 4]} label="1 284" />
-            </Demo>
+          <div className="demo_stack">
             <Demo name="ProgressBar" example={`<ProgressBar value={60} />`} params={[
               { name: "value", required: true, description: "Pourcentage de progression, de 0 à 100." },
             ]}>
               <div className="demo_narrow"><ProgressBar value={60} /></div>
             </Demo>
-            <Demo name="ProgressRing" example={`<ProgressRing value={40} label="12/30" />`} params={[
-              { name: "value", required: true, description: "Pourcentage de progression, de 0 à 100." },
-              { name: "label", required: true, description: "Texte affiché au centre du cercle." },
+            <Demo name="LineGraph" example={`<LineGraph data={mois} />`} params={[
+              { name: "data", required: true, description: "Liste d’objets { label, value }." },
             ]}>
-              <div className="demo_row"><ProgressRing value={40} label="12/30" /><ProgressRing value={82} label="82 %" /></div>
+              <LineGraph data={[{ label: "Mai", value: 40 }, { label: "Juin", value: 90 }, { label: "Juil.", value: 160 }]} />
+            </Demo>
+            <Demo name="BarGraph" example={`<BarGraph data={mois} />`} params={[
+              { name: "data", required: true, description: "Liste d’objets { label, value }." },
+            ]}>
+              <BarGraph data={[{ label: "Mai", value: 40 }, { label: "Juin", value: 90 }, { label: "Juil.", value: 160 }]} />
+            </Demo>
+            <Demo name="RankingGraph" example={`<RankingGraph data={mois} />`} params={[
+              { name: "data", required: true, description: "Liste d’objets { label, value }." },
+            ]}>
+              <RankingGraph data={[{ label: "Mai", value: 40 }, { label: "Juin", value: 90 }, { label: "Juil.", value: 160 }]} />
+            </Demo>
+            <Demo name="DonutGraph" example={`<DonutGraph data={mois} />`} params={[
+              { name: "data", required: true, description: "Liste d’objets { label, value }, 5 au maximum." },
+            ]}>
+              <DonutGraph data={[{ label: "Mai", value: 40 }, { label: "Juin", value: 90 }, { label: "Juil.", value: 160 }]} />
+            </Demo>
+            <Demo name="RateGraph" example={`<RateGraph value={82} />`} params={[
+              { name: "value", required: true, description: "Pourcentage, de 0 à 100." },
+            ]}>
+              <RateGraph value={82} />
             </Demo>
           </div>
         </section>

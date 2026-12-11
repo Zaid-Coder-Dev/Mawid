@@ -45,10 +45,10 @@ export default function Sidebar() {
   return (
     <nav className="sidebar">
 
-      <div className="sidebar_logo">
+      <Link to="/" className="sidebar_logo">
         <img src={logo} alt="" width="36" height="36" />
         <span className="sidebar_label">Mawid</span>
-      </div>
+      </Link>
 
       {links[role].map((link) => (
         <NavLink
@@ -71,6 +71,13 @@ export default function Sidebar() {
           <LogOut size={22} strokeWidth={1.7} />
           <span className="sidebar_label">Se déconnecter</span>
         </Link>
+      )}
+
+      {utilisateur && (
+        <div className="sidebar_user">
+          <span className="sidebar_avatar">{utilisateur.prenom[0] + utilisateur.nom[0]}</span>
+          <span className="sidebar_label">{utilisateur.prenom + " " + utilisateur.nom}</span>
+        </div>
       )}
 
     </nav>
