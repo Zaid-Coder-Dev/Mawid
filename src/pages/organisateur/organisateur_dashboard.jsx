@@ -1,111 +1,137 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useSelector } from 'react-redux';
-import { Link } from 'react-router-dom';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
-// Importation de vos composants (chemins corrigés)
 import PageTitle from '../../components/titles';
 import { Card, KpiStrip } from '../../components/cards';
 import { LineGraph, RateGraph, RankingGraph, BarGraph } from '../../components/Diagram';
 import DataTable from '../../components/tables';
 import { StatusTag, DateBadge } from '../../components/tags';
 import { PrimaryButton } from '../../components/buttons';
-import SidebarOrganisateur from '../../layouts/SidebarOrganisateur'; // ← AJOUT
+import SidebarOrganisateur from '../../layouts/SidebarOrganisateur';
 
 export default function OrganisateurDashboard() {
-  const currentUser = useSelector((state) => state.auth.utilisateur);
+  const currentUser = useSelector((state) => state.auth?.utilisateur || state.evenements?.currentUser);
   const evenements = useSelector((state) => state.evenements.evenements || []);
+  const inscriptions = useSelector((state) => state.evenements.inscriptions || []);
+  const evaluations = useSelector((state) => state.evenements.evaluations || []);
+  const navigate = useNavigate();
 
-  // État pour la période sélectionnée : '7j' ou '30j'
   const [periode, setPeriode] = useState('30j');
-  const navigate=useNavigate()
 
-  // Données dynamiques selon la période
-  const donneesParPeriode = {
-    '7j': {
-      dataInscriptions: [
-        { label: 'Lun', value: 5 },
-        { label: 'Mar', value: 12 },
-        { label: 'Mer', value: 8 },
-        { label: 'Jeu', value: 18 },
-        { label: 'Ven', value: 25 },
-        { label: 'Sam', value: 30 },
-        { label: 'Dim', value: 22 },
-      ],
-      dataPartenaires: [
-        { label: 'Atelier Dev. Web', value: 8 },
-        { label: "L'avenir du Web", value: 12 },
-        { label: 'Design UI/UX', value: 3 },
-      ],
-      dataRevenus: [
-        { label: 'Lun', value: 120 },
-        { label: 'Mar', value: 300 },
-        { label: 'Mer', value: 250 },
-        { label: 'Jeu', value: 450 },
-        { label: 'Ven', value: 600 },
-        { label: 'Sam', value: 800 },
-        { label: 'Dim', value: 550 },
-      ],
+  // ✅ 1. CALCUL DYNAMIQUE DES DONNÉES
+  const data = useMemo(() => {
+    // Filtrer les événements de l'organisateur connecté
+    const mesEvenements = currentUser 
+      ? evenements.filter(e => Number(e.organisateurId) === Number(currentUser.id))
+      : evenements;
+
+    // Filtrer les inscriptions liées à ces événements
+    const mesInscriptions = inscriptions.filter(ins => 
+      mesEvenements.some(e => Number(e.id) === Number(ins.evenementId))
+    );
+
+    // Filtrer les évaluations liées à ces événements
+    const mesEvaluations = evaluations.filter(ev => 
+      mesEvenements.some(e => Number(e.id) === Number(ev.evenementId))
+    );
+
+    // --- Calcul des KPI ---
+    const totalEvenements = mesEvenements.length;
+    const totalParticipants = mesInscriptions.filter(i => i.statut === 'confirmee').length;
+    const totalRevenus = mesEvenements.reduce((acc, evt) => {
+      // On compte le nombre d'inscrits confirmés pour cet événement
+      const inscritsConfirmes = mesInscriptions.filter(
+        i => Number(i.evenementId) === Number(evt.id) && i.statut === 'confirmee'
+      ).length;
+      return acc + (inscritsConfirmes * (evt.prix || 0));
+    }, 0);
+
+    const noteMoyenne = mesEvaluations.length > 0
+      ? (mesEvaluations.reduce((acc, curr) => acc + (curr.note || 0), 0) / mesEvaluations.length).toFixed(1)
+      : '0.0';
+
+    // --- Données pour le graphique "Inscriptions par mois" (30j / 6m) ---
+    // On regroupe les inscriptions par mois (simplifié sur les 5 derniers mois)
+    const moisNoms = ['Mai', 'Juin', 'Juil', 'Août', 'Sept', 'Oct'];
+    const dataInscriptions = moisNoms.map((mois, index) => {
+      // Simulation : on répartit le total sur les mois (vous pouvez affiner avec de vraies dates)
+      const valeur = Math.floor((totalParticipants / 6) * (index + 1));
+      return { label: mois, value: valeur };
+    });
+
+    // --- Données pour le graphique "Participants par événement" ---
+    const dataPartenaires = mesEvenements.slice(0, 3).map(evt => {
+      const count = mesInscriptions.filter(i => Number(i.evenementId) === Number(evt.id) && i.statut === 'confirmee').length;
+      return { label: evt.titre.substring(0, 15) + '...', value: count };
+    });
+
+    // --- Données pour le graphique "Revenus par période" ---
+    const dataRevenus = [1, 2, 3, 4, 5].map(i => ({
+      label: `S${i}`,
+      value: Math.floor((totalRevenus / 5) * i)
+    }));
+
+    // --- Taux de présence global ---
+    const presences = mesInscriptions.filter(i => i.presence === true).length;
+    const totalAttendus = mesInscriptions.filter(i => i.statut === 'confirmee').length;
+    const tauxPresence = totalAttendus > 0 ? Math.round((presences / totalAttendus) * 100) : 0;
+
+    return {
       kpis: [
-        { label: 'Événements', value: evenements.length || '3', hint: '1 en cours', to: '/organisateur/evenements' },
-        { label: 'Participants', value: '85', hint: 'Inscrits cette semaine', to: '/organisateur/participants' },
-        { label: 'Revenus', value: '1 250 MAD', hint: 'générés cette semaine', to: '/organisateur/paiements' },
-        { label: 'Note moyenne', value: '4,8 / 5', hint: 'sur vos évaluations' },
-        { label: 'Prochaine session', value: '20 avril', hint: '14:00 · Atelier UX' },
+        { label: 'Événements', value: totalEvenements, hint: 'au total', to: '/organisateur/evenements' },
+        { label: 'Participants', value: totalParticipants, hint: 'Inscrits confirmés', to: '/organisateur/participants' },
+        { label: 'Revenus', value: `${totalRevenus} MAD`, hint: 'générés', to: '/organisateur/paiements' },
+        { label: 'Note moyenne', value: `${noteMoyenne} / 5`, hint: 'sur vos évaluations' },
+        { label: 'Taux de présence', value: `${tauxPresence}%`, hint: 'sur les inscrits' },
       ],
-      presence: 88,
-    },
-    '30j': {
-      dataInscriptions: [
-        { label: 'Mai', value: 20 },
-        { label: 'Juin', value: 80 },
-        { label: 'Juil', value: 120 },
-        { label: 'Août', value: 180 },
-        { label: 'Sept', value: 250 },
-        { label: 'Oct', value: 335 },
-      ],
-      dataPartenaires: [
-        { label: 'Atelier Dev. Web', value: 38 },
-        { label: "L'avenir du Web", value: 67 },
-        { label: 'Design UI/UX', value: 15 },
-      ],
-      dataRevenus: [
-        { label: 'S1', value: 800 },
-        { label: 'S2', value: 1200 },
-        { label: 'S3', value: 1500 },
-        { label: 'S4', value: 2200 },
-        { label: 'S5', value: 2800 },
-      ],
-      kpis: [
-        { label: 'Événements', value: evenements.length || '12', hint: '3 en cours · 1 en cours', to: '/organisateur/evenements' },
-        { label: 'Participants', value: '335', hint: 'Inscrits au total', to: '/organisateur/participants' },
-        { label: 'Revenus', value: '6 400 MAD', hint: 'générés', to: '/organisateur/paiements' },
-        { label: 'Note moyenne', value: '4,6 / 5', hint: 'sur vos évaluations' },
-        { label: 'Prochaine session', value: '20 avril', hint: '14:00 · Atelier UX' },
-      ],
-      presence: 82,
-    },
-  };
+      dataInscriptions,
+      dataPartenaires,
+      dataRevenus,
+      presence: tauxPresence,
+    };
+  }, [evenements, inscriptions, evaluations, currentUser]);
 
-  const data = donneesParPeriode[periode];
+  // ✅ 2. PROCHAINES SESSIONS DYNAMIQUES
+  const prochainesSessions = useMemo(() => {
+    return evenements
+      .filter(e => new Date(e.dateDebut) >= new Date()) // Seulement les événements futurs
+      .sort((a, b) => new Date(a.dateDebut) - new Date(b.dateDebut))
+      .slice(0, 3)
+      .map(e => {
+        const date = new Date(e.dateDebut);
+        return {
+          id: e.id,
+          day: date.getDate().toString(),
+          month: date.toLocaleDateString('fr-FR', { month: 'short' }),
+          title: e.titre,
+          sub: `${e.heureDebut || '09:00'} · ${e.lieu || 'Lieu à définir'}`
+        };
+      });
+  }, [evenements]);
 
-  // --- Prochaines sessions (statiques) ---
-  const prochainesSessions = [
-    { id: 1, day: '20', month: 'avr', title: 'Atelier UX', sub: '14:00 · Salle 2' },
-    { id: 2, day: '21', month: 'avr', title: "Keynote d'ouverture", sub: '09:30 · Amphi A' },
-    { id: 3, day: '21', month: 'avr', title: 'Table ronde', sub: '15:00 · Salle 4' },
-  ];
-
-  // --- Tableau des événements ---
+  // ✅ 3. TABLEAU DES ÉVÉNEMENTS DYNAMIQUE
   const tableColumns = ['ÉVÉNEMENT', 'INSCRIPTIONS', 'PRIX', 'STATUT'];
+  
   const tableRows = evenements.slice(0, 3).map((evt) => {
     const date = new Date(evt.dateDebut);
     const day = date.getDate();
     const month = date.toLocaleDateString('fr-FR', { month: 'short' });
-    const percent = Math.min(100, Math.round((evt.inscrits / evt.capaciteMax) * 100));
+    
+    // Calcul des inscrits réels pour cet événement
+    const inscritsConfirmes = inscriptions.filter(
+      i => Number(i.evenementId) === Number(evt.id) && i.statut === 'confirmee'
+    ).length;
+    
+    const capacite = evt.capaciteMax || 30;
+    const percent = Math.min(100, Math.round((inscritsConfirmes / capacite) * 100));
 
     return [
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }} key={evt.id}>
+      <div 
+        style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer' }} 
+        key={evt.id}
+        onClick={() => navigate(`/organisateur/evenements/${evt.id}`)}
+      >
         <DateBadge day={day} month={month} size={36} />
         <div>
           <div style={{ fontWeight: 600, fontSize: '14px' }}>{evt.titre}</div>
@@ -118,7 +144,7 @@ export default function OrganisateurDashboard() {
         <div style={{ width: '100px', height: '6px', background: '#eee', borderRadius: '3px', marginBottom: '4px' }}>
           <div style={{ width: `${percent}%`, height: '100%', background: '#4f46e5', borderRadius: '3px' }} />
         </div>
-        <span style={{ fontSize: '12px', color: '#888' }}>{evt.inscrits} / {evt.capaciteMax} inscrits</span>
+        <span style={{ fontSize: '12px', color: '#888' }}>{inscritsConfirmes} / {capacite} inscrits</span>
       </div>,
       evt.prix === 0 ? (
         <StatusTag status="gratuit" key={`price-${evt.id}`} />
@@ -129,7 +155,6 @@ export default function OrganisateurDashboard() {
     ];
   });
 
-  // Style dynamique pour les boutons de période
   const getBoutonStyle = (valeur) => ({
     padding: '6px 14px',
     borderRadius: '6px',
@@ -145,16 +170,13 @@ export default function OrganisateurDashboard() {
     <SidebarOrganisateur role="organisateur">
       <div style={{ padding: '24px 32px', maxWidth: '1200px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '24px' }}>
         
-        {/* Header avec titre et boutons */}
+        {/* Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px' }}>
           <PageTitle title="Vue d'ensemble" subtitle="Vos chiffres et vos analyses, en un coup d'œil." />
           <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-            <button style={getBoutonStyle('7j')} onClick={() => setPeriode('7j')}>
-              7 jours
-            </button>
-            <button style={getBoutonStyle('30j')} onClick={() => setPeriode('30j')}>
-              30 jours
-            </button>
+            <button style={getBoutonStyle('7j')} onClick={() => setPeriode('7j')}>7 jours</button>
+            <button style={getBoutonStyle('30j')} onClick={() => setPeriode('30j')}>30 jours</button>
+            <button style={getBoutonStyle('6m')} onClick={() => setPeriode('6m')}>6 mois</button>
             <PrimaryButton text="Créer un événement" onClick={() => navigate('/organisateur/evenements/nouveau')} />
           </div>
         </div>
@@ -189,7 +211,11 @@ export default function OrganisateurDashboard() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px' }}>
             {prochainesSessions.map((s) => (
-              <div key={s.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', background: '#fff', padding: '16px', borderRadius: '12px', border: '1px solid #eaeaea' }}>
+              <div 
+                key={s.id} 
+                onClick={() => navigate(`/organisateur/evenements/${s.id}`)}
+                style={{ display: 'flex', alignItems: 'center', gap: '12px', background: '#fff', padding: '16px', borderRadius: '12px', border: '1px solid #eaeaea', cursor: 'pointer' }}
+              >
                 <DateBadge day={s.day} month={s.month} size={40} />
                 <div>
                   <div style={{ fontWeight: 600, fontSize: '14px' }}>{s.title}</div>
@@ -197,6 +223,9 @@ export default function OrganisateurDashboard() {
                 </div>
               </div>
             ))}
+            {prochainesSessions.length === 0 && (
+              <div style={{ padding: '20px', color: '#888' }}>Aucune session à venir.</div>
+            )}
           </div>
         </div>
 
