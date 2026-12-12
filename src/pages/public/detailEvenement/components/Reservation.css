@@ -1,0 +1,11 @@
+.reservation_price {
+  margin-bottom: 16px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.reservation_account {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--muted);
+}

@@ -1,0 +1,32 @@
+.cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: 220px;
+  box-sizing: border-box;
+  padding: 24px;
+  border-radius: 22px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+}
+
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, var(--glass), transparent 85%);
+  opacity: 0.7;
+  backdrop-filter: blur(3px);
+}
+
+.cover > * {
+  position: relative;
+}
+
+.cover_tags {
+  display: flex;
+  gap: 8px;
+}
