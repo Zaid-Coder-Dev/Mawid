@@ -1,0 +1,23 @@
+.dashboard_section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dashboard_section_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dashboard_section_title {
+  font-size: 18px;
+  margin: 0;
+  color: var(--text);
+}
+
+.dashboard_section_link {
+  font-size: 13px;
+  color: var(--indigo);
+  text-decoration: none;
+}

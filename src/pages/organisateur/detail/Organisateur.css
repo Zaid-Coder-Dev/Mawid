@@ -1,0 +1,214 @@
+
+/* ============================================================
+   ESPACE ORGANISATEUR — styles regroupés
+   ============================================================ */
+
+/* ---------- Commun à tous les onglets ---------- */
+.detail_page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.detail_tab {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.detail_tab_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.detail_tab_header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.detail_tab_header p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.detail_popup_form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.detail_row_2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* ---------- DetailEvenement ---------- */
+.detail_header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.detail_header_actions {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.detail_grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.detail_main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.detail_side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ---------- DetailParticipants ---------- */
+.detail_participant_cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.detail_presence {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- DetailInscriptions ---------- */
+.detail_tabs_bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.detail_actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- DetailEvaluations ---------- */
+.detail_eval {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.detail_eval_grid {
+  display: grid;
+  grid-template-columns: 1fr 2.5fr;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.detail_eval_row {
+  display: grid;
+  grid-template-columns: 80px 1fr 30px;
+  gap: 12px;
+  align-items: center;
+  padding: 6px 0;
+}
+
+.detail_eval_item {
+  display: flex;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ---------- DetailStatistiques ---------- */
+.detail_stats {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.detail_stats_grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.detail_stats_line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 12px 6px 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .detail_grid,
+  .detail_eval_grid,
+  .detail_stats_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail_header {
+    flex-wrap: wrap;
+  }
+
+  .detail_header_actions {
+    margin-left: 0;
+  }
+
+  .detail_row_2 {
+    grid-template-columns: 1fr;
+  }
+
+  .detail_tab_header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .detail_tabs_bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .detail_eval_row {
+    grid-template-columns: 60px 1fr 24px;
+    gap: 8px;
+  }
+
+  .detail_page .data_table {
+    font-size: 12px;
+  }
+
+  .detail_page .data_table th,
+  .detail_page .data_table td {
+    padding: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .detail_eval_item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .detail_stats_line {
+    font-size: 12px;
+  }
+}

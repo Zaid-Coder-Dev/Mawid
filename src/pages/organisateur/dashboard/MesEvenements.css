@@ -1,0 +1,84 @@
+.mes_events {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mes_events_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mes_events_title {
+  font-size: 18px;
+  margin: 0;
+  color: var(--text);
+}
+
+.mes_events_link {
+  font-size: 13px;
+  color: var(--indigo);
+  text-decoration: none;
+}
+
+.mes_event_cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.mes_event_titre {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mes_event_adresse {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.mes_event_count {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Petit écran : tableau → cartes ---------- */
+@media (max-width: 900px) {
+  .mes_events table,
+  .mes_events thead,
+  .mes_events tbody,
+  .mes_events tr,
+  .mes_events td {
+    display: block;
+    width: 100%;
+  }
+
+  .mes_events thead {
+    display: none;
+  }
+
+  .mes_events tr {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin-bottom: 12px;
+    background: var(--white);
+  }
+
+  .mes_events td {
+    border: none;
+    padding: 6px 0;
+  }
+
+  .mes_events td:first-child {
+    padding-bottom: 12px;
+  }
+
+  .mes_events td:last-child {
+    padding-top: 12px;
+    display: flex;
+    justify-content: flex-end;
+  }
+}

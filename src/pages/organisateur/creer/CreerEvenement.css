@@ -1,0 +1,252 @@
+.creer_page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.creer_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.creer_grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.creer_form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.creer_row_2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.creer_row_3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+.creer_row_4 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+.creer_sessions_head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.creer_sessions_head span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.creer_sessions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.creer_session {
+  display: grid;
+  grid-template-columns: 120px 1fr 1fr 90px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.creer_session_heure {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.creer_session_titre {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.creer_session_meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.creer_session_actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.creer_session_form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.creer_session_form h4 {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.creer_switch {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+}
+
+.creer_switch_titre {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.creer_switch_texte {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.creer_recap_row {
+  display: grid;
+  grid-template-columns: 120px 1fr 100px;
+  padding: 14px 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.creer_recap_line {
+  height: 1px;
+  background: var(--border);
+  margin: 0;
+}
+
+.creer_recap_label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.creer_recap_value {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.creer_actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.creer_actions_right {
+  display: flex;
+  gap: 12px;
+}
+
+.creer_apercu_cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 120px;
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.creer_apercu_date {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.creer_apercu_titre {
+  margin: 16px 0 4px;
+  font-size: 16px;
+  color: var(--text);
+}
+
+.creer_apercu_lieu {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.creer_apercu_prix {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+.creer_apercu_note {
+  font-size: 11px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  margin-top: 16px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  .creer_header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .creer_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .creer_row_2,
+  .creer_row_3,
+  .creer_row_4 {
+    grid-template-columns: 1fr;
+  }
+
+  .creer_session {
+    grid-template-columns: 1fr;
+  }
+
+  .creer_recap_row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .creer_recap_row > :last-child {
+    justify-self: flex-start;
+  }
+
+  .creer_actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .creer_actions_right {
+    flex-direction: column;
+  }
+
+  .creer_switch {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

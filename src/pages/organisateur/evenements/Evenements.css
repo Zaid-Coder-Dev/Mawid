@@ -1,0 +1,84 @@
+.evenements_page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.evenements_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.evenements_header_actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.evenements_filtres {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.evenements_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.evenements_grid_item {
+  cursor: pointer;
+}
+
+.evenements_creer_case {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 220px;
+  border: 2px dashed #5B4BD9;
+  border-radius: 20px;
+  background: var(--background);
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.evenements_creer_case:hover {
+  border-color: var(--indigo);
+  color: var(--indigo);
+}
+
+.evenements_creer_plus {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--indigo-light);
+  color: var(--indigo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.evenements_creer_texte {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .evenements_header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .evenements_grid {
+    grid-template-columns: 1fr;
+  }
+}

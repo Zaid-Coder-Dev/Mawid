@@ -1,11 +1,10 @@
-import { Route } from 'react-router-dom';
-import ParticipantDashboard from '../pages/participant/ParticipantDashboard';
+import { Routes, Route } from "react-router-dom";
+import ParticipantDashboard from "../pages/participant/ParticipantDashboard";
 
-
-export default function publicRoutes() {
+export default function ParticipantRoutes() {
   return (
-    <>
-            <Route path="participant/dashboard" element={<ParticipantDashboard/>}/>
-    </>
+    <Routes>
+      <Route path="dashboard" element={<ParticipantDashboard />} />
+    </Routes>
   );
 }

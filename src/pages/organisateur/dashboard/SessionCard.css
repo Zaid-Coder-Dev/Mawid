@@ -1,0 +1,19 @@
+.session_date {
+  font-size: 13px;
+  color: var(--indigo);
+  font-weight: 500;
+  margin: 0;
+}
+
+.session_titre {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 4px 0;
+}
+
+.session_lieu {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
