@@ -11,7 +11,8 @@ const categories = [
   { value: "sport",      label: "Sport",      couleur: "#a8e0c0" },
 ];
 
-export default function EventPreviewCard({ event }) {
+export default function EventPreviewCard(props) {
+  const { event } = props;
   const [imgError, setImgError] = useState(false);
 
   const categorie = categories.find((item) => item.value === event.categorie);
@@ -75,6 +76,16 @@ export default function EventPreviewCard({ event }) {
           </span>
         </div>
       </div>
+
+      {/* ✅ Bandeau utilisateur avec props.user directement */}
+      {props.user && (
+        <div className="event_preview_user">
+          <span className="event_preview_user_name">
+            {props.user.nom || props.user.name}
+          </span>
+          <span className="event_preview_user_email">{props.user.email}</span>
+        </div>
+      )}
     </article>
   );
 }

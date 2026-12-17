@@ -2,7 +2,7 @@ import { Card } from "../../../components/cards";
 import { SecondaryButton } from "../../../components/buttons";
 import EventPreviewCard from "./EventPreviewCard";
 
-const val = (v) => (v ?? "") !== "" ? v : "—";
+const val = (v) => ((v ?? "") !== "" ? v : "—");
 
 const fmt = (d) =>
   d
@@ -72,7 +72,9 @@ function ListeSessions({ sessions }) {
   );
 }
 
-export default function InfosTab({ evenement: e, sessions, onEdit, onImage, onSessions }) {
+export default function InfosTab(props) {
+  const { evenement: e, sessions, onEdit, onImage, onSessions } = props;
+
   const hasImg = Boolean(e.image);
 
   const duree = sessions.reduce((t, s) => {
@@ -88,6 +90,17 @@ export default function InfosTab({ evenement: e, sessions, onEdit, onImage, onSe
 
   return (
     <div className="detail_blocks">
+
+      {/* ✅ Bandeau organisateur avec props.user directement */}
+      {props.user && (
+        <Card title="Organisateur">
+          <dl className="detail_fields detail_fields_inline">
+            <Champ label="Nom">{val(props.user.nom || props.user.name)}</Champ>
+            <Champ label="Email">{val(props.user.email)}</Champ>
+            <Champ label="Rôle">{val(props.user.role)}</Champ>
+          </dl>
+        </Card>
+      )}
 
       {/* Carte événement pleine largeur */}
       <Card>

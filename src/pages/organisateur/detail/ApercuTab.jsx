@@ -4,26 +4,24 @@ import { StatusTag } from "../../../components/tags";
 import { PrimaryButton, SecondaryButton } from "../../../components/buttons";
 import { categories } from "../../../data/lists";
 
-const val = (v) => (v ?? "") !== "" ? v : "—";
+const val = (v) => ((v ?? "") !== "" ? v : "—");
 const fmt = (d) =>
   d
-    ? new Date(d).toLocaleString("fr-FR", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-      }).replace(",", " ·")
+    ? new Date(d)
+        .toLocaleString("fr-FR", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        })
+        .replace(",", " ·")
     : "—";
 
-export default function ApercuTab({
-  evenement: e,
-  sessions,
-  inscriptions,
-  paiements,
-  evaluations,
-  onOuvrirOnglet,
-}) {
+export default function ApercuTab(props) {
+  const { evenement: e, sessions, inscriptions, paiements, evaluations, onOuvrirOnglet } = props;
+  const user = props.user; // ✅ props.user
+
   /* ✅ Données filtrées sur cet événement */
   const mesInscriptions = inscriptions.filter(
     (i) => Number(i.evenementId) === Number(e.id)
@@ -40,12 +38,10 @@ export default function ApercuTab({
   const pct = max ? (insc / max) * 100 : 0;
   const left = max - insc;
 
-  /* ✅ Revenus depuis les paiements réels */
   const revenus = mesPaiements
     .filter((p) => p.statut === "paye" || p.statut === "confirme")
     .reduce((total, p) => total + Number(p.montant || 0), 0);
 
-  /* ✅ Note moyenne depuis les évaluations */
   const noteMoyenne = mesEvaluations.length
     ? (
         mesEvaluations.reduce((t, ev) => t + Number(ev.note || 0), 0) /
@@ -53,7 +49,6 @@ export default function ApercuTab({
       ).toFixed(1)
     : "—";
 
-  /* ✅ Répartition des inscriptions par statut */
   const parStatut = [
     { label: "Confirmées", value: mesInscriptions.filter((i) => i.statut === "confirmee").length },
     { label: "En attente", value: mesInscriptions.filter((i) => i.statut === "enattente").length },
@@ -65,6 +60,26 @@ export default function ApercuTab({
 
   return (
     <div className="detail_blocks">
+
+      {/* ✅ Bandeau utilisateur connecté */}
+      {user && (
+        <Card title="Organisateur">
+          <div className="detail_fields detail_fields_inline">
+            <div className="detail_field">
+              <dt>Nom</dt>
+              <dd>{val(user.nom || user.name)}</dd>
+            </div>
+            <div className="detail_field">
+              <dt>Email</dt>
+              <dd>{val(user.email)}</dd>
+            </div>
+            <div className="detail_field">
+              <dt>Rôle</dt>
+              <dd>{val(user.role)}</dd>
+            </div>
+          </div>
+        </Card>
+      )}
 
       {/* 1. KPI principaux */}
       <KpiStrip

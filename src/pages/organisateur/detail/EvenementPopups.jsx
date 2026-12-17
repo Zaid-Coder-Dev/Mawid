@@ -16,10 +16,12 @@ const Wrap = ({ title, onCancel, onConfirm, children }) => (
   </div>
 );
 
-export default function EvenementPopups({
-  evenement, popup, form, setChamp, apercuImage, choisirFichier,
-  onClose, onSave, popupAnnuler, motif, setMotif, onConfirmAnnulation, onCloseAnnulation,
-}) {
+export default function EvenementPopups(props) {
+  const {
+    evenement, popup, form, setChamp, apercuImage, choisirFichier,
+    onClose, onSave, popupAnnuler, motif, setMotif, onConfirmAnnulation, onCloseAnnulation,
+  } = props;
+
   return (
     <>
       {popupAnnuler && (
@@ -82,6 +84,16 @@ export default function EvenementPopups({
           <Checkbox label="Validation manuelle des inscriptions" checked={form.validationManuelle} onChange={(e) => setChamp("validationManuelle", e.target.checked)} />
           <p className="detail_field_hint">Vous acceptez ou refusez chaque demande avant qu'elle soit confirmée.</p>
         </Wrap>
+      )}
+
+      {/* ✅ Bandeau utilisateur avec props.user directement */}
+      {props.user && (
+        <div className="dialog_user">
+          <span className="dialog_user_name">
+            {props.user.nom || props.user.name}
+          </span>
+          <span className="dialog_user_email">{props.user.email}</span>
+        </div>
       )}
     </>
   );

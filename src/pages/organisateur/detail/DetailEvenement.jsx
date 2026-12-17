@@ -171,7 +171,10 @@ export default function DetailEvenement() {
         />
         <StatusTag status={e.statut} />
         <div className="detail_header_actions">
-          <SecondaryButton text="Modifier" onClick={() => ouvrir("base")} />
+          <SecondaryButton 
+  text="Modifier" 
+  onClick={() => navigate(`/organisateur/evenements/${e.id}/modifier`)} 
+/>
           <DangerButton text="Annuler l'événement" onClick={() => setPopupAnnuler(true)} />
         </div>
       </div>
