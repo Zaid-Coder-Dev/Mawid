@@ -1,0 +1,48 @@
+.event_preview {
+  background: #fff;
+  border: 1px solid var(--line, #eee);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .04);
+  width: 100%;
+}
+
+.event_cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 220px;
+  padding: 16px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #1a1a2e;
+}
+
+/* ✅ plus besoin de redéfinir le dégradé ici : il est inline */
+.event_cover_placeholder {
+  background-color: transparent;
+}
+
+.event_cover_row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.event_preview_body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.event_preview_title { margin: 0; font-size: 20px; font-weight: 800; }
+.event_preview_place { font-size: 14px; color: var(--muted, #6b7280); margin-bottom: 8px; }
+.event_preview_count { font-size: 13px; color: var(--muted, #6b7280); margin: 6px 0 14px; }
+.event_preview_bottom { display: flex; justify-content: space-between; align-items: center; }
+.event_preview_price { font-size: 20px; font-weight: 800; }
+.event_preview_left { font-size: 14px; color: var(--muted, #6b7280); }
+.event_preview_left_full { color: var(--ink, #1a1a2e); font-weight: 600; }
