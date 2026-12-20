@@ -72,7 +72,7 @@ export default function Sidebar() {
             <span>{utilisateur.email}</span>
           </div>
 
-          <Link to={'/' + role + '/profil'} className="sidebar_menu_item" onClick={() => setMenuOuvert(false)}>
+          <Link to={'/' + role + '/profile'} className="sidebar_menu_item" onClick={() => setMenuOuvert(false)}>
             <User size={18} />
             Mon profil
           </Link>

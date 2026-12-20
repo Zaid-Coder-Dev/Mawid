@@ -14,7 +14,7 @@
 .graph {
   width: 100%;
   min-width: 0;
-  font-size: 12px;
+  font-size: var(--text-xs);
 }
 
 .graph .recharts-text {
@@ -23,6 +23,6 @@
 
 .graph .recharts-label {
   fill: var(--ink);
-  font-size: 22px;
+  font-size: var(--text-lg);
   font-weight: 600;
 }

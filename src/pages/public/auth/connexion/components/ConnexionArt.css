@@ -88,18 +88,18 @@
   padding: 2px 10px;
   border-radius: 20px;
   background: var(--white);
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 600;
 }
 
 .art_card_titre {
-  font-size: 16px;
+  font-size: var(--text-base);
   font-weight: 600;
 }
 
 .art_card_meta {
   color: rgba(255, 255, 255, 0.8);
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 
 .art_card_bar {

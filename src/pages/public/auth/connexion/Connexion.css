@@ -21,7 +21,7 @@
 
 .connexion_box h1 {
   font-family: "Fraunces", serif;
-  font-size: 32px;
+  font-size: var(--text-xl);
   color: var(--ink);
   margin: 0 0 8px;
 }
@@ -44,7 +44,7 @@
 .connexion_footer {
   margin-top: 20px;
   text-align: center;
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
@@ -60,12 +60,12 @@
 
 .connexion_forgot {
   align-self: flex-end;
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--indigo);
 }
 
 .connexion_field_error {
   margin: 6px 0 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--danger);
 }

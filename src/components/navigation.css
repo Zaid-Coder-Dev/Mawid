@@ -6,7 +6,7 @@
 }
 
 .pagination_text {
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
@@ -18,7 +18,7 @@
 .pagination_button {
   padding: 8px 16px;
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--ink);
   background: var(--white);
   border: 1px solid var(--line);
@@ -43,7 +43,7 @@
 .filter_pill {
   padding: 8px 16px;
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--pill, var(--ink));
   background: var(--white);
   border: 1px solid var(--pill, var(--line));
@@ -70,7 +70,7 @@
   border-bottom: 2px solid transparent;
   background: none;
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--muted);
   white-space: nowrap;
   cursor: pointer;

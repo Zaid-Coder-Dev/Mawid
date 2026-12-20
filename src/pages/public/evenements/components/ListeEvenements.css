@@ -5,7 +5,7 @@
 }
 
 .liste_count {
-  font-size: 18px;
+  font-size: var(--text-base);
   font-weight: 600;
 }
 

@@ -6,20 +6,20 @@
 
 .page_title_back {
   margin-bottom: 6px;
-  font-size: 15px;
+  font-size: var(--text-base);
   color: var(--muted);
   text-decoration: none;
 }
 
 .page_title_text {
   margin: 0;
-  font-size: 32px;
+  font-size: var(--text-xl);
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--ink);
 }
 
 .page_title_subtitle {
-  font-size: 15px;
+  font-size: var(--text-base);
   color: var(--muted);
 }

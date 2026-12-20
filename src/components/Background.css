@@ -58,6 +58,18 @@
 .bg_stop_i { stop-color: var(--indigo); }
 .bg_stop_c { stop-color: var(--coral); }
 
+/* Night version, used inside the auth panel: same shapes, inverted colors */
+.bg_base.bg_night {
+  position: absolute;
+  background:
+    radial-gradient(circle at 0% 0%, var(--indigo), transparent 55%),
+    radial-gradient(circle at 100% 88%, var(--coral), transparent 45%),
+    var(--indigo-deep);
+}
+
+.bg_night .bg_f_d { fill: var(--indigo-50); }
+.bg_night .bg_s_d { stroke: var(--indigo-50); }
+
 @media (prefers-reduced-motion: reduce) {
   .bg_tile {
     animation: none;

@@ -21,7 +21,7 @@
 
 .nouveau_box h1 {
   font-family: "Fraunces", serif;
-  font-size: 32px;
+  font-size: var(--text-xl);
   color: var(--ink);
   margin: 0 0 8px;
 }
@@ -44,7 +44,7 @@
 .nouveau_footer {
   margin-top: 20px;
   text-align: center;
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
@@ -55,7 +55,7 @@
 
 .nouveau_field_error {
   margin: 6px 0 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--danger);
 }
 

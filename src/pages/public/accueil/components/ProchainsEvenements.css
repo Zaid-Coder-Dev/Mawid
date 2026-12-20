@@ -16,7 +16,7 @@
 .prochains_title {
   margin: 0;
   font-family: Fraunces, Georgia, serif;
-  font-size: clamp(28px, 4vw, 38px);
+  font-size: clamp(var(--text-lg), 4vw, var(--text-xl));
 }
 
 .prochains_grid {

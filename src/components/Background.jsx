@@ -15,28 +15,31 @@ import {
   dots,
 } from './backgroundShapes';
 
-function Background() {
+function Background(props) {
+  const n = props.night ? '_night' : '';
+  const nuit = props.night ? ' bg_night' : '';
+
   return (
     <>
-      <div className="bg_base"></div>
+      <div className={'bg_base' + nuit}></div>
 
-      <div className="bg_wrap">
+      <div className={'bg_wrap' + nuit}>
         <div className="bg_tile">
           <svg className="bg_svg" aria-hidden="true">
             <defs>
-              <radialGradient id="bg_grad_i">
+              <radialGradient id={'bg_grad_i' + n}>
                 <stop offset="0" className="bg_stop_i" stopOpacity="0.3" />
                 <stop offset="1" className="bg_stop_i" stopOpacity="0" />
               </radialGradient>
-              <radialGradient id="bg_grad_c">
+              <radialGradient id={'bg_grad_c' + n}>
                 <stop offset="0" className="bg_stop_c" stopOpacity="0.26" />
                 <stop offset="1" className="bg_stop_c" stopOpacity="0" />
               </radialGradient>
 
               {/* One tile, repeated over the whole page */}
-              <pattern id="bg_pattern" width={tileWidth} height={tileHeight} patternUnits="userSpaceOnUse">
+              <pattern id={'bg_pattern' + n} width={tileWidth} height={tileHeight} patternUnits="userSpaceOnUse">
                 {blobs.map((b, i) => (
-                  <circle key={'blob' + i} cx={b.x} cy={b.y} r={b.r} fill={'url(#bg_grad_' + b.c + ')'} />
+                  <circle key={'blob' + i} cx={b.x} cy={b.y} r={b.r} fill={'url(#bg_grad_' + b.c + n + ')'} />
                 ))}
 
                 {arcs.map((a, i) => (
@@ -136,7 +139,7 @@ function Background() {
               </pattern>
             </defs>
 
-            <rect width="100%" height="100%" fill="url(#bg_pattern)" />
+            <rect width="100%" height="100%" fill={'url(#bg_pattern' + n + ')'} />
           </svg>
         </div>
       </div>

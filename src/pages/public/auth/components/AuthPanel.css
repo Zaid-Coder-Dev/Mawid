@@ -12,7 +12,7 @@
   bottom: 40px;
   margin: 0;
   font-family: 'Fraunces', serif;
-  font-size: 32px;
+  font-size: var(--text-xl);
   line-height: 1.2;
 }
 

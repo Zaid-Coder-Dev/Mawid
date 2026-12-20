@@ -7,7 +7,7 @@
   border-radius: 12px;
   padding: 11px 20px;
   font: inherit;
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
