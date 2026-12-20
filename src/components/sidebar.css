@@ -13,7 +13,7 @@
   overflow: hidden;
   background: var(--white);
   border-right: 1px solid var(--line);
-  font-size: var(--text-base);
+  font-size: 15px;
   transition: width 0.2s ease-out, box-shadow 0.2s ease-out;
 }
 
@@ -31,7 +31,7 @@
   padding-left: 6px;
   color: var(--ink);
   text-decoration: none;
-  font-size: var(--text-lg);
+  font-size: 20px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -203,7 +203,7 @@
   gap: 12px;
   padding: 12px 6px 0;
   border-top: 1px solid var(--line);
-  font-size: var(--text-sm);
+  font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -256,14 +256,14 @@
   padding: 8px 10px;
   margin-bottom: 4px;
   border-bottom: 1px solid var(--line);
-  font-size: var(--text-sm);
+  font-size: 14px;
 }
 
 .sidebar_menu_header span {
   overflow: hidden;
   text-overflow: ellipsis;
   color: var(--muted);
-  font-size: var(--text-xs);
+  font-size: 12px;
 }
 
 .sidebar_menu_item {
@@ -273,7 +273,7 @@
   padding: 10px;
   border-radius: 10px;
   color: var(--ink);
-  font-size: var(--text-sm);
+  font-size: 14px;
   text-decoration: none;
 }
 

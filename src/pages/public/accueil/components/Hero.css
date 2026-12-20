@@ -19,7 +19,7 @@
   margin: 0;
   max-width: 470px;
   font-family: Fraunces, Georgia, serif;
-  font-size: clamp(var(--text-xl), 4vw, 56px);
+  font-size: clamp(36px, 4vw, 56px);
   line-height: 1.02;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -28,7 +28,7 @@
 .hero_text {
   margin: 0;
   max-width: 420px;
-  font-size: var(--text-base);
+  font-size: 17px;
   line-height: 1.6;
   color: var(--muted);
 }
@@ -47,7 +47,7 @@
 }
 
 .hero_link {
-  font-size: var(--text-base);
+  font-size: 15px;
   font-weight: 500;
   color: var(--indigo);
   text-decoration: none;
@@ -139,7 +139,7 @@
   }
 
   .hero_title {
-    font-size: clamp(var(--text-xl), 8vw, 52px);
+    font-size: clamp(34px, 8vw, 52px);
   }
 
   .hero_right,

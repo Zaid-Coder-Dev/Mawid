@@ -7,7 +7,7 @@
 
 .card_title {
   margin: 0 0 16px;
-  font-size: var(--text-base);
+  font-size: 15px;
   font-weight: 600;
   color: var(--ink);
 }
@@ -69,12 +69,12 @@
 }
 
 .event_card_title {
-  font-size: var(--text-base);
+  font-size: 18px;
   font-weight: 600;
 }
 
 .event_card_place {
-  font-size: var(--text-sm);
+  font-size: 13px;
   color: var(--muted);
   margin-top: 2px;
 }
@@ -87,17 +87,17 @@
 }
 
 .event_card_price {
-  font-size: var(--text-base);
+  font-size: 18px;
   font-weight: 600;
 }
 
 .event_card_left {
-  font-size: var(--text-sm);
+  font-size: 13px;
   color: var(--muted);
 }
 .event_card_count {
   margin-top: 6px;
-  font-size: var(--text-xs);
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -119,22 +119,22 @@
 .kpi_label {
   display: flex;
   justify-content: space-between;
-  font-size: var(--text-xs);
+  font-size: 12px;
   color: var(--muted);
 }
 
 .kpi_link {
-  font-size: var(--text-base);
+  font-size: 18px;
   color: var(--muted);
   text-decoration: none;
 }
 
 .kpi_value {
-  font-size: var(--text-lg);
+  font-size: 26px;
   font-weight: 600;
 }
 
 .kpi_hint {
-  font-size: var(--text-xs);
+  font-size: 12px;
   color: var(--muted);
 }

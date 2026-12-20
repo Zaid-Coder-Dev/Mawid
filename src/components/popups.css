@@ -24,13 +24,13 @@
 
 .dialog_title {
   margin: 0;
-  font-size: var(--text-base);
+  font-size: 18px;
   font-weight: 600;
 }
 
 .dialog_body {
   margin: 0;
-  font-size: var(--text-sm);
+  font-size: 13px;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -76,7 +76,7 @@
 
 .drawer_title {
   margin: 0;
-  font-size: var(--text-base);
+  font-size: 18px;
   font-weight: 600;
 }
 

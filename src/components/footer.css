@@ -6,7 +6,7 @@
   gap: 12px;
   padding: 16px 48px;
   border-top: 1px solid var(--line);
-  font-size: var(--text-xs);
+  font-size: 12px;
   color: var(--muted);
 }
 

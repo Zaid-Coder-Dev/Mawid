@@ -10,6 +10,6 @@
 }
 
 .intervenant_role {
-  font-size: var(--text-sm);
+  font-size: 14px;
   color: var(--muted);
 }

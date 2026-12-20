@@ -79,12 +79,12 @@
 .profil_name {
   margin: 0;
   font-family: 'Fraunces', serif;
-  font-size: var(--text-lg);
+  font-size: 28px;
 }
 
 .profil_who span {
   color: rgba(255, 255, 255, 0.85);
-  font-size: var(--text-sm);
+  font-size: 14px;
 }
 
 /* Sections as a long vertical list */
@@ -102,7 +102,7 @@
 
 .profil_section h2 {
   margin: 0;
-  font-size: var(--text-base);
+  font-size: 15px;
 }
 
 .profil_ligne {
@@ -125,13 +125,13 @@
   flex: none;
   width: 170px;
   color: var(--muted);
-  font-size: var(--text-sm);
+  font-size: 14px;
 }
 
 .profil_value {
   flex: 1;
   min-width: 0;
-  font-size: var(--text-base);
+  font-size: 15px;
   font-weight: 500;
   overflow-wrap: anywhere;
 }
@@ -158,7 +158,7 @@
   background: none;
   color: var(--indigo);
   font: inherit;
-  font-size: var(--text-sm);
+  font-size: 14px;
   font-weight: 500;
   cursor: pointer;
 }
@@ -189,7 +189,7 @@
   background: var(--white);
   color: var(--ink);
   font: inherit;
-  font-size: var(--text-sm);
+  font-size: 13px;
   cursor: pointer;
 }
 
@@ -216,13 +216,13 @@
 
 .profil_erreur {
   margin: 0;
-  font-size: var(--text-sm);
+  font-size: 13px;
   color: var(--danger);
 }
 
 .profil_succes {
   margin: 8px 0 0;
-  font-size: var(--text-sm);
+  font-size: 13px;
   color: var(--indigo);
 }
 
