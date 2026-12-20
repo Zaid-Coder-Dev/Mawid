@@ -1,0 +1,125 @@
+.oublie_art {
+  position: absolute;
+  inset: 0 0 110px 0;
+  z-index: -1;
+}
+
+.oublie_art_scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.oublie_art_stop {
+  stop-color: var(--white);
+}
+
+.oublie_art_beam {
+  animation: oublie_art_beam 5s ease-in-out infinite alternate;
+}
+
+.oublie_art_halo {
+  animation: oublie_art_halo 5s ease-in-out infinite alternate;
+}
+
+.oublie_art_plate {
+  fill: var(--indigo);
+  fill-opacity: 0.55;
+}
+
+.oublie_art_plate_ring {
+  fill: none;
+  stroke: var(--white);
+  stroke-opacity: 0.3;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 8;
+}
+
+.oublie_art_key_light {
+  fill: var(--white);
+}
+
+.oublie_art_mail {
+  animation: oublie_art_rise 6s ease-in-out infinite;
+}
+
+.oublie_art_mail_body {
+  fill: var(--white);
+}
+
+.oublie_art_mail_flap {
+  fill: var(--indigo-50);
+  stroke: var(--indigo-deep);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.oublie_art_mail_seal {
+  fill: var(--coral);
+}
+
+.oublie_art_spark {
+  fill: var(--white);
+  animation: oublie_art_twinkle 4s ease-in-out infinite;
+}
+
+@keyframes oublie_art_beam {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes oublie_art_halo {
+  from {
+    opacity: 0.5;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.oublie_art_halo {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes oublie_art_rise {
+  0% {
+    transform: translateY(70px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+}
+
+@keyframes oublie_art_twinkle {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oublie_art_beam,
+  .oublie_art_halo,
+  .oublie_art_mail,
+  .oublie_art_spark {
+    animation: none;
+  }
+}

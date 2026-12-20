@@ -5,6 +5,10 @@ import { PrimaryButton } from "../../../../components/buttons";
 import { EmailInput } from "../../../../components/inputs";
 import { demanderReinitialisation } from "../../../../store/slices/auth_slice";
 import "./MotDePasseOublie.css";
+import Background from "../../../../components/Background";
+import AuthPanel from "../components/AuthPanel";
+import AuthBrand from "../components/AuthBrand";
+import OublieArt from "./components/OublieArt";
 
 export default function MotDePasseOublie() {
   const [email, setEmail] = useState("");
@@ -31,7 +35,9 @@ export default function MotDePasseOublie() {
 
   return (
     <div className="oublie_page">
+      <Background />
       <div className="oublie_form_side">
+        <AuthBrand />
         <div className="oublie_box">
           <h1>Mot de passe oublié ?</h1>
           <p className="oublie_sub">Entrez votre e-mail, nous vous envoyons un code pour changer votre mot de passe.</p>
@@ -45,7 +51,9 @@ export default function MotDePasseOublie() {
           <p className="oublie_footer"><Link to="/connexion">Retour à la connexion</Link></p>
         </div>
       </div>
-      <div className="oublie_art_side"></div>
+      <AuthPanel titre="Pas de panique, on s'en occupe.">
+        <OublieArt />
+      </AuthPanel>
     </div>
   );
 }

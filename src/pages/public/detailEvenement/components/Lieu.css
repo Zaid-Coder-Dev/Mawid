@@ -1,0 +1,9 @@
+.lieu .description_list {
+  grid-template-columns: 1fr;
+}
+
+.lieu_route {
+  font-weight: 600;
+  color: var(--indigo);
+  text-decoration: none;
+}

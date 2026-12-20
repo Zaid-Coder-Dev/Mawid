@@ -1,6 +1,7 @@
+import { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { LayoutDashboard, CalendarDays, Ticket, User, Info, CirclePlus, Users, ClipboardList, LogOut, LogIn, UserPlus, FlaskConical } from 'lucide-react';
+import { LayoutDashboard, CalendarDays, Ticket, User, Info, ChevronUp, CirclePlus, Users, ClipboardList, LogOut, LogIn, UserPlus, FlaskConical } from 'lucide-react';
 
 import logo from '../assets/logo-mark.png';
 import { deconnecter } from '../store/slices/auth_slice';
@@ -17,14 +18,12 @@ const links = {
     { path: '/participant/dashboard', label: 'Tableau de bord', Icon: LayoutDashboard },
     { path: '/evenements', label: 'Événements', Icon: CalendarDays },
     { path: '/participant/reservations', label: 'Mes réservations', Icon: Ticket },
-    { path: '/participant/profil', label: 'Profil', Icon: User },
     { path: '/a-propos', label: 'À propos', Icon: Info },
   ],
   organisateur: [
     { path: '/organisateur/dashboard', label: 'Tableau de bord', Icon: LayoutDashboard },
     { path: '/organisateur/evenements', label: 'Mes événements', Icon: CalendarDays },
     { path: '/organisateur/evenements/nouveau', label: 'Créer un événement', Icon: CirclePlus },
-    { path: '/organisateur/profil', label: 'Profil', Icon: User },
     { path: '/a-propos', label: 'À propos', Icon: Info },
   ],
   administrateur: [
@@ -32,7 +31,6 @@ const links = {
     { path: '/administrateur/utilisateurs', label: 'Utilisateurs', Icon: Users },
     { path: '/evenements', label: 'Événements', Icon: CalendarDays },
     { path: '/administrateur/gestion/paiements', label: 'Gestion', Icon: ClipboardList },
-    { path: '/administrateur/profil', label: 'Profil', Icon: User },
     { path: '/a-propos', label: 'À propos', Icon: Info },
   ],
 };
@@ -41,9 +39,10 @@ export default function Sidebar() {
   const dispatch = useDispatch();
   const utilisateur = useSelector((state) => state.auth.utilisateur);
   const role = utilisateur ? utilisateur.role : 'visiteur';
+  const [menuOuvert, setMenuOuvert] = useState(false);
 
   return (
-    <nav className="sidebar">
+    <nav className="sidebar" onMouseLeave={() => setMenuOuvert(false)}>
 
       <Link to="/" className="sidebar_logo">
         <img src={logo} alt="" width="36" height="36" />
@@ -66,18 +65,31 @@ export default function Sidebar() {
         <span className="sidebar_label">Components</span>
       </NavLink>
 
-      {utilisateur && (
-        <Link to="/connexion" className="sidebar_item" onClick={() => dispatch(deconnecter())}>
-          <LogOut size={22} strokeWidth={1.7} />
-          <span className="sidebar_label">Se déconnecter</span>
-        </Link>
+      {utilisateur && menuOuvert && (
+        <div className="sidebar_menu">
+          <div className="sidebar_menu_header">
+            <strong>{utilisateur.prenom + ' ' + utilisateur.nom}</strong>
+            <span>{utilisateur.email}</span>
+          </div>
+
+          <Link to={'/' + role + '/profil'} className="sidebar_menu_item" onClick={() => setMenuOuvert(false)}>
+            <User size={18} />
+            Mon profil
+          </Link>
+
+          <Link to="/connexion" className="sidebar_menu_item" onClick={() => dispatch(deconnecter())}>
+            <LogOut size={18} />
+            Se déconnecter
+          </Link>
+        </div>
       )}
 
       {utilisateur && (
-        <div className="sidebar_user">
+        <button className="sidebar_user" onClick={() => setMenuOuvert(!menuOuvert)}>
           <span className="sidebar_avatar">{utilisateur.prenom[0] + utilisateur.nom[0]}</span>
-          <span className="sidebar_label">{utilisateur.prenom + " " + utilisateur.nom}</span>
-        </div>
+          <span className="sidebar_label">{utilisateur.prenom + ' ' + utilisateur.nom}</span>
+          <ChevronUp size={18} className="sidebar_label" />
+        </button>
       )}
 
     </nav>

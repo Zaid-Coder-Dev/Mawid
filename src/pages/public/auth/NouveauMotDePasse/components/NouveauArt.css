@@ -1,0 +1,134 @@
+.nouveau_art {
+  position: absolute;
+  inset: 0 0 110px 0;
+  z-index: -1;
+}
+
+.nouveau_art_scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.nouveau_art_sun_glow {
+  fill: var(--coral);
+  fill-opacity: 0.25;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nouveau_art_breathe 6s ease-in-out infinite alternate;
+}
+
+.nouveau_art_sun {
+  fill: var(--coral);
+}
+
+.nouveau_art_ring {
+  fill: none;
+  stroke: var(--white);
+  stroke-opacity: 0.35;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 9;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nouveau_art_turn 40s linear infinite;
+}
+
+.nouveau_art_card {
+  animation: nouveau_art_bob 5s ease-in-out infinite alternate;
+}
+
+.nouveau_art_card_box {
+  fill: var(--indigo-deep);
+  fill-opacity: 0.55;
+  stroke: var(--white);
+  stroke-opacity: 0.35;
+  stroke-width: 1.5;
+}
+
+.nouveau_art_field {
+  fill: var(--white);
+}
+
+.nouveau_art_dot {
+  fill: var(--indigo-deep);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nouveau_art_type 8s ease-in-out infinite both;
+}
+
+.nouveau_art_seg_back {
+  fill: var(--white);
+  fill-opacity: 0.2;
+}
+
+.nouveau_art_seg {
+  fill: var(--coral);
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: nouveau_art_fill 8s ease-in-out infinite both;
+}
+
+@keyframes nouveau_art_type {
+  0%,
+  6% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  12%,
+  88% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+@keyframes nouveau_art_fill {
+  0%,
+  4% {
+    transform: scaleX(0);
+  }
+  14%,
+  90% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes nouveau_art_breathe {
+  from {
+    transform: scale(0.92);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes nouveau_art_turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nouveau_art_bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nouveau_art_sun_glow,
+  .nouveau_art_ring,
+  .nouveau_art_card,
+  .nouveau_art_dot,
+  .nouveau_art_seg {
+    animation: none;
+  }
+}

@@ -1,0 +1,17 @@
+.auth_brand {
+  position: absolute;
+  top: 28px;
+  left: 40px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth_brand img {
+  height: 32px;
+}

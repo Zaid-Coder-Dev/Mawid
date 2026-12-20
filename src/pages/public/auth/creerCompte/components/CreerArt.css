@@ -1,0 +1,67 @@
+.art_creer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.art_scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.art_blob {
+  fill: var(--white);
+  fill-opacity: 0.1;
+}
+
+.art_anneau {
+  fill: none;
+  stroke: var(--white);
+  stroke-opacity: 0.35;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 9;
+}
+
+/* The ring and its dots turn slowly around the group */
+.art_orbite {
+  transform-origin: 200px 270px;
+  animation: art_tourne 40s linear infinite;
+}
+
+@keyframes art_tourne {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.art_personne {
+  animation: art_bob 4s ease-in-out infinite alternate;
+}
+
+@keyframes art_bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-8px);
+  }
+}
+
+.art_contour {
+  stroke: var(--indigo-deep);
+  stroke-width: 4;
+}
+
+.art_indigo { fill: var(--indigo); }
+.art_coral { fill: var(--coral); }
+.art_white { fill: var(--white); }
+.art_light { fill: var(--indigo-50); }
+.art_coral_light { fill: var(--coral-50); }
+
+@media (prefers-reduced-motion: reduce) {
+  .art_orbite,
+  .art_personne {
+    animation: none;
+  }
+}

@@ -1,44 +1,253 @@
-.profil_head {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
+.profil {
+  width: 100%;
 }
 
-.profil_head_text {
+/* Banner */
+.profil_banner {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 32px 28px;
+  border-radius: 20px;
+  background: var(--indigo-deep);
+  color: var(--white);
+}
+
+.profil_blob {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(22px);
+  animation: profil_drift 15s ease-in-out infinite alternate;
+}
+
+.profil_blob_1 {
+  width: 190px;
+  height: 190px;
+  top: -70px;
+  left: -30px;
+  background: var(--indigo);
+}
+
+.profil_blob_2 {
+  width: 120px;
+  height: 120px;
+  top: -34px;
+  right: -20px;
+  background: var(--coral);
+  opacity: 0.85;
+  animation-duration: 20s;
+  animation-direction: alternate-reverse;
+}
+
+.profil_blob_3 {
+  width: 150px;
+  height: 110px;
+  left: 42%;
+  bottom: -60px;
+  background: var(--indigo);
+  opacity: 0.8;
+  animation-duration: 24s;
+}
+
+@keyframes profil_drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(44px, -18px) scale(1.2);
+  }
+}
+
+.profil_head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.profil_head .avatar {
+  flex: none;
+  border: 3px solid var(--white);
+}
+
+.profil_who {
   flex: 1;
+  min-width: 180px;
 }
 
 .profil_name {
   margin: 0;
-  color: var(--ink);
-  font-size: 20px;
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
 }
 
-.profil_email {
+.profil_who span {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+}
+
+/* Sections as a long vertical list */
+.profil_section {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.profil > .profil_section:last-child {
+  border-bottom: 0;
+}
+
+.profil_section h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.profil_ligne {
+  display: flex;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.profil_ligne:first-child {
+  padding-top: 0;
+}
+
+.profil_ligne:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.profil_label {
+  flex: none;
+  width: 170px;
   color: var(--muted);
   font-size: 14px;
 }
 
+.profil_value {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.profil_value_ligne {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.profil_vide {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.profil_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.profil_lien {
+  border: 0;
+  background: none;
+  color: var(--indigo);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Edit mode */
 .profil_form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profil_grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
+.profil_choix_groupe {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profil_choix {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.profil_choix_on {
+  border-color: var(--indigo);
+  background: var(--indigo-50);
+  color: var(--indigo-deep);
+}
+
+.profil_actions_barre {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
 .profil_actions {
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
-  margin-top: 24px;
+  gap: 10px;
+}
+
+.profil_erreur {
+  margin: 0;
+  font-size: 13px;
+  color: var(--danger);
+}
+
+.profil_succes {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--indigo);
 }
 
 @media (max-width: 760px) {
-  .profil_head {
-    flex-wrap: wrap;
+  .profil_section {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 
-  .profil_form {
+  .profil_ligne {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .profil_label {
+    width: auto;
+  }
+
+  .profil_grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profil_blob {
+    animation: none;
   }
 }

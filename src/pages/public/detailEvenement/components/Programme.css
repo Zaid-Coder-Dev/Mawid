@@ -1,0 +1,19 @@
+.programme_row {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.programme_time {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--indigo);
+}
+
+.programme_title {
+  font-weight: 600;
+}
+
+.programme_room {
+  font-size: 14px;
+  color: var(--muted);
+}

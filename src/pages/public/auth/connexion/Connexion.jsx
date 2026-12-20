@@ -1,4 +1,8 @@
 import "./Connexion.css";
+import Background from "../../../../components/Background";
+import AuthPanel from "../components/AuthPanel";
+import AuthBrand from "../components/AuthBrand";
+import ConnexionArt from "./components/ConnexionArt";
 
 import { Link } from "react-router-dom";
 import { useState } from "react";
@@ -61,7 +65,9 @@ export default function Connexion() {
 
   return (
     <div className="connexion_page">
+      <Background />
       <div className="connexion_form_side">
+        <AuthBrand />
         <div className="connexion_box">
           <h1>Bon retour</h1>
           <p className="connexion_sub">Connectez-vous pour retrouver vos événements.</p>
@@ -83,7 +89,9 @@ export default function Connexion() {
           <p className="connexion_footer">Pas encore de compte ? <Link to="/creer-un-compte">Créer un compte</Link></p>
         </div>
       </div>
-      <div className="connexion_art_side"></div>
+      <AuthPanel titre="Vos événements vous attendent.">
+        <ConnexionArt />
+      </AuthPanel>
     </div>
   );
 }

@@ -5,6 +5,10 @@ import { PrimaryButton } from "../../../../components/buttons";
 import { PasswordInput } from "../../../../components/inputs";
 import { changerMotDePasse , connecter } from "../../../../store/slices/auth_slice";
 import "./NouveauMotDePasse.css";
+import Background from "../../../../components/Background";
+import AuthPanel from "../components/AuthPanel";
+import AuthBrand from "../components/AuthBrand";
+import NouveauArt from "./components/NouveauArt";
 
 export default function NouveauMotDePasse() {
   const [password, setPassword] = useState("");
@@ -39,42 +43,47 @@ export default function NouveauMotDePasse() {
     navigate(`/${user.role}/dashboard`, { replace: true });
   }
 
+  let content;
+
   if (!reinitialisation || !reinitialisation.verifie) {
-    return (
-      <div className="nouveau_page">
-        <div className="nouveau_form_side">
-          <div className="nouveau_box">
-            <h1>Lien invalide</h1>
-            <p className="nouveau_sub">Faites d'abord une demande de réinitialisation.</p>
-            <p className="nouveau_footer"><Link to="/mot-de-passe-oublie">Mot de passe oublié ?</Link></p>
+    content = (
+      <div className="nouveau_box">
+        <h1>Lien invalide</h1>
+        <p className="nouveau_sub">Faites d'abord une demande de réinitialisation.</p>
+        <p className="nouveau_footer"><Link to="/mot-de-passe-oublie">Mot de passe oublié ?</Link></p>
+      </div>
+    );
+  } else {
+    content = (
+      <div className="nouveau_box">
+        <h1>Nouveau mot de passe</h1>
+        <p className="nouveau_sub">Choisissez un nouveau mot de passe pour votre compte.</p>
+        <form className="nouveau_form" onSubmit={handleform} noValidate>
+          <div>
+            <PasswordInput value={password} label="Nouveau mot de passe" placeholder="••••••••" onChange={(e) => setPassword(e.target.value)} />
+            {errors.password && <p className="nouveau_field_error">{errors.password}</p>}
           </div>
-        </div>
-        <div className="nouveau_art_side"></div>
+          <div>
+            <PasswordInput value={confirm} label="Confirmer le mot de passe" placeholder="••••••••" onChange={(e) => setConfirm(e.target.value)} />
+            {errors.confirm && <p className="nouveau_field_error">{errors.confirm}</p>}
+          </div>
+          <PrimaryButton text="Enregistrer" />
+        </form>
+        <p className="nouveau_footer"><Link to="/connexion">Retour à la connexion</Link></p>
       </div>
     );
   }
 
   return (
     <div className="nouveau_page">
+      <Background />
       <div className="nouveau_form_side">
-        <div className="nouveau_box">
-          <h1>Nouveau mot de passe</h1>
-          <p className="nouveau_sub">Choisissez un nouveau mot de passe pour votre compte.</p>
-          <form className="nouveau_form" onSubmit={handleform} noValidate>
-            <div>
-              <PasswordInput value={password} label="Nouveau mot de passe" placeholder="••••••••" onChange={(e) => setPassword(e.target.value)} />
-              {errors.password && <p className="nouveau_field_error">{errors.password}</p>}
-            </div>
-            <div>
-              <PasswordInput value={confirm} label="Confirmer le mot de passe" placeholder="••••••••" onChange={(e) => setConfirm(e.target.value)} />
-              {errors.confirm && <p className="nouveau_field_error">{errors.confirm}</p>}
-            </div>
-            <PrimaryButton text="Enregistrer" />
-          </form>
-          <p className="nouveau_footer"><Link to="/connexion">Retour à la connexion</Link></p>
-        </div>
+        <AuthBrand />
+        {content}
       </div>
-      <div className="nouveau_art_side"></div>
+      <AuthPanel titre="Un nouveau départ.">
+        <NouveauArt />
+      </AuthPanel>
     </div>
   );
 }

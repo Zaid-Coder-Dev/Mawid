@@ -1,0 +1,15 @@
+.intervenant {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.intervenant_name {
+  font-weight: 600;
+}
+
+.intervenant_role {
+  font-size: 14px;
+  color: var(--muted);
+}

@@ -1,11 +1,13 @@
 .nouveau_page {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: 100vh;
-  background: var(--bg);
+  height: 100vh;
+  overflow: hidden;
 }
 
 .nouveau_form_side {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -50,12 +52,19 @@
   color: var(--indigo);
 }
 
-.nouveau_art_side {
-  background: var(--indigo-50);
-}
 
 .nouveau_field_error {
   margin: 6px 0 0;
   font-size: 13px;
   color: var(--danger);
+}
+
+@media (max-width: 900px) {
+  .nouveau_page {
+    grid-template-columns: 1fr;
+  }
+
+  .nouveau_form_side {
+    padding: 32px 24px;
+  }
 }

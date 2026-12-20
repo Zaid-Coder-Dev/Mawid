@@ -1,11 +1,13 @@
 .connexion_page {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: 100vh;
-  background: var(--bg);
+  height: 100vh;
+  overflow: hidden;
 }
 
 .connexion_form_side {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -50,8 +52,10 @@
   color: var(--indigo);
 }
 
-.connexion_art_side {
-  background: var(--indigo-50);
+@media (max-width: 900px) {
+  .connexion_page {
+    grid-template-columns: 1fr;
+  }
 }
 
 .connexion_forgot {

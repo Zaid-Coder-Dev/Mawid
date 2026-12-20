@@ -1,0 +1,65 @@
+/* Base color: stays on the screen */
+.bg_base {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: linear-gradient(135deg, var(--indigo-50), var(--coral-50));
+}
+
+/* The shapes follow the page when we scroll */
+.bg_wrap {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/*
+  The tile is 1800px tall and starts one tile above the page.
+  It slides down by exactly one tile, then starts again: nobody sees the jump.
+*/
+.bg_tile {
+  --h: 1800px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--h) * -1);
+  bottom: 0;
+  will-change: transform;
+  animation: bg_slide 180s linear infinite;
+}
+
+.bg_svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Overall strength of the shapes: lower it if they distract (0 to 1) */
+  opacity: 0.85;
+}
+
+@keyframes bg_slide {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(var(--h));
+  }
+}
+
+/* Colors come from the app variables */
+.bg_f_i { fill: var(--indigo); }
+.bg_f_c { fill: var(--coral); }
+.bg_f_d { fill: var(--indigo-deep); }
+.bg_s_i { stroke: var(--indigo); }
+.bg_s_c { stroke: var(--coral); }
+.bg_s_d { stroke: var(--indigo-deep); }
+.bg_stop_i { stop-color: var(--indigo); }
+.bg_stop_c { stop-color: var(--coral); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bg_tile {
+    animation: none;
+  }
+}

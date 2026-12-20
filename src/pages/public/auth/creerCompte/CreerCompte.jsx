@@ -5,6 +5,10 @@ import { PrimaryButton } from "../../../../components/buttons";
 import { TextInput, EmailInput, PasswordInput, Radio } from "../../../../components/inputs";
 import { ajouterUtilisateur, connecter } from "../../../../store/slices/auth_slice";
 import "./CreerCompte.css";
+import Background from "../../../../components/Background";
+import AuthPanel from "../components/AuthPanel";
+import AuthBrand from "../components/AuthBrand";
+import CreerArt from "./components/CreerArt";
 
 export default function CreerCompte() {
   const [prenom, setPrenom] = useState("");
@@ -67,30 +71,36 @@ export default function CreerCompte() {
 
   return (
     <div className="creer_page">
+      <Background />
       <div className="creer_form_side">
+        <AuthBrand />
         <div className="creer_box">
           <h1>Créer un compte</h1>
           <p className="creer_sub">Rejoignez la communauté Mawid.</p>
           <form className="creer_form" onSubmit={handleform} noValidate>
-            <div>
-              <TextInput value={prenom} label="Prénom" placeholder="Ex. Nadia" onChange={(e) => setPrenom(e.target.value)} />
-              {errors.prenom && <p className="creer_field_error">{errors.prenom}</p>}
-            </div>
-            <div>
-              <TextInput value={nom} label="Nom" placeholder="Ex. Benali" onChange={(e) => setNom(e.target.value)} />
-              {errors.nom && <p className="creer_field_error">{errors.nom}</p>}
+            <div className="creer_row">
+              <div>
+                <TextInput value={prenom} label="Prénom" placeholder="Ex. Nadia" onChange={(e) => setPrenom(e.target.value)} />
+                {errors.prenom && <p className="creer_field_error">{errors.prenom}</p>}
+              </div>
+              <div>
+                <TextInput value={nom} label="Nom" placeholder="Ex. Benali" onChange={(e) => setNom(e.target.value)} />
+                {errors.nom && <p className="creer_field_error">{errors.nom}</p>}
+              </div>
             </div>
             <div>
               <EmailInput value={email} label="E-mail" placeholder="nom@exemple.com" onChange={(e) => setEmail(e.target.value)} />
               {errors.email && <p className="creer_field_error">{errors.email}</p>}
             </div>
-            <div>
-              <PasswordInput value={password} label="Mot de passe" placeholder="••••••••" onChange={(e) => setPassword(e.target.value)} />
-              {errors.password && <p className="creer_field_error">{errors.password}</p>}
-            </div>
-            <div>
-              <PasswordInput value={confirm} label="Confirmer le mot de passe" placeholder="••••••••" onChange={(e) => setConfirm(e.target.value)} />
-              {errors.confirm && <p className="creer_field_error">{errors.confirm}</p>}
+            <div className="creer_row">
+              <div>
+                <PasswordInput value={password} label="Mot de passe" placeholder="••••••••" onChange={(e) => setPassword(e.target.value)} />
+                {errors.password && <p className="creer_field_error">{errors.password}</p>}
+              </div>
+              <div>
+                <PasswordInput value={confirm} label="Confirmer" placeholder="••••••••" onChange={(e) => setConfirm(e.target.value)} />
+                {errors.confirm && <p className="creer_field_error">{errors.confirm}</p>}
+              </div>
             </div>
             <div className="creer_role">
               <span>Je veux</span>
@@ -116,7 +126,9 @@ export default function CreerCompte() {
           <p className="creer_footer">Déjà un compte ? <Link to="/connexion">Se connecter</Link></p>
         </div>
       </div>
-      <div className="creer_art_side"></div>
+      <AuthPanel titre="Rejoignez la communauté Mawid.">
+        <CreerArt />
+      </AuthPanel>
     </div>
   );
 }

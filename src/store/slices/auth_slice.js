@@ -18,6 +18,14 @@ const authSlice = createSlice({
     ajouterUtilisateur(state, action) {
       state.utilisateurs.push(action.payload);
     },
+    modifierUtilisateur(state, action) {
+      state.utilisateur = action.payload;
+      for (let i = 0; i < state.utilisateurs.length; i++) {
+        if (state.utilisateurs[i].id === action.payload.id) {
+          state.utilisateurs[i] = action.payload;
+        }
+      }
+    },
     demanderReinitialisation(state, action) {
       state.reinitialisation = {
         email: action.payload.email,
@@ -42,6 +50,7 @@ const authSlice = createSlice({
 export const connecter = authSlice.actions.connecter;
 export const deconnecter = authSlice.actions.deconnecter;
 export const ajouterUtilisateur = authSlice.actions.ajouterUtilisateur;
+export const modifierUtilisateur = authSlice.actions.modifierUtilisateur;
 export const demanderReinitialisation = authSlice.actions.demanderReinitialisation;
 export const verifierCode = authSlice.actions.verifierCode;
 export const changerMotDePasse = authSlice.actions.changerMotDePasse;

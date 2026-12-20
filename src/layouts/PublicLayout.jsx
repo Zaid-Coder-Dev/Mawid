@@ -1,4 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
+import Background from "../components/Background";
 import logoMark from "../assets/logo-mark.png";
 import "./PublicLayout.css";
 
@@ -7,6 +8,7 @@ function PublicLayout(props) {
 
   return (
     <div className="public_layout">
+      <Background />
       <nav className="public_nav">
         <Link to="/" className="public_logo">
           <img src={logoMark} alt="Mawid" />
