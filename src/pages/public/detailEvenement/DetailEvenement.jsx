@@ -5,6 +5,7 @@ import PublicLayout from "../../../layouts/PublicLayout";
 import PageTitle from "../../../components/titles";
 import { EmptyState } from "../../../components/messages";
 import { Card } from "../../../components/cards";
+import { categories } from "../../../data/lists";
 import Cover from "./components/Cover";
 import Infos from "./components/Infos";
 import Programme from "./components/Programme";
@@ -41,8 +42,11 @@ function DetailEvenement() {
       }
     }
 
+    const categorie = categories.find((item) => item.value === event.categorie);
+
     content = (
-      <div className="detail">
+      <div className="detail" style={{ "--tint": categorie.couleur }}>
+        <div className="detail_tint"></div>
         <Link className="page_title_back" to="/evenements">← Événements</Link>
         <Cover event={event} />
         <PageTitle title={event.titre} subtitle={event.ville} />
