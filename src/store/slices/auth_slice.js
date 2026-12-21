@@ -26,6 +26,20 @@ const authSlice = createSlice({
         }
       }
     },
+    suspendreUtilisateur(state, action) {
+      for (let i = 0; i < state.utilisateurs.length; i++) {
+        if (state.utilisateurs[i].id === action.payload) {
+          state.utilisateurs[i].statut = "suspendu";
+        }
+      }
+    },
+    reactiverUtilisateur(state, action) {
+      for (let i = 0; i < state.utilisateurs.length; i++) {
+        if (state.utilisateurs[i].id === action.payload) {
+          state.utilisateurs[i].statut = "actif";
+        }
+      }
+    },
     demanderReinitialisation(state, action) {
       state.reinitialisation = {
         email: action.payload.email,
@@ -51,6 +65,8 @@ export const connecter = authSlice.actions.connecter;
 export const deconnecter = authSlice.actions.deconnecter;
 export const ajouterUtilisateur = authSlice.actions.ajouterUtilisateur;
 export const modifierUtilisateur = authSlice.actions.modifierUtilisateur;
+export const suspendreUtilisateur = authSlice.actions.suspendreUtilisateur;
+export const reactiverUtilisateur = authSlice.actions.reactiverUtilisateur;
 export const demanderReinitialisation = authSlice.actions.demanderReinitialisation;
 export const verifierCode = authSlice.actions.verifierCode;
 export const changerMotDePasse = authSlice.actions.changerMotDePasse;
