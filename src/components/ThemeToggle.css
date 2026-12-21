@@ -1,0 +1,25 @@
+.theme_toggle {
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.theme_toggle_round {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--indigo);
+}
+
+.theme_toggle_round:hover {
+  background: var(--indigo-50);
+}

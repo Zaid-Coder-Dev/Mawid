@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import Background from "../components/Background";
+import ThemeToggle from "../components/ThemeToggle";
 import logoMark from "../assets/logo-mark.png";
 import "./PublicLayout.css";
 
@@ -18,6 +19,7 @@ function PublicLayout(props) {
           <Link to="/">Accueil</Link>
           <Link to="/evenements">Événements</Link>
           <Link to="/test">Components test</Link>
+          <ThemeToggle className="theme_toggle theme_toggle_round" />
           <div className="public_split">
             <button className="public_split_left" onClick={() => navigate("/connexion")}>
               Connexion

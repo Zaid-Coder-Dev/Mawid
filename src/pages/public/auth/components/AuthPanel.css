@@ -3,6 +3,15 @@
   isolation: isolate;
   height: 100%;
   color: var(--white);
+  --bg: #FAF7F2;
+  --white: #FFFFFF;
+  --ink: #1B1633;
+  --muted: #5E5A73;
+  --line: #ECE7DE;
+  --indigo: #5B4BD9;
+  --indigo-50: #ECE9FB;
+  --coral: #F0643C;
+  --coral-50: #FFF1EE;
 }
 
 .auth_panel_titre {

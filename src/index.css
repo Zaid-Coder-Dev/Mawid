@@ -23,6 +23,37 @@
 
 }
 
+[data-theme="night"] {
+  color-scheme: dark;
+  --bg: #15121C;
+  --white: #1F1B29;
+  --ink: #F4F0E8;
+  --muted: #A39EB0;
+  --line: #322D3F;
+  --indigo: #6C5CE3;
+  --indigo-50: #27224A;
+  --coral: #F2704A;
+  --coral-50: #35211F;
+}
+
+[data-theme="night"] .btn_primary,
+[data-theme="night"] .btn_danger,
+[data-theme="night"] .filter_pill_active,
+[data-theme="night"] .sidebar_item.active,
+[data-theme="night"] .sidebar_item.active svg,
+[data-theme="night"] .sidebar_avatar,
+[data-theme="night"] .status_complet,
+[data-theme="night"] .datebadge_indigo,
+[data-theme="night"] .public_split_right,
+[data-theme="night"] .profil_banner,
+[data-theme="night"] .hero_search .iconbtn {
+  color: #FFFFFF;
+}
+
+[data-theme="night"] .bg_wrap:not(.bg_night) .bg_svg {
+  opacity: 0.6;
+}
+
 body {
   margin: 0;
   background: var(--bg);

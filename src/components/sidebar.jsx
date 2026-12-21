@@ -5,6 +5,7 @@ import { LayoutDashboard, CalendarDays, Ticket, User, Info, ChevronUp, CirclePlu
 
 import logo from '../assets/logo-mark.png';
 import { deconnecter } from '../store/slices/auth_slice';
+import ThemeToggle from './ThemeToggle';
 import './sidebar.css';
 
 const links = {
@@ -64,6 +65,8 @@ export default function Sidebar() {
         <FlaskConical size={22} strokeWidth={1.7} />
         <span className="sidebar_label">Components</span>
       </NavLink>
+
+      <ThemeToggle className="theme_toggle sidebar_item" label={true} />
 
       {utilisateur && menuOuvert && (
         <div className="sidebar_menu">
