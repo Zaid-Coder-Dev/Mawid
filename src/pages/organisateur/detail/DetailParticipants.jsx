@@ -27,7 +27,9 @@ function DetailParticipants(props) {
   const participants = allInscriptions
     .filter((i) => Number(i.evenementId) === Number(props.eventId))
     .map((i) => {
-      const u = allUtilisateurs.find((x) => Number(x.id) === Number(i.participantId));
+      const u = allUtilisateurs.find(
+        (x) => Number(x.id) === Number(i.participantId)
+      );
       return {
         ...i,
         prenom: u ? u.prenom : "Inconnu",
@@ -37,7 +39,9 @@ function DetailParticipants(props) {
     });
 
   const filtres = participants.filter((p) =>
-    (p.prenom + " " + p.nom).toLowerCase().includes(recherche.toLowerCase())
+    (p.prenom + " " + p.nom)
+      .toLowerCase()
+      .includes(recherche.toLowerCase())
   );
 
   function confirmerRetrait() {
@@ -47,9 +51,33 @@ function DetailParticipants(props) {
     setARetirer(null);
   }
 
+  // ✅ Marque le bouton actif selon la présence enregistrée
+  function boutonPresence(p, valeur, label) {
+    const actif = p.presence === valeur;
+    return (
+      <SecondaryButton
+        key={valeur}
+        text={label}
+        onClick={() =>
+          dispatch(
+            updateParticipantPresence({
+              inscriptionId: p.id,
+              presence: valeur,
+            })
+          )
+        }
+        // Si SecondaryButton accepte une prop "active" / "className", ajoute-la :
+        // active={actif}
+      />
+    );
+  }
+
   const lignes = filtres.map((p) => [
     <div className="detail_participant_cell" key={p.id}>
-      <Avatar initials={p.prenom[0] + p.nom[0]} size={36} />
+      <Avatar
+        initials={(p.prenom[0] || "?") + (p.nom[0] || "")}
+        size={36}
+      />
       <div>
         <div>{p.prenom + " " + p.nom}</div>
         <div>{p.email}</div>
@@ -57,11 +85,40 @@ function DetailParticipants(props) {
     </div>,
     p.numeroReservation || "RES-0" + p.id,
     <StatusTag status={p.statut} key={"st-" + p.id} />,
+
+    // ✅ AFFICHAGE DE L'ÉTAT DE PRÉSENCE + boutons
     <div className="detail_presence" key={"pr-" + p.id}>
-      <SecondaryButton text="Présent" onClick={() => dispatch(updateParticipantPresence({ inscriptionId: p.id, presence: "present" }))} />
-      <SecondaryButton text="Absent" onClick={() => dispatch(updateParticipantPresence({ inscriptionId: p.id, presence: "absent" }))} />
+      <span
+        className={
+          "detail_presence_badge" +
+          (p.presence === "present"
+            ? " detail_presence_present"
+            : p.presence === "absent"
+            ? " detail_presence_absent"
+            : "")
+        }
+      >
+        {p.presence === "present"
+          ? "Présent"
+          : p.presence === "absent"
+          ? "Absent"
+          : "Non marqué"}
+      </span>
+
+      <div className="detail_presence_actions">
+        {boutonPresence(p, "present", "Présent")}
+        {boutonPresence(p, "absent", "Absent")}
+      </div>
     </div>,
-    <DangerButton key={"rm-" + p.id} text="Retirer" onClick={() => { setARetirer(p); setPopupRetirer(true); }} />,
+
+    <DangerButton
+      key={"rm-" + p.id}
+      text="Retirer"
+      onClick={() => {
+        setARetirer(p);
+        setPopupRetirer(true);
+      }}
+    />,
   ]);
 
   return (
@@ -73,18 +130,31 @@ function DetailParticipants(props) {
       />
 
       {filtres.length === 0 ? (
-        <EmptyState title="Aucun participant" text="Aucun participant trouvé." />
+        <EmptyState
+          title="Aucun participant"
+          text="Aucun participant trouvé."
+        />
       ) : (
         <DataTable
-          columns={["PARTICIPANT", "RÉSERVATION", "STATUT", "PRÉSENCE", "ACTIONS"]}
+          columns={[
+            "PARTICIPANT",
+            "RÉSERVATION",
+            "STATUT",
+            "PRÉSENCE",
+            "ACTIONS",
+          ]}
           rows={lignes}
         />
       )}
 
       {popupRetirer && aRetirer && (
         <Popup
-          title={"Retirer " + aRetirer.prenom + " " + aRetirer.nom + " ?"}
-          body={"Sa réservation sera annulée. Le participant sera prévenu par e-mail."}
+          title={
+            "Retirer " + aRetirer.prenom + " " + aRetirer.nom + " ?"
+          }
+          body={
+            "Sa réservation sera annulée. Le participant sera prévenu par e-mail."
+          }
           textArea={true}
           textAreaLabel="Motif (envoyé au participant)"
           textAreaValue={motif}

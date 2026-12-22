@@ -15,7 +15,9 @@ export default function EventPreviewCard(props) {
   const { event } = props;
   const [imgError, setImgError] = useState(false);
 
-  const categorie = categories.find((item) => item.value === event.categorie);
+  const categorie = categories.find(
+    (item) => item.value === event.categorie?.toLowerCase()
+  );
   const date = new Date(event.dateDebut);
   const day = date.getDate();
   const month = date.toLocaleDateString("fr-FR", { month: "short" });
@@ -28,7 +30,13 @@ export default function EventPreviewCard(props) {
   const couleur = categorie?.couleur || "#9fd3dd";
   const hasImg = Boolean(event.image) && !imgError;
 
-  /* Dégradé coloré basé sur la catégorie */
+  /* ✅ Gère : URL absolue, data URI base64, ou chemin relatif public */
+  const imageSrc = event.image
+    ? event.image.startsWith("http") || event.image.startsWith("data:")
+      ? event.image
+      : process.env.PUBLIC_URL + event.image
+    : "";
+
   const degrade = `
     radial-gradient(circle at 88% 18%, rgba(255,255,255,.30) 0, transparent 40%),
     radial-gradient(circle at 10% 85%, rgba(255,255,255,.15) 0, transparent 32%),
@@ -37,7 +45,6 @@ export default function EventPreviewCard(props) {
 
   return (
     <article className="event_preview">
-      {/* ✅ le dégradé est TOUJOURS en fond ; l'image passe par-dessus si valide */}
       <div
         className="event_cover"
         style={{ "--glass": couleur, backgroundImage: degrade }}
@@ -45,17 +52,19 @@ export default function EventPreviewCard(props) {
         {hasImg && (
           <img
             className="event_cover_img"
-            src={process.env.PUBLIC_URL + event.image}
+            src={imageSrc}
             alt=""
             onError={() => setImgError(true)}
           />
         )}
 
-        <div className="event_cover_row">
-          {event.categorie ? <Chip text={event.categorie} /> : null}
-          <StatusTag status={event.statut} />
+        <div className="event_cover_content">
+          <div className="event_cover_row">
+            {event.categorie ? <Chip text={event.categorie} /> : null}
+            <StatusTag status={event.statut} />
+          </div>
+          <DateBadge day={day} month={month} />
         </div>
-        <DateBadge day={day} month={month} />
       </div>
 
       <div className="event_preview_body">
@@ -71,13 +80,17 @@ export default function EventPreviewCard(props) {
           <span className="event_preview_price">
             {event.prix === 0 ? "Gratuit" : event.prix + " MAD"}
           </span>
-          <span className={"event_preview_left" + (left <= 0 ? " event_preview_left_full" : "")}>
+          <span
+            className={
+              "event_preview_left" +
+              (left <= 0 ? " event_preview_left_full" : "")
+            }
+          >
             {left <= 0 ? "Complet" : left + (left === 1 ? " place" : " places")}
           </span>
         </div>
       </div>
 
-      {/* ✅ Bandeau utilisateur avec props.user directement */}
       {props.user && (
         <div className="event_preview_user">
           <span className="event_preview_user_name">

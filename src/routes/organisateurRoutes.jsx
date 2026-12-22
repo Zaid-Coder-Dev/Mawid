@@ -5,7 +5,7 @@ import OrganisateurDashboard from "../pages/organisateur/dashboard/organisateur_
 import OrganisateurEvenements from "../pages/organisateur/evenements/organisateur_evenements";
 import OrganisateurCreerEvenement from "../pages/organisateur/creer/CreerEvenement";
 import DetailEvenement from "../pages/organisateur/detail/DetailEvenement";
-import ModifierEvenement from "../pages/organisateur/modifier/ModifierEvenement";
+
 import OrganisateurProfil from "../pages/organisateur/profil/OrganisateurProfil";
 
 export default function OrganisateurRoutes() {
@@ -49,14 +49,6 @@ export default function OrganisateurRoutes() {
         }
       />
 
-      <Route
-        path="evenements/:id/modifier"
-        element={
-          <AppShell role="organisateur">
-            <ModifierEvenement />
-          </AppShell>
-        }
-      />
 
       <Route
         path="profil"

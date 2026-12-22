@@ -1,48 +1,151 @@
+/* ===== Carte ===== */
 .event_preview {
-  background: #fff;
-  border: 1px solid var(--line, #eee);
-  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, .04);
-  width: 100%;
+  box-shadow: 0 6px 22px rgba(31, 41, 55, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.event_preview:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(31, 41, 55, 0.14);
+}
+
+/* ===== Couverture ===== */
 .event_cover {
-  position: relative;
+  position: relative;          /* nécessaire pour le z-index */
+  overflow: hidden;
+  height: 170px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  height: 220px;
-  padding: 16px;
   background-size: cover;
   background-position: center;
-  background-repeat: no-repeat;
-  color: #1a1a2e;
 }
 
-/* ✅ plus besoin de redéfinir le dégradé ici : il est inline */
-.event_cover_placeholder {
-  background-color: transparent;
+/* Image en arrière-plan */
+.event_cover_img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* Voile sombre pour la lisibilité du texte sur image */
+.event_cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.28) 0%,
+    rgba(0, 0, 0, 0.05) 55%,
+    rgba(0, 0, 0, 0.20) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Contenu (chips + date) toujours au-dessus de l'image */
+.event_cover_content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
 }
 
 .event_cover_row {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
 }
 
+/* ===== Corps ===== */
 .event_preview_body {
-  padding: 18px 20px 20px;
+  padding: 14px 16px 16px;
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.event_preview_title { margin: 0; font-size: 20px; font-weight: 800; }
-.event_preview_place { font-size: 14px; color: var(--muted, #6b7280); margin-bottom: 8px; }
-.event_preview_count { font-size: 13px; color: var(--muted, #6b7280); margin: 6px 0 14px; }
-.event_preview_bottom { display: flex; justify-content: space-between; align-items: center; }
-.event_preview_price { font-size: 20px; font-weight: 800; }
-.event_preview_left { font-size: 14px; color: var(--muted, #6b7280); }
-.event_preview_left_full { color: var(--ink, #1a1a2e); font-weight: 600; }
+.event_preview_title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1f2937;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.event_preview_place {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+
+.event_preview_count {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+/* ===== Bas de carte ===== */
+.event_preview_bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.event_preview_price {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.event_preview_left {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #059669;
+  background: rgba(5, 150, 105, 0.1);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.event_preview_left_full {
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.1);
+}
+
+/* ===== Bandeau utilisateur ===== */
+.event_preview_user {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 16px;
+  border-top: 1px solid #f1f5f9;
+  background: #fafafa;
+}
+
+.event_preview_user_name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.event_preview_user_email {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  word-break: break-all;
+}

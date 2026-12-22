@@ -523,3 +523,250 @@
     font-size: 12px;
   }
 }
+
+.detail_presence {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.detail_presence_badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #e5e7eb;
+  color: #374151;
+  width: fit-content;
+}
+
+.detail_presence_present {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.detail_presence_absent {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.detail_presence_actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+/* ================= OVERLAY & DIALOG ================= */
+.dialog_overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.dialog {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  width: min(560px, 92vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  z-index: 1001;
+}
+
+.dialog_title {
+  margin: 0 0 1rem 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.dialog_actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* ================= BANDEAU UTILISATEUR ================= */
+.dialog_user {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.6rem 0.8rem;
+  background: #f3f4f6;
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.dialog_user_name {
+  font-weight: 600;
+  color: #111827;
+}
+
+.dialog_user_email {
+  color: #6b7280;
+}
+
+/* ================= POPUP IMAGE — CENTRAGE ================= */
+.detail_image_popup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;        /* ✅ centre horizontalement */
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+/* Wrapper centré autour de l'aperçu */
+.detail_image_preview_wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 180px;
+  background: #f9fafb;
+  border-radius: 10px;
+  padding: 0.5rem;
+}
+
+/* L'image : entière, proportionnée, centrée */
+.detail_image_preview {
+  display: block;
+  max-width: 100%;
+  max-height: 240px;
+  width: auto;
+  height: auto;
+  object-fit: contain;        /* ✅ pas de recadrage */
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  margin: 0 auto;             /* ✅ centrage horizontal */
+}
+
+/* Placeholder quand pas d'image */
+.detail_image_placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 320px;
+  height: 180px;
+  color: #9ca3af;
+  font-size: 0.9rem;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  background: #f9fafb;
+}
+
+/* ================= ZONE DE DROP ================= */
+.filedrop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 320px;           /* ✅ même largeur que l'aperçu */
+  padding: 1rem;
+  border: 2px dashed #cbd5e1;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #f8fafc;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.filedrop:hover {
+  border-color: #6366f1;
+  background: #eef2ff;
+}
+
+.filedrop_input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;                 /* ✅ caché mais cliquable */
+  cursor: pointer;
+}
+
+.filedrop_text {
+  color: #374151;
+  font-size: 0.9rem;
+  pointer-events: none;       /* ✅ le clic passe à l'input */
+  text-align: center;
+}
+
+/* ================= ALERTE AU-DESSUS DE "REMPLISSAGE" ================= */
+.detail_alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 0.9rem;
+}
+
+.detail_alert_icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.detail_alert_body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.detail_alert_title {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.detail_alert_text {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+/* Info (par défaut) */
+.detail_alert_info {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+  color: #3730a3;
+}
+.detail_alert_info .detail_alert_icon {
+  background: #6366f1;
+  color: #fff;
+}
+
+/* Warning (presque complet) */
+.detail_alert_warning {
+  background: #fef3c7;
+  border-color: #fde68a;
+  color: #92400e;
+}
+.detail_alert_warning .detail_alert_icon {
+  background: #f59e0b;
+  color: #fff;
+}
+
+/* Danger (complet) */
+.detail_alert_danger {
+  background: #fee2e2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+.detail_alert_danger .detail_alert_icon {
+  background: #ef4444;
+  color: #fff;
+}

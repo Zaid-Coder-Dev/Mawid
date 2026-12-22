@@ -67,7 +67,7 @@ export default function DetailEvenement() {
 
   const onglets = [
     { value: "apercu", label: "Aperçu" },
-    { value: "infos", label: "Informations" },
+    { value: "infos", label: "Modifier" },
     { value: "sessions", label: "Sessions" },
     { value: "participants", label: `Participants (${e.inscrits || 0})` },
     { value: "inscriptions", label: `Inscriptions (${e.inscrits || 0})` },
@@ -171,10 +171,7 @@ export default function DetailEvenement() {
         />
         <StatusTag status={e.statut} />
         <div className="detail_header_actions">
-          <SecondaryButton 
-  text="Modifier" 
-  onClick={() => navigate(`/organisateur/evenements/${e.id}/modifier`)} 
-/>
+
           <DangerButton text="Annuler l'événement" onClick={() => setPopupAnnuler(true)} />
         </div>
       </div>

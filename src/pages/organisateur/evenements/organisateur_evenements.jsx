@@ -24,9 +24,11 @@ function OrganisateurEvenements() {
   const [filtreStatut, setFiltreStatut] = useState("tous");
   const [recherche, setRecherche] = useState("");
 
-  const mesEvenements = evenements.filter(
-    (e) => Number(e.organisateurId) === Number(utilisateur.id)
-  );
+  const mesEvenements = utilisateur
+    ? evenements.filter(
+        (e) => Number(e.organisateurId) === Number(utilisateur.id)
+      )
+    : [];
 
   const statuts = [
     { value: "tous", label: "Tous" },
@@ -38,10 +40,17 @@ function OrganisateurEvenements() {
     { value: "annule", label: "Annulé" },
   ];
 
+  const normaliser = (str) =>
+    (str || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+
   const evenementsFiltres = mesEvenements.filter((e) => {
     const okStatut = filtreStatut === "tous" || e.statut === filtreStatut;
     const okRecherche =
-      recherche === "" || e.titre.toLowerCase().includes(recherche.toLowerCase());
+      recherche === "" ||
+      normaliser(e.titre).includes(normaliser(recherche));
     return okStatut && okRecherche;
   });
 
@@ -69,7 +78,11 @@ function OrganisateurEvenements() {
       </div>
 
       <div className="evenements_filtres">
-        <FilterPills items={statuts} value={filtreStatut} onChange={setFiltreStatut} />
+        <FilterPills
+          items={statuts}
+          value={filtreStatut}
+          onChange={setFiltreStatut}
+        />
         <SearchInput
           placeholder="Rechercher..."
           value={recherche}

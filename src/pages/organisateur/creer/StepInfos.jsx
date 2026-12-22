@@ -22,7 +22,10 @@ function StepInfos(props) {
           label="Catégorie *"
           value={props.formData.categorie}
           onChange={(e) => props.onChange("categorie", e.target.value)}
-          options={categories.map((c) => ({ value: c.value, label: c.label }))}
+          options={categories.map((c) => ({
+            value: c.value,
+            label: c.label,
+          }))}
         />
         <TextInput
           label="Lieu ou adresse *"
@@ -38,12 +41,31 @@ function StepInfos(props) {
         onChange={(e) => props.onChange("description", e.target.value)}
       />
       <div className="creer_row_4">
-        <DateInput label="Début *" value={props.formData.dateDebut} onChange={(e) => props.onChange("dateDebut", e.target.value)} />
-        <TimeInput label="Heure" value={props.formData.heureDebut} onChange={(e) => props.onChange("heureDebut", e.target.value)} />
-        <DateInput label="Fin *" value={props.formData.dateFin} onChange={(e) => props.onChange("dateFin", e.target.value)} />
-        <TimeInput label="Heure" value={props.formData.heureFin} onChange={(e) => props.onChange("heureFin", e.target.value)} />
+        <DateInput
+          label="Début *"
+          value={props.formData.dateDebut}
+          onChange={(e) => props.onChange("dateDebut", e.target.value)}
+        />
+        <TimeInput
+          label="Heure"
+          value={props.formData.heureDebut}
+          onChange={(e) => props.onChange("heureDebut", e.target.value)}
+        />
+        <DateInput
+          label="Fin *"
+          value={props.formData.dateFin}
+          onChange={(e) => props.onChange("dateFin", e.target.value)}
+        />
+        <TimeInput
+          label="Heure"
+          value={props.formData.heureFin}
+          onChange={(e) => props.onChange("heureFin", e.target.value)}
+        />
       </div>
-      <FileInput label="Affiche ou image" onChange={(e) => props.onChange("image", e.target.files[0])} />
+      <FileInput
+        label="Affiche ou image"
+        onChange={(e) => props.onChange("image", e.target.files[0])}
+      />
     </div>
   );
 }
