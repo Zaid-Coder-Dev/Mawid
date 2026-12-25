@@ -1,19 +1,40 @@
+.session_card_wrapper {
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  border-radius: var(--radius);
+}
+
+.session_card_wrapper:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.session_card_wrapper:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 2px;
+}
+
 .session_date {
-  font-size: 13px;
-  color: var(--indigo);
-  font-weight: 500;
-  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 4px;
 }
 
 .session_titre {
   font-size: 15px;
   font-weight: 600;
   color: var(--text);
-  margin: 4px 0;
+  margin: 0 0 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .session_lieu {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--muted);
   margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

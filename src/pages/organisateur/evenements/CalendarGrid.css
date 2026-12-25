@@ -1,43 +1,94 @@
+/* ==========================================================
+   LAYOUT GÉNÉRAL — largeur écran, pas de débordement
+   ========================================================== */
 .calendar_grid_2 {
   display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 24px;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 16px;
   align-items: flex-start;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .calendar_main {
   min-width: 0;
+  max-width: 100%;
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 20px;
+  padding: 14px;
+  box-sizing: border-box;
 }
 
+/* ==========================================================
+   EN-TÊTE — compact
+   ========================================================== */
 .calendar_top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 16px;
+  margin-bottom: 10px;
+  width: 100%;
 }
 
 .calendar_top_left {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .calendar_titre {
-  font-size: 20px;
+  font-size: 16px;
   margin: 0;
   text-transform: capitalize;
   color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* --- Date d'aujourd'hui (badge dans l'en-tête) --- */
+.calendar_today_info {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--indigo-light);
+  color: var(--indigo);
+  font-size: 11px;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calendar_today_label {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 9px;
+  letter-spacing: 0.4px;
+}
+
+.calendar_today_date {
+  font-weight: 600;
+  text-transform: capitalize;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .calendar_nav {
   display: flex;
-  gap: 8px;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .calendar_nav_btn,
@@ -45,10 +96,11 @@
   border: 1px solid var(--border);
   background: var(--white);
   border-radius: var(--radius);
-  padding: 6px 14px;
+  padding: 4px 10px;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text);
+  white-space: nowrap;
 }
 
 .calendar_nav_btn:hover,
@@ -57,19 +109,102 @@
   color: var(--indigo);
 }
 
-.calendar_mois {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
+/* ==========================================================
+   WRAPPERS — SCROLLBAR CACHÉE + DÉGRADÉS
+   ========================================================== */
+.calendar_mois_wrapper,
+.calendar_semaine_wrapper {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.calendar_mois_wrapper::-webkit-scrollbar,
+.calendar_semaine_wrapper::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.calendar_mois_wrapper::after,
+.calendar_semaine_wrapper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 20px;
+  pointer-events: none;
+  background: linear-gradient(
+    to left,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0)
+  );
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+.calendar_mois_wrapper::before,
+.calendar_semaine_wrapper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 20px;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0)
+  );
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.calendar_mois_wrapper[data-scrolled="true"]::before,
+.calendar_semaine_wrapper[data-scrolled="true"]::before {
+  opacity: 1;
+}
+
+.calendar_mois_wrapper[data-at-end="true"]::after,
+.calendar_semaine_wrapper[data-at-end="true"]::after {
+  opacity: 0;
+}
+
+.calendar_mois_wrapper {
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  overflow: hidden;
+  background: var(--white);
+}
+
+.calendar_semaine_wrapper {
+  background: transparent;
+}
+
+/* ==========================================================
+   VUE MOIS — cellules réduites
+   ========================================================== */
+.calendar_mois {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(90px, 1fr));
+  min-width: 630px;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
   background: var(--white);
 }
 
 .calendar_jour_head {
-  padding: 12px;
+  padding: 6px 4px;
   text-align: center;
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 600;
   color: var(--muted);
   background: var(--background);
@@ -81,14 +216,16 @@
 }
 
 .calendar_cell {
-  min-height: 110px;
-  padding: 8px;
+  min-height: 68px;
+  padding: 4px 5px;
   border-top: 1px solid var(--border);
   border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
   background: var(--white);
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .calendar_cell:nth-child(7n) {
@@ -119,18 +256,29 @@
   background: var(--background);
 }
 
+/* --- Jour d'aujourd'hui dans la vue mois --- */
+.calendar_cell_today {
+  background: var(--indigo-light);
+  box-shadow: 0 0 0 2px var(--indigo) inset;
+}
+
+.calendar_cell_today .calendar_num {
+  color: var(--indigo);
+  font-weight: 700;
+}
+
 .calendar_num {
-  font-size: 13px;
+  font-size: 11px;
   color: var(--text);
   font-weight: 500;
 }
 
 .calendar_event {
-  font-size: 11px;
+  font-size: 9px;
   background: var(--indigo-light);
   color: var(--indigo);
-  padding: 3px 6px;
-  border-radius: 4px;
+  padding: 2px 4px;
+  border-radius: 3px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -143,59 +291,95 @@
 }
 
 .calendar_plus {
-  font-size: 11px;
+  font-size: 9px;
   color: var(--muted);
 }
 
+/* ==========================================================
+   VUE SEMAINE — colonnes horizontales (scroll masqué)
+   ========================================================== */
 .calendar_semaine {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(7, minmax(120px, 1fr));
+  gap: 6px;
+  min-width: 840px;
 }
 
 .calendar_semaine_col {
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 8px;
+  padding: 6px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  min-height: 300px;
+  gap: 6px;
+  min-height: 180px;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .calendar_semaine_col_weekend {
   background: var(--indigo-light);
 }
 
+/* --- Jour d'aujourd'hui dans la vue semaine --- */
+.calendar_semaine_col_today {
+  border-color: var(--indigo);
+  box-shadow: 0 0 0 2px var(--indigo) inset;
+}
+
 .calendar_semaine_head {
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 600;
   color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.calendar_semaine_col_today .calendar_semaine_head {
+  color: var(--indigo);
+}
+
+.calendar_today_badge {
+  font-size: 8px;
+  font-weight: 600;
+  color: var(--white);
+  background: var(--indigo);
+  padding: 1px 5px;
+  border-radius: 8px;
+  text-transform: uppercase;
 }
 
 .calendar_vide {
-  font-size: 12px;
+  font-size: 10px;
   color: var(--muted);
   text-align: center;
-  margin-top: 20px;
+  margin-top: 12px;
 }
 
+/* ==========================================================
+   VUE JOUR — cartes réduites
+   ========================================================== */
 .calendar_jour {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  width: 100%;
 }
 
 .calendar_event_card {
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 12px;
+  padding: 8px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
   cursor: pointer;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .calendar_event_card:hover {
@@ -203,38 +387,48 @@
 }
 
 .calendar_event_cat {
-  font-size: 11px;
+  font-size: 9px;
   color: var(--indigo);
   font-weight: 600;
 }
 
 .calendar_event_titre {
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .calendar_event_meta {
-  font-size: 12px;
+  font-size: 10px;
   color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
+/* ==========================================================
+   SIDEBAR — compacte
+   ========================================================== */
 .calendar_side {
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 20px;
+  padding: 14px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .calendar_side_titre {
-  font-size: 16px;
-  margin: 0 0 16px;
+  font-size: 14px;
+  margin: 0 0 10px;
   color: var(--text);
 }
 
 .calendar_side_item {
   border-bottom: 1px solid var(--border);
-  padding: 12px 0;
+  padding: 8px 0;
   cursor: pointer;
 }
 
@@ -247,28 +441,227 @@
 }
 
 .calendar_side_date {
-  font-size: 12px;
+  font-size: 10px;
   color: var(--muted);
 }
 
 .calendar_side_nom {
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--text);
-  margin: 4px 0 8px;
+  margin: 2px 0 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .calendar_side_vide {
-  font-size: 13px;
+  font-size: 11px;
   color: var(--muted);
 }
 
-@media (max-width: 900px) {
+/* ==========================================================
+   RESPONSIVE — TABLETTE (≤ 1024px)
+   ========================================================== */
+@media (max-width: 1024px) {
   .calendar_grid_2 {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .calendar_side {
+    width: 100%;
+  }
+
+  .calendar_titre {
+    font-size: 15px;
+  }
+}
+
+/* ==========================================================
+   RESPONSIVE — MOBILE (≤ 767px)
+   ========================================================== */
+@media (max-width: 767px) {
+  .calendar_main {
+    padding: 8px;
+  }
+
+  .calendar_top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .calendar_top_left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .calendar_titre {
+    font-size: 13px;
+    width: 100%;
+  }
+
+  .calendar_today_info {
+    font-size: 10px;
+    padding: 2px 6px;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .calendar_today_label {
+    font-size: 8px;
+  }
+
+  .calendar_nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .calendar_nav_btn,
+  .calendar_nav_today {
+    flex: 1;
+    text-align: center;
+    padding: 5px 6px;
+    font-size: 11px;
+  }
+
+  .calendar_mois {
+    grid-template-columns: repeat(7, minmax(60px, 1fr));
+    min-width: 420px;
+  }
+
+  .calendar_cell {
+    min-height: 48px;
+    padding: 3px;
+    gap: 1px;
+  }
+
+  .calendar_event {
+    font-size: 8px;
+    padding: 1px 2px;
+  }
+
+  .calendar_num {
+    font-size: 10px;
+  }
+
+  .calendar_jour_head {
+    padding: 4px 2px;
+    font-size: 9px;
   }
 
   .calendar_semaine {
+    grid-template-columns: repeat(7, minmax(90px, 1fr));
+    min-width: 630px;
+  }
+
+  .calendar_semaine_col {
+    min-height: 120px;
+    padding: 4px;
+  }
+
+  .calendar_semaine_head {
+    font-size: 9px;
+  }
+
+  .calendar_jour {
     grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .calendar_event_card {
+    padding: 6px;
+  }
+
+  .calendar_event_titre {
+    font-size: 11px;
+  }
+
+  .calendar_event_meta {
+    font-size: 9px;
+  }
+
+  .calendar_side {
+    padding: 10px;
+  }
+
+  .calendar_side_titre {
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+
+  .calendar_side_nom {
+    font-size: 11px;
+  }
+}
+
+/* ==========================================================
+   RESPONSIVE — PETIT MOBILE (≤ 480px)
+   ========================================================== */
+@media (max-width: 480px) {
+  .calendar_main {
+    padding: 6px;
+  }
+
+  .calendar_titre {
+    font-size: 12px;
+  }
+
+  .calendar_today_info {
+    font-size: 9px;
+    padding: 2px 5px;
+  }
+
+  .calendar_mois {
+    grid-template-columns: repeat(7, minmax(48px, 1fr));
+    min-width: 336px;
+  }
+
+  .calendar_cell {
+    min-height: 40px;
+    padding: 2px;
+  }
+
+  .calendar_event {
+    font-size: 7px;
+    padding: 1px;
+  }
+
+  .calendar_num {
+    font-size: 9px;
+  }
+
+  .calendar_semaine {
+    grid-template-columns: repeat(7, minmax(70px, 1fr));
+    min-width: 490px;
+  }
+
+  .calendar_semaine_col {
+    min-height: 100px;
+    padding: 3px;
+  }
+
+  .calendar_side {
+    padding: 8px;
+  }
+}
+
+/* ==========================================================
+   ACCESSIBILITÉ
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .calendar_mois_wrapper,
+  .calendar_semaine_wrapper {
+    -webkit-overflow-scrolling: auto;
+    scroll-behavior: auto;
+  }
+
+  .calendar_mois_wrapper::before,
+  .calendar_mois_wrapper::after,
+  .calendar_semaine_wrapper::before,
+  .calendar_semaine_wrapper::after {
+    transition: none;
   }
 }
