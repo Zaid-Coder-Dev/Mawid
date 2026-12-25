@@ -1,5 +1,5 @@
 .public_layout {
-  --nav_h: 88px;
+  --nav_h: 72px;
   position: relative;
   min-height: 100vh;
   color: var(--ink);
@@ -55,9 +55,9 @@
 
 .public_split button {
   border: none;
-  padding: 12px 22px;
+  padding: 8px 16px;
   font-family: inherit;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
   cursor: pointer;
 }
@@ -84,7 +84,7 @@
 /* Tablet */
 @media (max-width: 768px) {
   .public_layout {
-    --nav_h: 80px;
+    --nav_h: 68px;
   }
 
   .public_nav {
@@ -96,8 +96,8 @@
   }
 
   .public_split button {
-    padding: 10px 16px;
-    font-size: 14px;
+    padding: 8px 14px;
+    font-size: 13px;
   }
 }
 

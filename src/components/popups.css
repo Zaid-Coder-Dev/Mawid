@@ -91,3 +91,22 @@
     animation: none;
   }
 }
+
+@media (max-width: 550px) {
+  .dialog_overlay {
+    padding: 14px;
+  }
+
+  .dialog {
+    padding: 18px;
+  }
+
+  .dialog_actions {
+    flex-wrap: wrap;
+  }
+
+  .drawer {
+    padding: 16px;
+    border-radius: 0;
+  }
+}

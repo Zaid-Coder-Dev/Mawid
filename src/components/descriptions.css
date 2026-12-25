@@ -20,3 +20,10 @@
   font-weight: 600;
   color: var(--ink);
 }
+
+@media (max-width: 550px) {
+  .description_list {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}

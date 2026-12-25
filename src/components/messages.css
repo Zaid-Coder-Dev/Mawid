@@ -69,3 +69,13 @@
     transform: translateY(12px);
   }
 }
+
+@media (max-width: 550px) {
+  .empty {
+    padding: 22px;
+  }
+
+  .banner {
+    flex-wrap: wrap;
+  }
+}

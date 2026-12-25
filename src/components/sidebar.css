@@ -208,16 +208,9 @@
   white-space: nowrap;
 }
 
-.sidebar_avatar {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
+.sidebar_user .avatar {
   background: var(--coral);
   color: var(--white);
-  font-weight: 600;
 }
 
 @media (max-width: 700px) {

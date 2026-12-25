@@ -15,3 +15,9 @@
 .auth_brand img {
   height: 32px;
 }
+
+.auth_theme {
+  position: absolute;
+  top: 24px;
+  right: 40px;
+}

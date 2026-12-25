@@ -8,6 +8,7 @@ import NouveauMotDePasse from '../pages/public/auth/NouveauMotDePasse/NouveauMot
 import Accueil from '../pages/public/accueil/Accueil';
 import Evenements from '../pages/public/evenements/Evenements';
 import DetailEvenement from '../pages/public/detailEvenement/DetailEvenement';
+import Apropos from '../pages/public/apropos/Apropos';
 export default function publicRoutes() {
   return (
     <>
@@ -20,6 +21,7 @@ export default function publicRoutes() {
       <Route path="/" element={<Accueil />} />
       <Route path="/evenements" element={<Evenements/>} />
       <Route path="/evenements/:id" element={<DetailEvenement />} />
+      <Route path="/a-propos" element={<Apropos />} />
     </>
   );
 }

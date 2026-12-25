@@ -24,3 +24,16 @@
 .data_table tr:last-child td {
   border-bottom: 0;
 }
+
+@media (max-width: 550px) {
+  .data_table {
+    display: block;
+    overflow-x: auto;
+    font-size: 13px;
+  }
+
+  .data_table th,
+  .data_table td {
+    padding: 10px;
+  }
+}

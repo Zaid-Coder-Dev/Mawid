@@ -7,8 +7,10 @@ export default function ThemeToggle(props) {
 
   function changer() {
     const suivant = !nuit;
+    const theme = suivant ? 'night' : 'day';
     setNuit(suivant);
-    document.documentElement.setAttribute('data-theme', suivant ? 'night' : 'day');
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
   }
 
   return (

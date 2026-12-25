@@ -159,3 +159,12 @@
 .datebadge_72 span {
   font-size: 11px;
 }
+
+@media (max-width: 550px) {
+  .avatar_72,
+  .datebadge_72 {
+    width: 56px;
+    height: 56px;
+    font-size: 19px;
+  }
+}

@@ -239,3 +239,21 @@ textarea.input {
     transition: none;
   }
 }
+
+@media (max-width: 550px) {
+  .input {
+    padding: 10px 12px;
+  }
+
+  .input_search {
+    padding: 10px 16px;
+  }
+
+  .input_select {
+    padding-right: 36px;
+  }
+
+  .filedrop {
+    padding: 16px;
+  }
+}

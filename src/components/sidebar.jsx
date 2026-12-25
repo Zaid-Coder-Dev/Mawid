@@ -7,6 +7,7 @@ import logo from '../assets/logo-mark.png';
 import { deconnecter } from '../store/slices/auth_slice';
 import ThemeToggle from './ThemeToggle';
 import './sidebar.css';
+import { Avatar } from './tags';
 
 const links = {
   visiteur: [
@@ -89,7 +90,7 @@ export default function Sidebar() {
 
       {utilisateur && (
         <button className="sidebar_user" onClick={() => setMenuOuvert(!menuOuvert)}>
-          <span className="sidebar_avatar">{utilisateur.prenom[0] + utilisateur.nom[0]}</span>
+          <Avatar initials={utilisateur.prenom[0] + utilisateur.nom[0]} image={utilisateur.photo} />
           <span className="sidebar_label">{utilisateur.prenom + ' ' + utilisateur.nom}</span>
           <ChevronUp size={18} className="sidebar_label" />
         </button>

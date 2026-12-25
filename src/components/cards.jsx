@@ -25,7 +25,7 @@ export function EventCard(props) {
     <Link to={"/evenements/" + props.event.id} className="card event_card">
       <div
         className="event_card_top"
-        style={{ "--glass": categorie.couleur, backgroundImage: "url(" + process.env.PUBLIC_URL + categorie.image + ")" }}
+        style={{ "--glass": categorie.couleur, backgroundImage: "url(" + process.env.PUBLIC_URL + props.event.image + ")" }}
       >
         <div className="event_card_row">
           <Chip text={props.event.categorie} />

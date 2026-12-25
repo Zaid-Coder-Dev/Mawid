@@ -27,3 +27,11 @@
 .footer_links a:hover {
   color: var(--ink);
 }
+
+@media (max-width: 550px) {
+  .footer {
+    justify-content: center;
+    padding: 14px 18px;
+    text-align: center;
+  }
+}

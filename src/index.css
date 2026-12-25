@@ -25,15 +25,21 @@
 
 [data-theme="night"] {
   color-scheme: dark;
-  --bg: #15121C;
-  --white: #1F1B29;
+  --bg: #17151D;
+  --white: #292533;
   --ink: #F4F0E8;
-  --muted: #A39EB0;
-  --line: #322D3F;
+  --muted: #B5B0C2;
+  --line: #403A4F;
   --indigo: #6C5CE3;
-  --indigo-50: #27224A;
+  --indigo-50: #342E5C;
   --coral: #F2704A;
-  --coral-50: #35211F;
+  --coral-50: #452B28;
+}
+
+[data-theme="night"] .dialog,
+[data-theme="night"] .drawer,
+[data-theme="night"] .search_options {
+  --white: #35303F;
 }
 
 [data-theme="night"] .btn_primary,
@@ -41,7 +47,7 @@
 [data-theme="night"] .filter_pill_active,
 [data-theme="night"] .sidebar_item.active,
 [data-theme="night"] .sidebar_item.active svg,
-[data-theme="night"] .sidebar_avatar,
+[data-theme="night"] .sidebar_user .avatar,
 [data-theme="night"] .status_complet,
 [data-theme="night"] .datebadge_indigo,
 [data-theme="night"] .public_split_right,

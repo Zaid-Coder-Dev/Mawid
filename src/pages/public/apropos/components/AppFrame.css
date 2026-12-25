@@ -1,0 +1,142 @@
+.appframe {
+  position: relative;
+  display: flex;
+  min-height: 480px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--bg);
+}
+
+.appframe_side {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 6px;
+  width: 232px;
+  box-sizing: border-box;
+  padding: 20px 10px;
+  border-right: 1px solid var(--line);
+  background: var(--white);
+  font-size: 15px;
+}
+
+.appframe_logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 0 6px;
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.appframe_label {
+  white-space: nowrap;
+}
+
+.appframe_badge {
+  position: absolute;
+  top: 10px;
+  left: 28px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--white);
+  border-radius: 50%;
+  background: var(--coral);
+  animation: appframe_ping 1.2s ease-in-out infinite;
+}
+
+@keyframes appframe_ping {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.4);
+  }
+}
+
+.appframe_user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding: 10px 6px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.appframe_avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--indigo);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.appframe_main {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  padding: 28px 32px;
+}
+
+.appframe_main .page_title_text {
+  font-size: 26px;
+}
+
+.appframe_main a {
+  pointer-events: none;
+}
+
+.appframe_compact .appframe_side {
+  width: 64px;
+  align-items: center;
+  padding: 20px 8px;
+}
+
+.appframe_compact .appframe_label {
+  display: none;
+}
+
+.appframe_compact .appframe_logo,
+.appframe_compact .appframe_user {
+  padding: 0;
+}
+
+.appframe_compact .appframe_main {
+  padding: 24px 20px;
+}
+
+@media (max-width: 800px) {
+  .appframe_side {
+    width: 64px;
+    align-items: center;
+    padding: 20px 8px;
+  }
+
+  .appframe_label {
+    display: none;
+  }
+
+  .appframe_main {
+    padding: 24px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .appframe_badge {
+    animation: none;
+  }
+}

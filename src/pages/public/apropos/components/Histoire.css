@@ -1,0 +1,207 @@
+.histoire {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.histoire_steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.histoire_step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.histoire_step:hover {
+  border-color: var(--indigo);
+}
+
+.histoire_step_on {
+  border-color: var(--indigo);
+  background: var(--indigo-50);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.histoire_step_number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--line);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.histoire_step_on .histoire_step_number {
+  background: var(--indigo);
+  color: var(--white);
+}
+
+.histoire_narrator {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  animation: histoire_in 0.5s ease-out both;
+}
+
+@keyframes histoire_in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.histoire_avatar {
+  flex-shrink: 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.histoire_bubble {
+  position: relative;
+  flex: 1;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px 24px 24px 24px;
+  background: var(--white);
+}
+
+.histoire_kicker {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--indigo);
+}
+
+.histoire_title {
+  margin: 6px 0 8px;
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  color: var(--ink);
+}
+
+.histoire_text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.histoire_caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 8px 16px;
+  border-radius: 99px;
+  background: var(--coral-50);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.histoire_dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--coral);
+  animation: histoire_pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes histoire_pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 0.5;
+  }
+}
+
+.histoire_stage {
+  animation: histoire_in 0.5s ease-out both;
+}
+
+.histoire_stage .appframe {
+  min-height: 640px;
+}
+
+.histoire_stage .scene_duo .appframe {
+  min-height: 440px;
+}
+
+.histoire_controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.histoire_replay {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.histoire_replay:hover {
+  background: var(--indigo-50);
+  color: var(--indigo);
+}
+
+@media (max-width: 800px) {
+  .histoire_steps {
+    grid-template-columns: repeat(5, auto);
+    overflow-x: auto;
+  }
+
+  .histoire_step_name {
+    display: none;
+  }
+
+  .histoire_step_on .histoire_step_name {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .histoire_narrator,
+  .histoire_stage,
+  .histoire_dot {
+    animation: none;
+  }
+}
