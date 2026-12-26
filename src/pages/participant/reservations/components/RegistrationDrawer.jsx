@@ -1,0 +1,76 @@
+import { useState } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+import { Drawer } from '../../../../components/popups';
+import { Radio, TextInput } from '../../../../components/inputs';
+import { PrimaryButton, SecondaryButton } from '../../../../components/buttons';
+import { ajouterInscription, changerStatut } from '../../../../store/slices/inscriptions_slice';
+import { ajouterPaiement } from '../../../../store/slices/paiements_slice';
+
+export default function RegistrationDrawer(props) {
+  const utilisateur = useSelector((state) => state.auth.utilisateur);
+  const inscriptions = useSelector((state) => state.inscriptions);
+  const paiements = useSelector((state) => state.paiements);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const [mode, setMode] = useState("Carte bancaire");
+  const [message, setMessage] = useState("");
+  const evenement = props.evenement;
+  const complet = !props.inscription && evenement.inscrits >= evenement.capaciteMax;
+  const payant = !complet && evenement.prix > 0;
+  const aujourdhui = new Date().toISOString().slice(0, 10);
+
+  function valider() {
+    const id = props.inscription ? props.inscription.id : inscriptions.length + 1;
+    let statut = evenement.validationManuelle ? "enattente" : "confirmee";
+    if (complet) {
+      statut = "listeattente";
+    }
+    if (props.inscription) {
+      dispatch(changerStatut({ id: id, statut: statut }));
+    } else {
+      dispatch(ajouterInscription({ id: id, numeroReservation: "RES-0" + (500 + id), participantId: utilisateur.id, evenementId: evenement.id, dateInscription: aujourdhui, statut: statut, presence: "" }));
+    }
+    if (payant) {
+      dispatch(ajouterPaiement({ id: paiements.length + 1, inscriptionId: id, montant: evenement.prix, date: aujourdhui, mode: mode, statut: "accepte" }));
+    }
+    if (complet) {
+      setMessage("Vous êtes sur la liste d’attente");
+    } else {
+      setMessage(statut === "confirmee" ? "Inscription confirmée" : "En attente de l’organisateur");
+    }
+  }
+
+  return (
+    <Drawer title={complet ? "Liste d’attente" : "S’inscrire"} onClose={props.onClose}>
+      <h3>{evenement.titre}</h3>
+      {message !== "" ? (
+        <>
+          <p>{message}</p>
+          <PrimaryButton text="Voir mes réservations" onClick={() => { props.onClose(); navigate("/participant/reservations"); }} />
+          <SecondaryButton text="Fermer" onClick={props.onClose} />
+        </>
+      ) : (
+        <>
+          <p>{evenement.prix === 0 ? "Gratuit" : evenement.prix + " MAD"}</p>
+          {complet && <p>L’événement est complet. Aucun paiement maintenant.</p>}
+          {payant && (
+            <>
+              {["Carte bancaire", "Paiement mobile", "Virement"].map((m) => (
+                <Radio key={m} label={m} name="mode" value={m} checked={mode === m} onChange={() => setMode(m)} />
+              ))}
+              {mode === "Carte bancaire" && (
+                <>
+                  <TextInput label="Numéro de carte" placeholder="•••• •••• •••• ••••" />
+                  <TextInput label="Expiration" placeholder="MM / AA" />
+                  <TextInput label="Code CVC" placeholder="•••" />
+                </>
+              )}
+            </>
+          )}
+          <PrimaryButton text={complet ? "Rejoindre la liste d’attente" : payant ? "Payer " + evenement.prix + " MAD" : "Confirmer"} onClick={valider} />
+        </>
+      )}
+    </Drawer>
+  );
+}

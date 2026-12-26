@@ -1,0 +1,4 @@
+.list_row { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
+.list_row_text { flex: 1; min-width: 180px; display: flex; flex-direction: column; }
+.list_row_text span { font-size: 13px; opacity: 0.7; }
+.list_row_trailing { display: flex; align-items: center; gap: 12px; }
