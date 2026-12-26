@@ -1,16 +1,14 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import AppShell from '../../layouts/AppShell';
-import EnTete from './components/EnTete';
-import Apercu from './components/Apercu';
-import FormulaireProfil from './components/FormulaireProfil';
+import CarteProfil from './components/CarteProfil';
+import CarteInfos from './components/CarteInfos';
+import PageTitle from '../../components/titles';
 import Compte from './components/Compte';
 import './Profile.css';
 
 function Profile() {
   const utilisateur = useSelector((state) => state.auth.utilisateur);
-  const [modification, setModification] = useState(false);
 
   if (!utilisateur) {
     return (
@@ -25,17 +23,10 @@ function Profile() {
   return (
     <AppShell>
       <div className="profil">
-        <EnTete
-          utilisateur={utilisateur}
-          modification={modification}
-          onModifier={() => setModification(true)}
-        />
+        <PageTitle title="Mon compte" />
+        <CarteProfil />
 
-        {modification ? (
-          <FormulaireProfil utilisateur={utilisateur} onFermer={() => setModification(false)} />
-        ) : (
-          <Apercu utilisateur={utilisateur} />
-        )}
+        <CarteInfos />
 
         <Compte utilisateur={utilisateur} />
       </div>

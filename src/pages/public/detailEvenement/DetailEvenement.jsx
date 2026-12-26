@@ -12,6 +12,7 @@ import Programme from "./components/Programme";
 import Intervenants from "./components/Intervenants";
 import Reservation from "./components/Reservation";
 import Lieu from "./components/Lieu";
+import Avis from "./components/Avis";
 import "./DetailEvenement.css";
 
 function DetailEvenement() {
@@ -50,6 +51,7 @@ function DetailEvenement() {
         <Link className="page_title_back" to="/evenements">← Événements</Link>
         <Cover event={event} />
         <PageTitle title={event.titre} subtitle={event.ville} />
+        {user && user.role === "participant" && event.statut === "termine" ? <Avis /> : null}
 
         <div className="detail_layout">
           <div className="detail_main">

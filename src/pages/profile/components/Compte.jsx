@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import Section from './Section';
+import { Card } from '../../../components/cards';
 import Ligne from './Ligne';
 import FormulaireMotDePasse from './FormulaireMotDePasse';
 
@@ -18,7 +18,7 @@ function Compte(props) {
   }
 
   return (
-    <Section titre="Compte">
+    <Card title="Sécurité">
       {modification ? (
         <FormulaireMotDePasse
           utilisateur={props.utilisateur}
@@ -36,7 +36,7 @@ function Compte(props) {
           {message && <p className="profil_succes">{message}</p>}
         </>
       )}
-    </Section>
+    </Card>
   );
 }
 

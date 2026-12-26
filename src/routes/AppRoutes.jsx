@@ -13,8 +13,8 @@ export default function AppRoutes() {
       {participantRoutes()}
       {organisateurRoutes()}
       {administrateurRoutes()}
-      <Route path="/test" element={<ComponentsTest />} />
       <Route path="*" element={<NotFound />} />
+      <Route path="/test" element={<ComponentsTest />} />
     </Routes>
   );
 }

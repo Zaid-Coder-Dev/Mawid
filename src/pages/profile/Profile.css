@@ -251,3 +251,7 @@
     animation: none;
   }
 }
+
+.profil .card {
+  margin-bottom: 16px;
+}

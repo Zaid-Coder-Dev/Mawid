@@ -1,0 +1,29 @@
+.carte_profil_tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.carte_profil_qui {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 140px;
+}
+
+.carte_profil_qui span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.carte_profil_bio {
+  margin: 14px 0 12px;
+}
+
+.carte_profil_form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+}

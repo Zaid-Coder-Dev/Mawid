@@ -1,0 +1,28 @@
+.avis {
+  margin-bottom: 16px;
+}
+
+.avis_form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.avis_notes {
+  display: flex;
+  gap: 6px;
+}
+
+.avis_note {
+  padding: 0;
+  font-size: 32px;
+  color: var(--line);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.avis_note_on,
+.avis_etoiles {
+  color: var(--coral);
+}

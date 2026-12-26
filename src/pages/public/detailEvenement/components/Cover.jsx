@@ -9,7 +9,7 @@ function Cover(props) {
   return (
     <div
       className="cover"
-      style={{ "--glass": categorie.couleur, backgroundImage: "url(" + process.env.PUBLIC_URL + categorie.image + ")" }}
+      style={{ "--glass": categorie.couleur, backgroundImage: "url(" + process.env.PUBLIC_URL + props.event.image + ")" }}
     >
       <div className="cover_tags">
         <Chip text={props.event.categorie} />
