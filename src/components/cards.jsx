@@ -28,7 +28,7 @@ export function EventCard(props) {
         style={{ "--glass": categorie.couleur, backgroundImage: "url(" + process.env.PUBLIC_URL + props.event.image + ")" }}
       >
         <div className="event_card_row">
-          <Chip text={props.event.categorie} />
+          <Chip text={props.event.categorie} tone="category" />
           {props.showStatus ? <StatusTag status={props.event.statut} /> : null}
         </div>
         <DateBadge day={day} month={month} />
@@ -48,7 +48,7 @@ export function EventCard(props) {
           <div className="event_card_price">
             {props.event.prix === 0 ? <StatusTag status="gratuit" /> : props.event.prix + " MAD"}
           </div>
-          <div className="event_card_left">
+          <div className={left > 0 ? "event_card_left" : "event_card_left event_card_full"}>
             {left > 0 ? left + (left === 1 ? " place restante" : " places restantes") : "Complet"}
           </div>
         </div>

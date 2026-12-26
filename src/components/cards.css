@@ -44,7 +44,7 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(160deg, var(--glass), transparent 85%);
-  opacity: 0.45;
+  opacity: 0.6;
 }
 
 .event_card_top > * {
@@ -136,6 +136,11 @@
 .kpi_hint {
   font-size: 12px;
   color: var(--muted);
+}
+
+.event_card_bottom .event_card_full {
+  color: var(--coral);
+  font-weight: 600;
 }
 
 @media (max-width: 550px) {

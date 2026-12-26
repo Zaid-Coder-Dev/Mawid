@@ -160,6 +160,15 @@
   font-size: 11px;
 }
 
+.chip_category {
+  background: var(--glass);
+  color: var(--white);
+}
+
+[data-theme="night"] .chip_category {
+  color: var(--ink);
+}
+
 @media (max-width: 550px) {
   .avatar_72,
   .datebadge_72 {

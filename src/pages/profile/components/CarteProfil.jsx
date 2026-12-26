@@ -14,6 +14,17 @@ const roles = {
   administrateur: 'Administrateur',
 };
 
+const avatars = [
+  'images/avatars/forme_1.svg',
+  'images/avatars/forme_2.svg',
+  'images/avatars/forme_3.svg',
+  'images/avatars/forme_4.svg',
+  'images/avatars/forme_5.svg',
+  'images/avatars/forme_6.svg',
+  'images/avatars/forme_7.svg',
+  'images/avatars/forme_8.svg',
+];
+
 function CarteProfil() {
   const utilisateur = useSelector((state) => state.auth.utilisateur);
   const dispatch = useDispatch();
@@ -22,10 +33,13 @@ function CarteProfil() {
   const [loisirs, setLoisirs] = useState('');
   const [choisies, setChoisies] = useState([]);
 
+  const [photo, setPhoto] = useState('');
+
   const mesLoisirs = utilisateur.loisirs || [];
   const mesCategories = utilisateur.categoriesPreferees || [];
 
   function ouvrir() {
+    setPhoto(utilisateur.photo);
     setBio(utilisateur.bio || '');
     setLoisirs(mesLoisirs.join(', '));
     setChoisies(mesCategories);
@@ -44,6 +58,7 @@ function CarteProfil() {
     dispatch(
       modifierUtilisateur({
         ...utilisateur,
+        photo: photo,
         bio: bio.trim(),
         loisirs: loisirs.split(',').map((l) => l.trim()).filter((l) => l !== ''),
         categoriesPreferees: choisies,
@@ -65,6 +80,18 @@ function CarteProfil() {
 
       {modification ? (
         <div className="carte_profil_form">
+          <div className="carte_profil_photos">
+            {avatars.map((a) => (
+              <button
+                key={a}
+                type="button"
+                className={a === photo ? 'carte_profil_photo carte_profil_photo_on' : 'carte_profil_photo'}
+                onClick={() => setPhoto(a)}
+              >
+                <img src={a} alt="" />
+              </button>
+            ))}
+          </div>
           <TextArea label="Bio" value={bio} onChange={(e) => setBio(e.target.value)} />
           <div className="profil_tags">
             {categories.map((c) => (

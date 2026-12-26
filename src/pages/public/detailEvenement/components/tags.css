@@ -1,0 +1,179 @@
+.status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  min-height: 28px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status_publie,
+.status_accepte,
+.status_confirmee,
+.status_actif {
+  background: var(--indigo-50);
+  color: var(--indigo-deep);
+}
+
+.status_encours,
+.status_placeproposee {
+  background: var(--coral-50);
+  color: var(--ink);
+}
+
+.status_encours::before,
+.status_placeproposee::before,
+.status_annule::before,
+.status_refuse::before,
+.status_suspendu::before,
+.status_rembourse::before {
+  background: var(--coral);
+}
+
+.status_brouillon,
+.status_enattente,
+.status_listeattente {
+  background: var(--bg);
+  color: var(--muted);
+  border: 1px dashed var(--muted);
+}
+
+.status_complet {
+  background: var(--indigo-deep);
+  color: var(--white);
+}
+
+.status_termine,
+.status_gratuit {
+  background: var(--line);
+  color: var(--muted);
+}
+
+.status_annule,
+.status_refuse,
+.status_suspendu,
+.status_rembourse {
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--coral);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.chip_indigo {
+  background: var(--indigo-50);
+  color: var(--indigo-deep);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--indigo-50);
+  color: var(--indigo);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar_48 {
+  width: 48px;
+  height: 48px;
+  font-size: 16px;
+}
+
+.avatar_72 {
+  width: 72px;
+  height: 72px;
+  font-size: 24px;
+}
+
+.datebadge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--indigo-50);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.datebadge span {
+  font-size: 10px;
+}
+
+.datebadge_coral {
+  background: var(--coral-50);
+}
+
+.datebadge_indigo {
+  background: var(--indigo);
+  color: var(--white);
+}
+
+.datebadge_72 {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  font-size: 22px;
+}
+
+.datebadge_72 span {
+  font-size: 11px;
+}
+
+.chip_category {
+  background: var(--glass);
+  color: var(--white);
+}
+
+[data-theme="night"] .chip_category {
+  color: var(--ink);
+}
+
+@media (max-width: 550px) {
+  .avatar_72,
+  .datebadge_72 {
+    width: 56px;
+    height: 56px;
+    font-size: 19px;
+  }
+}

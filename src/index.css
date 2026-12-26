@@ -60,6 +60,16 @@
   opacity: 0.6;
 }
 
+[data-theme="night"] .status_publie,
+[data-theme="night"] .status_accepte,
+[data-theme="night"] .status_confirmee,
+[data-theme="night"] .status_actif,
+[data-theme="night"] .chip_indigo,
+[data-theme="night"] .profil_choix_on,
+[data-theme="night"] .banner_info {
+  color: var(--ink);
+}
+
 body {
   margin: 0;
   background: var(--bg);
