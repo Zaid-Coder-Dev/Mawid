@@ -54,7 +54,7 @@ export default function Reservations() {
         if (inscription.statut === "confirmee") {
           listes.termines.push(ligne);
         }
-      } else if (inscription.statut === "listeattente" || inscription.statut === "placeproposee") {
+      } else if (inscription.statut === "listeattente" || inscription.statut === "placeproposee" || inscription.statut === "enattente") {
         listes.attente.push(ligne);
       } else {
         listes.avenir.push(ligne);
@@ -77,7 +77,18 @@ export default function Reservations() {
     if (onglet === "attente" && statut === "placeproposee") {
       return <PrimaryButton text="Accepter la place" onClick={() => setPlace(ligne)} />;
     }
-    if (onglet === "attente") {
+    if (onglet === "attente" && statut === "enattente") {
+      const annuler = <SecondaryButton text="Annuler" onClick={() => setAAnnuler(ligne)} />;
+      if (ligne.evenement.prix > 0 && !paiements.find((p) => p.inscriptionId === ligne.inscription.id)) {
+        return (
+          <div className="reservations_actions">
+            <PrimaryButton text={"Payer " + ligne.evenement.prix + " MAD"} onClick={() => setAPayer(ligne)} />
+            {annuler}
+          </div>
+        );
+      }
+      return annuler;
+    } else if (onglet === "attente") {
       return <SecondaryButton text="Quitter la liste" onClick={() => setAQuitter(ligne.inscription.id)} />;
     }
     if (onglet === "avenir" && statut === "confirmee") {
@@ -96,24 +107,8 @@ export default function Reservations() {
     return texte + " · " + (ligne.evenement.prix === 0 ? "Gratuit" : ligne.evenement.prix + " MAD");
   }
 
-  return (
-    <AppShell>
-      <PageTitle title="Mes réservations" />
-      <Tabs
-        items={[
-          { value: "avenir", label: "À venir", count: listes.avenir.length },
-          { value: "termines", label: "Terminés", count: listes.termines.length },
-          { value: "attente", label: "Liste d’attente", count: listes.attente.length },
-          { value: "annulees", label: "Annulées", count: listes.annulees.length },
-        ]}
-        value={onglet}
-        onChange={setOnglet}
-      />
-      <div className="reservations_liste">
-        {listes[onglet].length === 0 && (
-          <EmptyState title="Aucune réservation" text="Rien à afficher dans cet onglet." />
-        )}
-        {listes[onglet].map((ligne) => (
+  function lignes(liste) {
+    return liste.map((ligne) => (
           <Card key={ligne.inscription.id}>
             <ListRow
               leading={
@@ -132,7 +127,66 @@ export default function Reservations() {
               }
             />
           </Card>
-        ))}
+        ));
+  }
+
+  function groupe(titre, liste) {
+    if (liste.length > 0) {
+      return (
+        <>
+          <h2 className="reservations_titre">{titre} · {liste.length}</h2>
+          {lignes(liste)}
+        </>
+      );
+    }
+  }
+
+  return (
+    <AppShell>
+      <PageTitle title="Mes réservations" />
+      <Tabs
+        items={[
+          { value: "avenir", label: "À venir", count: listes.avenir.length },
+          { value: "termines", label: "Terminés", count: listes.termines.length },
+          { value: "attente", label: "Liste d’attente", count: listes.attente.length },
+          { value: "annulees", label: "Annulées", count: listes.annulees.length },
+        ]}
+        value={onglet}
+        onChange={setOnglet}
+      />
+      <div className={"reservations_liste reservations_" + onglet}>
+        {listes[onglet].length === 0 && (
+          <EmptyState title="Aucune réservation" text="Rien à afficher dans cet onglet." />
+        )}
+        {onglet === "attente" ? (
+          <>
+            {groupe("Place proposée", listes.attente.filter((l) => l.inscription.statut === "placeproposee"))}
+            {groupe("En attente", listes.attente.filter((l) => l.inscription.statut === "enattente"))}
+            {groupe("Liste d’attente", listes.attente.filter((l) => l.inscription.statut === "listeattente"))}
+          </>
+        ) : onglet === "avenir" ? (
+          <>
+            {listes.avenir.length > 0 && <h2 className="reservations_titre">Confirmées · {listes.avenir.length}</h2>}
+            <div className="reservations_tickets">
+              {listes.avenir.map((ligne) => (
+                <div className="billet_carte" key={ligne.inscription.id}>
+                  <div className="billet_date">
+                    <b>{new Date(ligne.evenement.dateDebut).getDate()}</b>
+                    <span>{new Date(ligne.evenement.dateDebut).toLocaleDateString("fr-FR", { month: "short" })}</span>
+                  </div>
+                  <div className="billet_infos">
+                    <StatusTag status={ligne.inscription.statut} />
+                    <b>{ligne.evenement.titre}</b>
+                    <span>{meta(ligne)}</span>
+                  </div>
+                  <div className="billet_action">{action(ligne)}</div>
+                </div>
+              ))}
+            </div>
+          </>
+        ) : (
+          lignes(listes[onglet])
+        )}
       </div>
       {aQuitter && (
         <Popup
@@ -176,7 +230,7 @@ export default function Reservations() {
         />
       )}
       {aPayer && <RegistrationDrawer evenement={aPayer.evenement} inscription={aPayer.inscription} onClose={() => {
-        if (paiements.find((p) => p.inscriptionId === aPayer.inscription.id)) {
+        if (inscriptions.find((i) => i.id === aPayer.inscription.id).statut === "confirmee") {
           setOnglet("avenir");
         }
         setAPayer(null);

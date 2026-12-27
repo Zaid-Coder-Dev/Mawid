@@ -14,3 +14,8 @@
 .reservation_owner {
   margin-bottom: 12px;
 }
+
+:has(> .reservation_etat) { position: relative; }
+.reservation_etat { display: block; text-decoration: none; }
+.reservation_etat .reservation_account { display: block; }
+.reservation_etat::after { content: ""; position: absolute; inset: 0; }

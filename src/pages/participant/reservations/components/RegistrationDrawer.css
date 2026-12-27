@@ -12,3 +12,4 @@ body:has(.drawer) { overflow: hidden; }
 .deux input { width: 100%; min-width: 0; box-sizing: border-box; }
 .total { display: flex; justify-content: space-between; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font-size: 18px; }
 .succes { font-size: 17px; font-weight: 600; color: var(--indigo); }
+.conseils { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); line-height: 2; }

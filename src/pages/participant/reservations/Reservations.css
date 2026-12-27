@@ -5,3 +5,14 @@
 @media (max-width: 500px) {
   .reservations_liste .list_row_trailing { grid-template-columns: 1fr; width: 100%; }
 }
+.reservations_annulees .list_row_trailing > :first-child { grid-column: 2; justify-self: end; }
+.reservations_actions { display: flex; flex-direction: column; gap: 8px; }
+.reservations_titre { margin: 8px 0 0; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.reservations_tickets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); gap: 16px; }
+.billet_carte { display: flex; flex-wrap: wrap; overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: 16px; }
+.billet_date { width: 84px; display: flex; flex-direction: column; justify-content: center; align-items: center; background: var(--indigo-50); }
+.billet_date b { font-size: 28px; }
+.billet_date span { font-size: 12px; font-weight: 600; text-transform: uppercase; }
+.billet_infos { flex: 1; min-width: 160px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px; }
+.billet_infos > span:last-child { font-size: 12px; color: var(--muted); }
+.billet_action { display: flex; flex-grow: 1; justify-content: center; align-items: center; padding: 12px; border-left: 2px dashed var(--line); }

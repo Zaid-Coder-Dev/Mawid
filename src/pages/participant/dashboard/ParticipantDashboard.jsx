@@ -61,6 +61,8 @@ export default function ParticipantDashboard() {
   }
 
   avenir.sort((a, b) => new Date(a.evenement.dateDebut) - new Date(b.evenement.dateDebut));
+  const confirmes = avenir.filter((ligne) => ligne.inscription.statut === "confirmee").length;
+  const enAttente = avenir.length - confirmes;
   const prochain = avenir.find((ligne) => ligne.inscription.statut === "confirmee");
 
   function jour(evenement) {
@@ -95,9 +97,9 @@ export default function ParticipantDashboard() {
         <PageTitle title={"Bonjour " + (utilisateur ? utilisateur.prenom : "")} subtitle="Vos prochains événements en un coup d’œil." />
         <KpiStrip
           items={[
-            { label: "À venir", value: avenir.length, hint: prochain ? "prochain : " + jour(prochain.evenement) + " " + mois(prochain.evenement) : "", to: "/participant/reservations" },
+            { label: "À venir", value: confirmes, hint: prochain ? "prochain : " + jour(prochain.evenement) + " " + mois(prochain.evenement) : "", to: "/participant/reservations" },
             { label: "Terminés", value: termines, hint: aEvaluer + " à évaluer", to: "/participant/reservations?onglet=termines" },
-            { label: "Liste d’attente", value: attente.length, hint: attente.find((l) => l.inscription.statut === "listeattente") ? "position " + position(attente.find((l) => l.inscription.statut === "listeattente").inscription) : "", to: "/participant/reservations?onglet=attente" },
+            { label: "Liste d’attente", value: attente.length + enAttente, hint: attente.find((l) => l.inscription.statut === "listeattente") ? "position " + position(attente.find((l) => l.inscription.statut === "listeattente").inscription) : "", to: "/participant/reservations?onglet=attente" },
           ]}
         />
         {prochain && (
@@ -119,9 +121,9 @@ export default function ParticipantDashboard() {
               rows={avenir.map((ligne) => [
                 <Link className="ligne_lien" to={"/evenements/" + ligne.evenement.id}><DateBadge day={jour(ligne.evenement)} month={mois(ligne.evenement)} /></Link>,
                 <Link className="ligne_lien" to={"/evenements/" + ligne.evenement.id}><b>{ligne.evenement.titre}</b><div className="dashboard_detail">{detail(ligne)}</div></Link>,
-                <Link className="ligne_lien" to={"/evenements/" + ligne.evenement.id}>{ligne.inscription.numeroReservation}</Link>,
-                <Link className="ligne_lien" to={"/evenements/" + ligne.evenement.id}><StatusTag status={ligne.inscription.statut} /></Link>,
-                <Link className="ligne_lien" to={"/evenements/" + ligne.evenement.id}><ChevronRight size={18} /></Link>,
+                <Link className="ligne_lien" to={"/participant/reservations?onglet=" + (ligne.inscription.statut === "enattente" ? "attente" : "avenir")}>{ligne.inscription.numeroReservation}</Link>,
+                <Link className="ligne_lien" to={"/participant/reservations?onglet=" + (ligne.inscription.statut === "enattente" ? "attente" : "avenir")}><StatusTag status={ligne.inscription.statut} /></Link>,
+                <Link className="ligne_lien" to={"/participant/reservations?onglet=" + (ligne.inscription.statut === "enattente" ? "attente" : "avenir")}><ChevronRight size={18} /></Link>,
               ])}
             />
           </div>

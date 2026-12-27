@@ -1,24 +1,23 @@
 import { Drawer } from '../../../../components/popups';
 import { StatusTag } from '../../../../components/tags';
 import { PrimaryButton, DangerButton } from '../../../../components/buttons';
+import { TicketCard } from '../../../../components/inscription';
 import './TicketDrawer.css';
 
 export default function TicketDrawer(props) {
   return (
     <Drawer title="Billet électronique" onClose={props.onClose}>
-      <div className="ticket">
-        <div className="ticket_tete">
-          <small>{props.evenement.categorie}</small>
-          <h3>{props.evenement.titre}</h3>
-          <p>{new Date(props.evenement.dateDebut).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })} · {props.evenement.adresse}</p>
-        </div>
-        <div className="ticket_corps">
-          <span>Participant</span>
-          <b>{props.nom}</b>
-          <span>Réservation</span>
-          <b>{props.inscription.numeroReservation}</b>
-        </div>
-      </div>
+      <TicketCard
+        state={props.inscription.statut}
+        ticket={{
+          categorie: props.evenement.categorie,
+          titre: props.evenement.titre,
+          date: new Date(props.evenement.dateDebut).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }),
+          lieu: props.evenement.adresse,
+          participant: props.nom,
+          numero: props.inscription.numeroReservation,
+        }}
+      />
       <div className="ticket_ligne">
         <span>Inscription</span>
         <StatusTag status={props.inscription.statut} />

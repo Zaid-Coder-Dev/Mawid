@@ -1,11 +1,9 @@
 import { useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate, Link } from "react-router-dom";
-import { Card } from "../../../../components/cards";
 import { Chip } from "../../../../components/tags";
-import { PrimaryButton } from "../../../../components/buttons";
 import RegistrationDrawer from "../../../participant/reservations/components/RegistrationDrawer";
-import { StatusTag } from "../../../../components/tags";
+import { RegistrationBar } from "../../../../components/inscription";
 import "./Reservation.css";
 
 function Reservation(props) {
@@ -18,43 +16,59 @@ function Reservation(props) {
   const estProprietaire =
     user && user.role === "organisateur" && user.id === props.event.organisateurId;
 
-  let action = null;
-  if (props.event.statut !== "annule" && !user) {
-    action = (
-      <>
-        <PrimaryButton text="Se connecter pour s’inscrire" onClick={() => navigate("/connexion")} />
-        <div className="reservation_account">
-          Pas de compte ? <Link to="/creer-un-compte">Créer un compte</Link>
-        </div>
-      </>
-    );
-  } else if (props.event.statut !== "annule" && user && user.role === "participant") {
-    action = <PrimaryButton text={places > 0 ? "S’inscrire" : "Rejoindre la liste d’attente"} onClick={() => setOuvert(true)} />
+  const statut = props.event.statut;
+  let etat = "";
+  if (statut === "annule") {
+    etat = "annule";
+  } else if (!user) {
+    etat = "visiteur";
+  } else if (user.role === "participant") {
     if (inscription) {
-      action = (
-        <>
-          <StatusTag status={inscription.statut} />
-          <div className="reservation_account">
-            <Link to={"/participant/reservations?onglet=" + (inscription.statut === "listeattente" || inscription.statut === "placeproposee" ? "attente" : props.event.statut === "termine" ? "termines" : "avenir")}>Voir mes réservations</Link>
-          </div>
-        </>
-      );
-    } else if (props.event.statut !== "publie" && props.event.statut !== "complet") {
-      action = <p>Inscriptions closes</p>;
-    };
+      etat = "inscrit";
+    } else if (statut === "encours") {
+      etat = "encours";
+    } else if (statut !== "publie" && statut !== "complet") {
+      etat = "ferme";
+    } else {
+      etat = places > 0 ? "defaut" : "complet";
+    }
+  }
+
+  function cliquer() {
+    if (etat === "visiteur") {
+      navigate("/connexion");
+    } else if (etat === "inscrit") {
+      const attente = inscription.statut === "listeattente" || inscription.statut === "placeproposee" || inscription.statut === "enattente";
+      navigate("/participant/reservations?onglet=" + (statut === "termine" ? "termines" : attente ? "attente" : "avenir"));
+    } else {
+      setOuvert(true);
+    }
   }
 
   return (
-    <Card>
+    <>
       {estProprietaire && (
         <div className="reservation_owner">
           <Chip text="Votre événement" tone="indigo" />
         </div>
       )}
-      <div className="reservation_price">{props.event.prix === 0 ? "Gratuit" : props.event.prix + " MAD"}</div>
-      {action}
+      <RegistrationBar
+        state={etat}
+        statut={inscription ? inscription.statut : ""}
+        date={new Date(props.event.dateDebut).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}
+        lieu={props.event.adresse}
+        prises={props.event.inscrits}
+        capacite={props.event.capaciteMax}
+        prix={props.event.prix}
+        onClick={cliquer}
+      />
+      {etat === "visiteur" && (
+        <div className="reservation_account">
+          Pas de compte ? <Link to="/creer-un-compte">Créer un compte</Link>
+        </div>
+      )}
       {ouvert && <RegistrationDrawer evenement={props.event} onClose={() => setOuvert(false)} />}
-    </Card>
+    </>
   );
 }
 

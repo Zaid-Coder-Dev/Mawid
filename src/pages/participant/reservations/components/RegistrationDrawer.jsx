@@ -85,8 +85,19 @@ export default function RegistrationDrawer(props) {
       </div>
       {message !== "" ? (
         <>
-          <p className="succes">✓ {message}</p>
-          <PrimaryButton text="Voir mes réservations" onClick={() => { props.onClose(); navigate("/participant/reservations?onglet=" + (complet ? "attente" : "avenir")); }} />
+          <p className="succes">{complet ? "⏳" : "✓"} {message}</p>
+          {complet && (
+            <div className="resume">
+              <span>VOTRE POSITION</span>
+              <b>{inscriptions.filter((i) => i.evenementId === evenement.id && i.statut === "listeattente").length}</b>
+            </div>
+          )}
+          <ol className="conseils">
+            <li>Retrouvez cette réservation dans Mes réservations.</li>
+            {complet && <li>Vous pouvez accepter ou refuser la place proposée.</li>}
+            {complet && evenement.prix > 0 && <li>Le paiement n’est demandé qu’après acceptation.</li>}
+          </ol>
+          <PrimaryButton text="Voir mes réservations" onClick={() => { props.onClose(); navigate("/participant/reservations?onglet=" + (complet || evenement.validationManuelle ? "attente" : "avenir")); }} />
           <SecondaryButton text="Fermer" onClick={props.onClose} />
         </>
       ) : (
