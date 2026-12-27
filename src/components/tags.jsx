@@ -1,4 +1,5 @@
 import './tags.css';
+import { Star } from 'lucide-react';
 
 const labels = {
   publie: "Publié",
@@ -44,5 +45,15 @@ export function DateBadge(props) {
       {props.day}
       <span>{props.month}</span>
     </div>
+  );
+}
+
+export function Stars(props) {
+  return (
+    <span className="stars">
+      {[1, 2, 3, 4, 5].map((number) => (
+        <Star key={number} size={props.size} className={number <= props.value ? 'star star_on' : 'star'} />
+      ))}
+    </span>
   );
 }

@@ -4,6 +4,8 @@ import AppShell from "../../../layouts/AppShell";
 import PageTitle from "../../../components/titles";
 import { Tabs } from "../../../components/navigation";
 import GestionInscriptions from "./components/GestionInscriptions";
+import GestionPaiements from "./components/GestionPaiements";
+import GestionEvaluations from "./components/GestionEvaluations";
 import "./Gestion.css";
 
 function Gestion(props) {
@@ -32,6 +34,8 @@ function Gestion(props) {
         />
 
         {props.onglet === "inscriptions" && <GestionInscriptions />}
+        {props.onglet === "paiements" && <GestionPaiements />}
+        {props.onglet === "evaluations" && <GestionEvaluations />}
       </div>
     </AppShell>
   );

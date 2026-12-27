@@ -5,7 +5,7 @@ import DataTable from '../components/tables';
 import DescriptionList from '../components/descriptions';
 import { PrimaryButton, SecondaryButton, DangerButton, IconButton } from '../components/buttons';
 import { TextInput, NumberInput, EmailInput, PasswordInput, DateInput, TimeInput, SearchInput, TextArea, Select, Checkbox, Radio, Switch, FileInput, Segmented } from '../components/inputs';
-import { StatusTag, Chip, Avatar, DateBadge } from '../components/tags';
+import { StatusTag, Chip, Avatar, DateBadge, Stars } from '../components/tags';
 import { Banner, EmptyState, Toast } from '../components/messages';
 import { Popup, Drawer } from '../components/popups';
 import { ProgressBar, LineGraph, BarGraph, RankingGraph, DonutGraph, RateGraph } from '../components/Diagram';
@@ -140,6 +140,10 @@ export default function ComponentsTest() {
                 <Chip text="Atelier" />
                 <Avatar initials="AB" />
                 <DateBadge day="12" month="déc." />
+              </Demo>
+              <Demo name="Stars" code={'<Stars value={4} />  <Stars value={2} size={14} />'}>
+                <Stars value={4} />
+                <Stars value={2} size={14} />
               </Demo>
             </>
           )}
