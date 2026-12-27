@@ -1,0 +1,3 @@
+body:has(.drawer) { overflow: hidden; }
+.drawer { overflow-y: auto; overscroll-behavior: contain; }
+.leaflet-container { z-index: 0; }

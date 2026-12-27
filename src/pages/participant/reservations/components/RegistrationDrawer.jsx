@@ -6,6 +6,8 @@ import { Radio, TextInput } from '../../../../components/inputs';
 import { PrimaryButton, SecondaryButton } from '../../../../components/buttons';
 import { ajouterInscription, changerStatut } from '../../../../store/slices/inscriptions_slice';
 import { ajouterPaiement } from '../../../../store/slices/paiements_slice';
+import { Banner } from '../../../../components/messages';
+import './RegistrationDrawer.css';
 
 export default function RegistrationDrawer(props) {
   const utilisateur = useSelector((state) => state.auth.utilisateur);
@@ -15,12 +17,30 @@ export default function RegistrationDrawer(props) {
   const navigate = useNavigate();
   const [mode, setMode] = useState("Carte bancaire");
   const [message, setMessage] = useState("");
+  const [carte, setCarte] = useState("");
+  const [expiration, setExpiration] = useState("");
+  const [cvc, setCvc] = useState("");
+  const [erreur, setErreur] = useState("");
   const evenement = props.evenement;
   const complet = !props.inscription && evenement.inscrits >= evenement.capaciteMax;
   const payant = !complet && evenement.prix > 0;
   const aujourdhui = new Date().toISOString().slice(0, 10);
 
   function valider() {
+    if (payant && mode === "Carte bancaire") {
+      if (carte.length !== 16) {
+        setErreur("Le numéro de carte doit contenir 16 chiffres.");
+        return;
+      }
+      if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiration) || "20" + expiration.slice(3) + "-" + expiration.slice(0, 2) < aujourdhui.slice(0, 7)) {
+        setErreur("Date d’expiration invalide (MM/AA).");
+        return;
+      }
+      if (cvc.length !== 3) {
+        setErreur("Le code CVC doit contenir 3 chiffres.");
+        return;
+      }
+    }
     const id = props.inscription ? props.inscription.id : inscriptions.length + 1;
     let statut = evenement.validationManuelle ? "enattente" : "confirmee";
     if (complet) {
@@ -61,13 +81,14 @@ export default function RegistrationDrawer(props) {
               ))}
               {mode === "Carte bancaire" && (
                 <>
-                  <TextInput label="Numéro de carte" placeholder="•••• •••• •••• ••••" />
-                  <TextInput label="Expiration" placeholder="MM / AA" />
-                  <TextInput label="Code CVC" placeholder="•••" />
+                  <TextInput label="Numéro de carte" placeholder="16 chiffres" value={carte} onChange={(e) => setCarte(e.target.value.replace(/\D/g, "").slice(0, 16))} />
+                  <TextInput label="Expiration" placeholder="MM/AA" value={expiration} onChange={(e) => setExpiration(e.target.value.slice(0, 5))} />
+                  <TextInput label="Code CVC" placeholder="•••" value={cvc} onChange={(e) => setCvc(e.target.value.replace(/\D/g, "").slice(0, 3))} />
                 </>
               )}
             </>
           )}
+          {erreur !== "" && <Banner tone="error" text={erreur} />}
           <PrimaryButton text={complet ? "Rejoindre la liste d’attente" : payant ? "Payer " + evenement.prix + " MAD" : "Confirmer"} onClick={valider} />
         </>
       )}

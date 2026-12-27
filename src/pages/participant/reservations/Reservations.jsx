@@ -155,7 +155,11 @@ export default function Reservations() {
           evenement={place.evenement}
           onClose={() => setPlace(null)}
           onAccept={() => {
-            dispatch(changerStatut({ id: place.inscription.id, statut: place.evenement.prix === 0 ? "confirmee" : "enattente" }));
+            if (place.evenement.prix === 0) {
+              dispatch(changerStatut({ id: place.inscription.id, statut: "confirmee" }));
+            } else {
+              setAPayer(place);
+            }
             setPlace(null);
           }}
           onRefuse={() => {
