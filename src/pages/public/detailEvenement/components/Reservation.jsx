@@ -35,7 +35,7 @@ function Reservation(props) {
         <>
           <StatusTag status={inscription.statut} />
           <div className="reservation_account">
-            <Link to="/participant/reservations">Voir mes réservations</Link>
+            <Link to={"/participant/reservations?onglet=" + (inscription.statut === "listeattente" || inscription.statut === "placeproposee" ? "attente" : props.event.statut === "termine" ? "termines" : "avenir")}>Voir mes réservations</Link>
           </div>
         </>
       );

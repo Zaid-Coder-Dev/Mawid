@@ -15,3 +15,8 @@
 .dashboard_table th:nth-child(3), .dashboard_table th:nth-child(4) { width: 140px; }
 .dashboard_table th:nth-child(5) { width: 24px; }
 .dashboard_table td:nth-child(5) { text-align: right; }
+.dashboard .kpi { position: relative; }
+.dashboard .kpi_link::after { content: ""; position: absolute; inset: 0; }
+.dashboard_table td { position: relative; }
+.dashboard_table .ligne_lien { color: inherit; }
+.dashboard_table .ligne_lien::after { content: ""; position: absolute; inset: 0; }

@@ -1,3 +1,14 @@
 body:has(.drawer) { overflow: hidden; }
 .drawer { overflow-y: auto; overscroll-behavior: contain; }
 .leaflet-container { z-index: 0; }
+.etapes { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+.etape_active { color: var(--indigo); font-weight: 600; }
+.etape_faite { color: var(--ink); }
+.resume { display: flex; flex-direction: column; gap: 4px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; font-size: 13px; color: var(--muted); }
+.resume b { font-size: 15px; color: var(--ink); }
+.mode { padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
+.mode_actif { border-color: var(--indigo); background: var(--indigo-50); }
+.deux { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.deux input { width: 100%; min-width: 0; box-sizing: border-box; }
+.total { display: flex; justify-content: space-between; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font-size: 18px; }
+.succes { font-size: 17px; font-weight: 600; color: var(--indigo); }

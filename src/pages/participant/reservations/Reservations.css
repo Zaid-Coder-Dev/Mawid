@@ -1,1 +1,7 @@
 .reservations_liste { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+.reservations_liste .list_row_trailing { display: grid; grid-template-columns: 150px 190px; align-items: center; }
+.reservations_liste .list_row_trailing > :first-child { justify-self: start; }
+.reservations_liste .list_row_trailing > button { width: 100%; }
+@media (max-width: 500px) {
+  .reservations_liste .list_row_trailing { grid-template-columns: 1fr; width: 100%; }
+}

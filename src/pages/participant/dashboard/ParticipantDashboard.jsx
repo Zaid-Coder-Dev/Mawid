@@ -96,8 +96,8 @@ export default function ParticipantDashboard() {
         <KpiStrip
           items={[
             { label: "À venir", value: avenir.length, hint: prochain ? "prochain : " + jour(prochain.evenement) + " " + mois(prochain.evenement) : "", to: "/participant/reservations" },
-            { label: "Terminés", value: termines, hint: aEvaluer + " à évaluer", to: "/participant/reservations" },
-            { label: "Liste d’attente", value: attente.length, hint: attente.find((l) => l.inscription.statut === "listeattente") ? "position " + position(attente.find((l) => l.inscription.statut === "listeattente").inscription) : "", to: "/participant/reservations" },
+            { label: "Terminés", value: termines, hint: aEvaluer + " à évaluer", to: "/participant/reservations?onglet=termines" },
+            { label: "Liste d’attente", value: attente.length, hint: attente.find((l) => l.inscription.statut === "listeattente") ? "position " + position(attente.find((l) => l.inscription.statut === "listeattente").inscription) : "", to: "/participant/reservations?onglet=attente" },
           ]}
         />
         {prochain && (
@@ -117,11 +117,11 @@ export default function ParticipantDashboard() {
             <DataTable
               columns={[" ", "Événement", "Réservation", "Statut", ""]}
               rows={avenir.map((ligne) => [
-                <DateBadge day={jour(ligne.evenement)} month={mois(ligne.evenement)} />,
-                <div><b>{ligne.evenement.titre}</b><div className="dashboard_detail">{detail(ligne)}</div></div>,
-                ligne.inscription.numeroReservation,
-                <StatusTag status={ligne.inscription.statut} />,
-                <Link to={"/evenements/" + ligne.evenement.id}><ChevronRight size={18} /></Link>,
+                <Link className="ligne_lien" to={"/evenements/" + ligne.evenement.id}><DateBadge day={jour(ligne.evenement)} month={mois(ligne.evenement)} /></Link>,
+                <Link className="ligne_lien" to={"/evenements/" + ligne.evenement.id}><b>{ligne.evenement.titre}</b><div className="dashboard_detail">{detail(ligne)}</div></Link>,
+                <Link className="ligne_lien" to={"/evenements/" + ligne.evenement.id}>{ligne.inscription.numeroReservation}</Link>,
+                <Link className="ligne_lien" to={"/evenements/" + ligne.evenement.id}><StatusTag status={ligne.inscription.statut} /></Link>,
+                <Link className="ligne_lien" to={"/evenements/" + ligne.evenement.id}><ChevronRight size={18} /></Link>,
               ])}
             />
           </div>

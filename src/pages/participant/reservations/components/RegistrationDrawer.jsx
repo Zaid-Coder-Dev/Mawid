@@ -21,6 +21,7 @@ export default function RegistrationDrawer(props) {
   const [expiration, setExpiration] = useState("");
   const [cvc, setCvc] = useState("");
   const [erreur, setErreur] = useState("");
+  const [refuse, setRefuse] = useState(false);
   const evenement = props.evenement;
   const complet = !props.inscription && evenement.inscrits >= evenement.capaciteMax;
   const payant = !complet && evenement.prix > 0;
@@ -41,6 +42,12 @@ export default function RegistrationDrawer(props) {
         return;
       }
     }
+    if (payant && mode === "Carte bancaire" && carte === "0000000000000000") {
+      setErreur("");
+      setRefuse(true);
+      return;
+    }
+    setRefuse(false);
     const id = props.inscription ? props.inscription.id : inscriptions.length + 1;
     let statut = evenement.validationManuelle ? "enattente" : "confirmee";
     if (complet) {
@@ -63,33 +70,50 @@ export default function RegistrationDrawer(props) {
 
   return (
     <Drawer title={complet ? "Liste d’attente" : "S’inscrire"} onClose={props.onClose}>
-      <h3>{evenement.titre}</h3>
+      {payant && (
+        <div className="etapes">
+          <span className={message === "" ? "" : "etape_faite"}>1 · Récapitulatif</span>
+          <span className={message === "" ? "etape_active" : "etape_faite"}>2 · Paiement</span>
+          <span className={message === "" ? "" : "etape_active"}>3 · Billet</span>
+        </div>
+      )}
+      {refuse && <Banner tone="error" text="Paiement refusé. Vérifiez vos informations ou choisissez un autre mode." />}
+      <div className="resume">
+        <b>{evenement.titre}</b>
+        <span>{new Date(evenement.dateDebut).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })} · {evenement.ville}</span>
+        <span>1 place · {evenement.prix === 0 ? "Gratuit" : evenement.prix + " MAD"}</span>
+      </div>
       {message !== "" ? (
         <>
-          <p>{message}</p>
-          <PrimaryButton text="Voir mes réservations" onClick={() => { props.onClose(); navigate("/participant/reservations"); }} />
+          <p className="succes">✓ {message}</p>
+          <PrimaryButton text="Voir mes réservations" onClick={() => { props.onClose(); navigate("/participant/reservations?onglet=" + (complet ? "attente" : "avenir")); }} />
           <SecondaryButton text="Fermer" onClick={props.onClose} />
         </>
       ) : (
         <>
-          <p>{evenement.prix === 0 ? "Gratuit" : evenement.prix + " MAD"}</p>
           {complet && <p>L’événement est complet. Aucun paiement maintenant.</p>}
           {payant && (
             <>
               {["Carte bancaire", "Paiement mobile", "Virement"].map((m) => (
-                <Radio key={m} label={m} name="mode" value={m} checked={mode === m} onChange={() => setMode(m)} />
+                <div key={m} className={mode === m ? "mode mode_actif" : "mode"}>
+                  <Radio label={m} name="mode" value={m} checked={mode === m} onChange={() => setMode(m)} />
+                </div>
               ))}
               {mode === "Carte bancaire" && (
                 <>
                   <TextInput label="Numéro de carte" placeholder="16 chiffres" value={carte} onChange={(e) => setCarte(e.target.value.replace(/\D/g, "").slice(0, 16))} />
+                  <div className="deux">
                   <TextInput label="Expiration" placeholder="MM/AA" value={expiration} onChange={(e) => setExpiration(e.target.value.slice(0, 5))} />
                   <TextInput label="Code CVC" placeholder="•••" value={cvc} onChange={(e) => setCvc(e.target.value.replace(/\D/g, "").slice(0, 3))} />
+                  </div>
                 </>
               )}
             </>
           )}
           {erreur !== "" && <Banner tone="error" text={erreur} />}
-          <PrimaryButton text={complet ? "Rejoindre la liste d’attente" : payant ? "Payer " + evenement.prix + " MAD" : "Confirmer"} onClick={valider} />
+          {payant && <div className="total"><span>Total</span><b>{evenement.prix} MAD</b></div>}
+          <PrimaryButton text={refuse ? "Réessayer le paiement" : complet ? "Rejoindre la liste d’attente" : payant ? "Payer " + evenement.prix + " MAD" : "Confirmer"} onClick={valider} />
+          {refuse && <SecondaryButton text="Changer de mode de paiement" onClick={() => { setRefuse(false); setCarte(""); setMode("Paiement mobile"); }} />}
         </>
       )}
     </Drawer>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
+import { useSearchParams } from 'react-router-dom';
 import AppShell from '../../../layouts/AppShell';
 import PageTitle from '../../../components/titles';
 import { Tabs } from '../../../components/navigation';
@@ -30,9 +31,15 @@ export default function Reservations() {
   const [aEvaluer, setAEvaluer] = useState(null);
   const [place, setPlace] = useState(null);
   const [aPayer, setAPayer] = useState(null);
+  const [aRefuser, setARefuser] = useState(null);
   const [aAnnuler, setAAnnuler] = useState(null);
-  const [onglet, setOnglet] = useState("avenir");
+  const [params, setParams] = useSearchParams();
+  const onglet = params.get("onglet") || "avenir";
   const [aQuitter, setAQuitter] = useState(null);
+
+  function setOnglet(valeur) {
+    setParams({ onglet: valeur });
+  }
 
   const listes = { avenir: [], termines: [], attente: [], annulees: [] };
 
@@ -163,12 +170,33 @@ export default function Reservations() {
             setPlace(null);
           }}
           onRefuse={() => {
-            dispatch(annulerInscription(place.inscription.id));
+            setARefuser(place);
             setPlace(null);
           }}
         />
       )}
-      {aPayer && <RegistrationDrawer evenement={aPayer.evenement} inscription={aPayer.inscription} onClose={() => setAPayer(null)} />}
+      {aPayer && <RegistrationDrawer evenement={aPayer.evenement} inscription={aPayer.inscription} onClose={() => {
+        if (paiements.find((p) => p.inscriptionId === aPayer.inscription.id)) {
+          setOnglet("avenir");
+        }
+        setAPayer(null);
+      }} />}
+      {aRefuser && (
+        <Popup
+          title="Refuser cette place ?"
+          body={"Vous quitterez la liste d’attente de « " + aRefuser.evenement.titre + " »."}
+          confirmLabel="Oui, refuser"
+          tone="danger"
+          onCancel={() => {
+            setPlace(aRefuser);
+            setARefuser(null);
+          }}
+          onConfirm={() => {
+            dispatch(annulerInscription(aRefuser.inscription.id));
+            setARefuser(null);
+          }}
+        />
+      )}
       {billet && (
         <TicketDrawer
           evenement={billet.evenement}
