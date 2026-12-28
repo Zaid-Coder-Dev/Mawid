@@ -1,0 +1,51 @@
+.equipe {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  text-align: center;
+}
+
+.equipe_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.equipe_carte {
+  padding: 24px 12px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--white);
+}
+
+.equipe_rond {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--indigo);
+  color: var(--white);
+  font-size: 28px;
+  font-weight: 600;
+}
+
+[data-theme="night"] .equipe_rond {
+  color: var(--ink);
+}
+
+.equipe_nom {
+  font-weight: 600;
+}
+
+.equipe_role {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+@media (max-width: 768px) {
+  .equipe_grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

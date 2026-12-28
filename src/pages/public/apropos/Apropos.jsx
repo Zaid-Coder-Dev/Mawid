@@ -2,9 +2,8 @@ import { useSelector } from "react-redux";
 import AppShell from "../../../layouts/AppShell";
 import PublicLayout from "../../../layouts/PublicLayout";
 import AproposHero from "./components/AproposHero";
-import Chiffres from "./components/Chiffres";
-import Histoire from "./components/Histoire";
-import Projet from "./components/Projet";
+import Objectif from "./components/Objectif";
+import Equipe from "./components/Equipe";
 import AproposFin from "./components/AproposFin";
 import "./Apropos.css";
 
@@ -14,9 +13,8 @@ function Apropos() {
   const content = (
     <div className="apropos">
       <AproposHero />
-      <Chiffres />
-      <Histoire />
-      <Projet />
+      <Objectif />
+      <Equipe />
       <AproposFin />
     </div>
   );

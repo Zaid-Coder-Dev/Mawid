@@ -1,0 +1,57 @@
+.definition {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.definition_head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.definition_grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.definition_carte {
+  padding: 32px;
+  border-radius: 28px;
+}
+
+.definition_participant {
+  background: var(--indigo-50);
+}
+
+.definition_participant svg {
+  color: var(--indigo);
+}
+
+.definition_organisateur {
+  background: var(--coral-50);
+}
+
+.definition_organisateur svg {
+  color: var(--coral);
+}
+
+.definition_titre {
+  margin: 12px 0 8px;
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+}
+
+@media (max-width: 768px) {
+  .definition_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .definition_carte {
+    padding: 24px;
+  }
+}

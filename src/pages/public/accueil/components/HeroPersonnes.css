@@ -1,0 +1,62 @@
+.personnes {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 35%;
+  overflow: hidden;
+}
+
+.personne {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+.personne_visible {
+  opacity: 1;
+}
+
+.personne_fond {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(closest-side at 62% 52%, color-mix(in srgb, var(--teinte) 50%, transparent), transparent);
+}
+
+.personne_nom {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+  font-family: 'Fraunces', serif;
+  font-size: clamp(48px, 7vw, 110px);
+  color: var(--teinte);
+  opacity: 0.18;
+}
+
+.personne_image {
+  position: absolute;
+  right: 4%;
+  bottom: 0;
+  height: 94%;
+  max-width: 96%;
+  object-fit: contain;
+  object-position: right bottom;
+  mask-image: linear-gradient(black 75%, transparent);
+}
+
+.personne_formation,
+.personne_atelier {
+  height: 90%;
+}
+
+.personne_formation {
+  mask-image: linear-gradient(black 70%, transparent), linear-gradient(90deg, transparent, black 25%);
+  mask-composite: intersect;
+}
+
+@media (max-width: 1000px) {
+  .personnes {
+    display: none;
+  }
+}
