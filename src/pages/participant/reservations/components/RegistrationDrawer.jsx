@@ -7,6 +7,7 @@ import { PrimaryButton, SecondaryButton } from '../../../../components/buttons';
 import { ajouterInscription, changerStatut } from '../../../../store/slices/inscriptions_slice';
 import { ajouterPaiement } from '../../../../store/slices/paiements_slice';
 import { Banner } from '../../../../components/messages';
+import ResumeEvenement from './ResumeEvenement';
 import './RegistrationDrawer.css';
 
 export default function RegistrationDrawer(props) {
@@ -78,11 +79,7 @@ export default function RegistrationDrawer(props) {
         </div>
       )}
       {refuse && <Banner tone="error" text="Paiement refusé. Vérifiez vos informations ou choisissez un autre mode." />}
-      <div className="resume">
-        <b>{evenement.titre}</b>
-        <span>{new Date(evenement.dateDebut).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })} · {evenement.ville}</span>
-        <span>1 place · {evenement.prix === 0 ? "Gratuit" : evenement.prix + " MAD"}</span>
-      </div>
+      <ResumeEvenement evenement={evenement} detail={"1 place · " + (evenement.prix === 0 ? "Gratuit" : evenement.prix + " MAD")} />
       {message !== "" ? (
         <>
           <p className="succes">{complet ? "⏳" : "✓"} {message}</p>
@@ -97,8 +94,10 @@ export default function RegistrationDrawer(props) {
             {complet && <li>Vous pouvez accepter ou refuser la place proposée.</li>}
             {complet && evenement.prix > 0 && <li>Le paiement n’est demandé qu’après acceptation.</li>}
           </ol>
+          <div className="drawer_bas">
           <PrimaryButton text="Voir mes réservations" onClick={() => { props.onClose(); navigate("/participant/reservations?onglet=" + (complet || evenement.validationManuelle ? "attente" : "avenir")); }} />
           <SecondaryButton text="Fermer" onClick={props.onClose} />
+          </div>
         </>
       ) : (
         <>
@@ -121,10 +120,12 @@ export default function RegistrationDrawer(props) {
               )}
             </>
           )}
+          <div className="drawer_bas">
           {erreur !== "" && <Banner tone="error" text={erreur} />}
           {payant && <div className="total"><span>Total</span><b>{evenement.prix} MAD</b></div>}
           <PrimaryButton text={refuse ? "Réessayer le paiement" : complet ? "Rejoindre la liste d’attente" : payant ? "Payer " + evenement.prix + " MAD" : "Confirmer"} onClick={valider} />
           {refuse && <SecondaryButton text="Changer de mode de paiement" onClick={() => { setRefuse(false); setCarte(""); setMode("Paiement mobile"); }} />}
+          </div>
         </>
       )}
     </Drawer>

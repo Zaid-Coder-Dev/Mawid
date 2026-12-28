@@ -2,6 +2,7 @@ import { Drawer } from '../../../../components/popups';
 import { StatusTag } from '../../../../components/tags';
 import { PrimaryButton, DangerButton } from '../../../../components/buttons';
 import { TicketCard } from '../../../../components/inscription';
+import './drawers.css';
 import './TicketDrawer.css';
 
 export default function TicketDrawer(props) {
@@ -32,9 +33,10 @@ export default function TicketDrawer(props) {
         <span>Montant</span>
         <b>{props.evenement.prix === 0 ? "Gratuit" : props.evenement.prix + " MAD"}</b>
       </div>
-      <div className="ticket_actions">
+      <div className="drawer_bas">
         <PrimaryButton text="Imprimer le billet" onClick={() => window.print()} />
         <DangerButton text="Annuler mon inscription" onClick={props.onCancel} />
+        <small>Un événement payant annulé avant son début est remboursé.</small>
       </div>
     </Drawer>
   );

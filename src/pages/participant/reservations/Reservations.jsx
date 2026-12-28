@@ -71,8 +71,7 @@ export default function Reservations() {
   function action(ligne) {
     const statut = ligne.inscription.statut;
     if (onglet === "termines" && ligne.inscription.presence === "present") {
-      const dejaEvalue = evaluations.find((e) => e.participantId === utilisateur.id && e.evenementId === ligne.evenement.id);
-      return dejaEvalue ? null : <PrimaryButton text="Évaluer" onClick={() => setAEvaluer(ligne)} />;
+      return <PrimaryButton text="Évaluer" onClick={() => setAEvaluer(ligne)} />;
     }
     if (onglet === "attente" && statut === "placeproposee") {
       return <PrimaryButton text="Accepter la place" onClick={() => setPlace(ligne)} />;
