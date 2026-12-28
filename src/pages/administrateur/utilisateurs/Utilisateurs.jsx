@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
+import { useSearchParams } from "react-router-dom";
 import AppShell from "../../../layouts/AppShell";
 import PageTitle from "../../../components/titles";
 import DescriptionList from "../../../components/descriptions";
@@ -27,10 +28,22 @@ function Utilisateurs() {
   const paiements = useSelector((state) => state.paiements);
   const evaluations = useSelector((state) => state.evaluations);
 
-  const [role, setRole] = useState("tous");
+  const [params] = useSearchParams();
+  const roleInitial = params.get("role") || "tous";
+  const initiaux = utilisateurs.filter((item) => roleInitial === "tous" || item.role === roleInitial);
+  const demande = utilisateurs.find((item) => item.id === Number(params.get("utilisateur")));
+  const premier = demande || initiaux[0];
+  let position = 0;
+  for (let i = 0; i < initiaux.length; i++) {
+    if (initiaux[i].id === premier.id) {
+      position = i;
+    }
+  }
+
+  const [role, setRole] = useState(roleInitial);
   const [recherche, setRecherche] = useState("");
-  const [page, setPage] = useState(1);
-  const [choisi, setChoisi] = useState(utilisateurs[0].id);
+  const [page, setPage] = useState((position - (position % 7)) / 7 + 1);
+  const [choisi, setChoisi] = useState(premier.id);
   const [ouvert, setOuvert] = useState(false);
   const [message, setMessage] = useState("");
 

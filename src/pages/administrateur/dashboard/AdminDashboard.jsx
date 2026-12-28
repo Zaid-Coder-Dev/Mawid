@@ -84,7 +84,7 @@ function AdminDashboard() {
     { label: "Événements", value: evenements.length, hint: evenementsAVenir.length + " à venir", to: "/evenements" },
     { label: "Inscriptions", value: inscriptions.length, hint: "au total", to: "/administrateur/gestion/inscriptions" },
     { label: "Paiements", value: montantTotal.toLocaleString("fr-FR") + " MAD", hint: "montant total", to: "/administrateur/gestion/paiements" },
-    { label: "Organisateurs", value: organisateurs.length, hint: organisateursActifs.length + " comptes actifs", to: "/administrateur/utilisateurs" },
+    { label: "Organisateurs", value: organisateurs.length, hint: organisateursActifs.length + " comptes actifs", to: "/administrateur/utilisateurs?role=organisateur" },
     { label: "Évaluations", value: evaluations.length, hint: "notes reçues", to: "/administrateur/gestion/evaluations" },
   ];
 
@@ -134,7 +134,7 @@ function AdminDashboard() {
 
         <Card>
           {recents.map((user) => (
-            <div key={user.id} className="admin_dashboard_row">
+            <Link key={user.id} className="admin_dashboard_row" to={"/administrateur/utilisateurs?utilisateur=" + user.id}>
               <Avatar initials={user.prenom[0] + user.nom[0]} />
               <div className="admin_dashboard_row_info">
                 <div className="admin_dashboard_row_name">{user.prenom + " " + user.nom}</div>
@@ -142,7 +142,7 @@ function AdminDashboard() {
               </div>
               <Chip text={roles[user.role]} />
               <StatusTag status={user.statut} />
-            </div>
+            </Link>
           ))}
         </Card>
       </div>

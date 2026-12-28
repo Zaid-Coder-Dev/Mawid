@@ -112,8 +112,13 @@
 }
 
 .kpi {
+  position: relative;
   padding: 18px 20px;
   background: var(--white);
+}
+
+.kpi:has(.kpi_link):hover {
+  background: var(--indigo-50);
 }
 
 .kpi_label {
@@ -127,6 +132,12 @@
   font-size: 18px;
   color: var(--muted);
   text-decoration: none;
+}
+
+.kpi_link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
 .kpi_value {
