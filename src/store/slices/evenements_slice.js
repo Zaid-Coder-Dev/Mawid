@@ -224,7 +224,7 @@ export const {
 } = evenementSlice.actions;
 
 // ---------- Sélecteurs ----------
-export const selectCurrentUser = (state) => state.evenements.currentUser;
+export const selectCurrentUser = (state) => state.auth.utilisateur;
 export const selectEvenements = (state) => state.evenements.evenements;
 export const selectSessions = (state) => state.evenements.sessions;
 export const selectInscriptions = (state) => state.evenements.inscriptions;

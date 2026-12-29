@@ -1,5 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import db from "../../data/db.json";
+import { updateUser } from "./evenements_slice";
 
 const authSlice = createSlice({
   name: "auth",
@@ -36,6 +37,14 @@ const authSlice = createSlice({
       }
       state.reinitialisation = null;
     },
+  },
+  extraReducers: (builder) => {
+    builder.addCase(updateUser, (state, action) => {
+      const { userId, updates } = action.payload;
+      const user = state.utilisateurs.find((u) => u.id === userId);
+      if (user) Object.assign(user, updates);
+      if (state.utilisateur?.id === userId) Object.assign(state.utilisateur, updates);
+    });
   },
 });
 

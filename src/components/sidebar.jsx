@@ -40,7 +40,7 @@ const links = {
 export default function Sidebar() {
   const dispatch = useDispatch();
   const utilisateur = useSelector((state) => state.auth.utilisateur);
-  const role = "organisateur"//utilisateur ? utilisateur.role : 'visiteur';
+  const role = utilisateur ? utilisateur.role : 'visiteur';
 
   return (
     <nav className="sidebar">
