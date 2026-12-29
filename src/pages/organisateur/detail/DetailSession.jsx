@@ -22,6 +22,7 @@ function DetailSession(props) {
 
   const [popup, setPopup] = useState(false);
   const [editMode, setEditMode] = useState(false);
+  const [erreur, setErreur] = useState("");
   const [courante, setCourante] = useState({
     titre: "", debut: "", fin: "", salle: "", intervenant: "", evenementId: props.eventId,
   });
@@ -29,17 +30,26 @@ function DetailSession(props) {
   function ouvrirAjout() {
     setCourante({ titre: "", debut: "", fin: "", salle: "", intervenant: "", evenementId: Number(props.eventId) });
     setEditMode(false);
+    setErreur("");
     setPopup(true);
   }
 
   function ouvrirEdition(s) {
     setCourante({ ...s });
     setEditMode(true);
+    setErreur("");
     setPopup(true);
   }
 
   function enregistrer() {
-    if (!courante.titre || !courante.debut || !courante.fin) return;
+    if (!courante.titre || !courante.debut || !courante.fin) {
+      setErreur("Renseignez le titre, l'heure de début et l'heure de fin.");
+      return;
+    }
+    if (courante.debut >= courante.fin) {
+      setErreur("L'heure de fin doit être après l'heure de début.");
+      return;
+    }
     if (editMode) dispatch(updateSession(courante));
     else dispatch(addSession(courante));
     setPopup(false);
@@ -89,6 +99,7 @@ function DetailSession(props) {
               </div>
               <TextInput label="Salle" value={courante.salle} onChange={(e) => setCourante({ ...courante, salle: e.target.value })} placeholder="Ex. Salle 3" />
               <TextInput label="Intervenant" value={courante.intervenant} onChange={(e) => setCourante({ ...courante, intervenant: e.target.value })} placeholder="Nom de l'intervenant" />
+              {erreur && <p role="alert" style={{ color: "#c0392b", margin: 0 }}>{erreur}</p>}
             </div>
           }
           confirmLabel={editMode ? "Enregistrer" : "Ajouter la session"}

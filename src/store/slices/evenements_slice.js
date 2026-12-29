@@ -1,6 +1,18 @@
 import { createSlice } from "@reduxjs/toolkit";
 import db from "../../data/db.json";
 
+// db.json utilise heureDebut / heureFin / intervenantId,
+// mais les pages lisent debut / fin / intervenant.
+const sessionsInitiales = db.sessions.map((s) => {
+  const i = db.intervenants.find((x) => x.id === s.intervenantId);
+  return {
+    ...s,
+    debut: s.heureDebut,
+    fin: s.heureFin,
+    intervenant: i ? `${i.prenom} ${i.nom}` : "",
+  };
+});
+
 const initialState = {
   utilisateurs: db.utilisateurs,
   currentUser:
@@ -8,7 +20,7 @@ const initialState = {
     db.utilisateurs[0] ||
     null,
   evenements: db.evenements,
-  sessions: db.sessions,
+  sessions: sessionsInitiales,
   intervenants: db.intervenants,
   inscriptions: db.inscriptions,
   paiements: db.paiements,

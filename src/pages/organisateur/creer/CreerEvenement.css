@@ -1,3 +1,12 @@
+/* Variables utilisees dans ce dossier mais jamais definies */
+.creer_page {
+  --border: var(--line);
+  --text: var(--ink);
+  --background: var(--white);
+  --radius: 14px;
+  --indigo-light: var(--indigo-50);
+}
+
 .creer_page {
   display: flex;
   flex-direction: column;

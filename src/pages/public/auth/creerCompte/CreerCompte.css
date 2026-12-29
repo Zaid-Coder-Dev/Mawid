@@ -1,82 +1,82 @@
-.creer_page {
+.compte_page {
   display: grid;
   grid-template-columns: 1fr 1fr;
   min-height: 100vh;
   background: var(--bg);
 }
 
-.creer_form_side {
+.compte_form_side {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 32px;
 }
 
-.creer_box {
+.compte_box {
   width: 100%;
   max-width: 400px;
 }
 
-.creer_box h1 {
+.compte_box h1 {
   font-family: "Fraunces", serif;
   font-size: 32px;
   color: var(--ink);
   margin: 0 0 8px;
 }
 
-.creer_sub {
+.compte_sub {
   color: var(--muted);
   margin: 0 0 24px;
 }
 
 
-.creer_form {
+.compte_form {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.creer_form button {
+.compte_form button {
   width: 100%;
 }
 
-.creer_footer {
+.compte_footer {
   margin-top: 20px;
   text-align: center;
   font-size: 14px;
   color: var(--muted);
 }
 
-.creer_footer a {
+.compte_footer a {
   color: var(--indigo);
 }
 
-.creer_art_side {
+.compte_art_side {
   background: var(--indigo-50);
 }
 
-.creer_field_error {
+.compte_field_error {
   margin: 6px 0 0;
   font-size: 13px;
   color: var(--danger);
 }
-.creer_role {
+.compte_role {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.creer_role span {
+.compte_role span {
   font-size: 14px;
   color: var(--ink);
 }
 
-.creer_cards {
+.compte_cards {
   display: flex;
   gap: 12px;
 }
 
-.creer_card {
+.compte_card {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -88,16 +88,16 @@
   cursor: pointer;
 }
 
-.creer_card p {
+.compte_card p {
   margin: 0;
   font-size: 13px;
   color: var(--muted);
 }
 
-.creer_card_on {
+.compte_card_on {
   border-color: var(--indigo);
   background: var(--indigo-50);
 }
-.creer_card label {
+.compte_card label {
   font-weight: 600;
 }

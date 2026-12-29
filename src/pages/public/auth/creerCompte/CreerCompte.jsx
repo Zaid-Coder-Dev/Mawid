@@ -66,44 +66,44 @@ export default function CreerCompte() {
   }
 
   return (
-    <div className="creer_page">
-      <div className="creer_form_side">
-        <div className="creer_box">
+    <div className="compte_page">
+      <div className="compte_form_side">
+        <div className="compte_box">
           <h1>Créer un compte</h1>
-          <p className="creer_sub">Rejoignez la communauté Mawid.</p>
-          <form className="creer_form" onSubmit={handleform} noValidate>
+          <p className="compte_sub">Rejoignez la communauté Mawid.</p>
+          <form className="compte_form" onSubmit={handleform} noValidate>
             <div>
               <TextInput value={prenom} label="Prénom" placeholder="Ex. Nadia" onChange={(e) => setPrenom(e.target.value)} />
-              {errors.prenom && <p className="creer_field_error">{errors.prenom}</p>}
+              {errors.prenom && <p className="compte_field_error">{errors.prenom}</p>}
             </div>
             <div>
               <TextInput value={nom} label="Nom" placeholder="Ex. Benali" onChange={(e) => setNom(e.target.value)} />
-              {errors.nom && <p className="creer_field_error">{errors.nom}</p>}
+              {errors.nom && <p className="compte_field_error">{errors.nom}</p>}
             </div>
             <div>
               <EmailInput value={email} label="E-mail" placeholder="nom@exemple.com" onChange={(e) => setEmail(e.target.value)} />
-              {errors.email && <p className="creer_field_error">{errors.email}</p>}
+              {errors.email && <p className="compte_field_error">{errors.email}</p>}
             </div>
             <div>
               <PasswordInput value={password} label="Mot de passe" placeholder="••••••••" onChange={(e) => setPassword(e.target.value)} />
-              {errors.password && <p className="creer_field_error">{errors.password}</p>}
+              {errors.password && <p className="compte_field_error">{errors.password}</p>}
             </div>
             <div>
               <PasswordInput value={confirm} label="Confirmer le mot de passe" placeholder="••••••••" onChange={(e) => setConfirm(e.target.value)} />
-              {errors.confirm && <p className="creer_field_error">{errors.confirm}</p>}
+              {errors.confirm && <p className="compte_field_error">{errors.confirm}</p>}
             </div>
-            <div className="creer_role">
+            <div className="compte_role">
               <span>Je veux</span>
-              <div className="creer_cards">
+              <div className="compte_cards">
                 <div
-                  className={role === "participant" ? "creer_card creer_card_on" : "creer_card"}
+                  className={role === "participant" ? "compte_card compte_card_on" : "compte_card"}
                   onClick={() => setRole("participant")}
                 >
                   <Radio name="role" value="participant" label="Participer" checked={role === "participant"} onChange={(e) => setRole(e.target.value)} />
                   <p>Découvrir des événements et m'y inscrire</p>
                 </div>
                 <div
-                  className={role === "organisateur" ? "creer_card creer_card_on" : "creer_card"}
+                  className={role === "organisateur" ? "compte_card compte_card_on" : "compte_card"}
                   onClick={() => setRole("organisateur")}
                 >
                   <Radio name="role" value="organisateur" label="Organiser" checked={role === "organisateur"} onChange={(e) => setRole(e.target.value)} />
@@ -113,10 +113,10 @@ export default function CreerCompte() {
             </div>
             <PrimaryButton text="Créer mon compte" />
           </form>
-          <p className="creer_footer">Déjà un compte ? <Link to="/connexion">Se connecter</Link></p>
+          <p className="compte_footer">Déjà un compte ? <Link to="/connexion">Se connecter</Link></p>
         </div>
       </div>
-      <div className="creer_art_side"></div>
+      <div className="compte_art_side"></div>
     </div>
   );
 }

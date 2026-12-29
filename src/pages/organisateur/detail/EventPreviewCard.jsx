@@ -13,7 +13,8 @@ const categories = [
 
 export default function EventPreviewCard(props) {
   const { event } = props;
-  const [imgError, setImgError] = useState(false);
+  // On retient QUELLE image a échoué : une nouvelle image sera donc réessayée
+  const [imageEnErreur, setImageEnErreur] = useState(null);
 
   const categorie = categories.find(
     (item) => item.value === event.categorie?.toLowerCase()
@@ -28,11 +29,11 @@ export default function EventPreviewCard(props) {
   const left = max - insc;
 
   const couleur = categorie?.couleur || "#9fd3dd";
-  const hasImg = Boolean(event.image) && !imgError;
+  const hasImg = Boolean(event.image) && event.image !== imageEnErreur;
 
   /* ✅ Gère : URL absolue, data URI base64, ou chemin relatif public */
   const imageSrc = event.image
-    ? event.image.startsWith("http") || event.image.startsWith("data:")
+    ? event.image.startsWith("http") || event.image.startsWith("data:") || event.image.startsWith("blob:")
       ? event.image
       : process.env.PUBLIC_URL + event.image
     : "";
@@ -54,7 +55,7 @@ export default function EventPreviewCard(props) {
             className="event_cover_img"
             src={imageSrc}
             alt=""
-            onError={() => setImgError(true)}
+            onError={() => setImageEnErreur(event.image)}
           />
         )}
 
