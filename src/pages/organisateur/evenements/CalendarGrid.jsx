@@ -4,9 +4,6 @@ import { StatusTag } from "../../../components/tags";
 import { EmptyState } from "../../../components/messages";
 import "./CalendarGrid.css";
 
-/* ---------------------------------------------------------
-   Hook : indicateurs de scroll (dégradés gauche/droite)
-   --------------------------------------------------------- */
 function useScrollIndicators() {
   const ref = useRef(null);
 
@@ -34,13 +31,19 @@ function useScrollIndicators() {
   return ref;
 }
 
-/* ---------------------------------------------------------
-   Composant principal
-   --------------------------------------------------------- */
 function CalendarGrid(props) {
-  const [dateCourante, setDateCourante] = useState(new Date(2025, 9, 14));
+  // ✅ Initialise sur aujourd'hui
+  const [dateCourante, setDateCourante] = useState(new Date());
   const moisRef = useScrollIndicators();
   const semaineRef = useScrollIndicators();
+
+  // ✅ Recentre automatiquement quand les événements filtrés changent
+  //    (ex. quand l'utilisateur tape dans la recherche)
+  useEffect(() => {
+    if (props.events && props.events.length > 0 && props.events[0].dateDebut) {
+      setDateCourante(new Date(props.events[0].dateDebut));
+    }
+  }, [props.events]);
 
   const aujourdhuiDate = new Date();
   const estAujourdhui = (d) =>
@@ -106,7 +109,6 @@ function CalendarGrid(props) {
                 })}
             </h2>
 
-            {/* Date d'aujourd'hui */}
             <div className="calendar_today_info">
               <span className="calendar_today_label">Aujourd'hui :</span>
               <span className="calendar_today_date">
@@ -288,9 +290,6 @@ function CalendarGrid(props) {
   );
 }
 
-/* ---------------------------------------------------------
-   Utilitaires
-   --------------------------------------------------------- */
 function joursMois(dateCourante) {
   const annee = dateCourante.getFullYear();
   const mois = dateCourante.getMonth();
