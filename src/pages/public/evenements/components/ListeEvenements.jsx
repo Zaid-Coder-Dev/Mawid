@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { EventCard } from "../../../../components/cards";
 import { Pagination } from "../../../../components/navigation";
+import RetirerEvenement from "./RetirerEvenement";
 import "./ListeEvenements.css";
 
 function ListeEvenements(props) {
@@ -26,7 +27,10 @@ function ListeEvenements(props) {
       ) : (
         <div className="liste_grid">
           {shown.map(item => (
-            <EventCard key={item.id} event={item} showStatus={props.showStatus} />
+            <div key={item.id} className="liste_item">
+              <EventCard event={item} showStatus={props.showStatus} />
+              <RetirerEvenement event={item} />
+            </div>
           ))}
         </div>
       )}

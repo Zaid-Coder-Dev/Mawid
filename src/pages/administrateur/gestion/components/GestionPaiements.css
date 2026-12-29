@@ -1,0 +1,81 @@
+.gestion_paiements {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.gestion_paiements_bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.gestion_paiements_search {
+  width: 280px;
+}
+
+.gestion_paiements_list {
+  border-top: 1px solid var(--line);
+}
+
+.gestion_paiements_row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.gestion_paiements_info {
+  flex: 3;
+}
+
+.gestion_paiements_name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.gestion_paiements_detail {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.gestion_paiements_mode {
+  flex: 2;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.gestion_paiements_amount {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.gestion_paiements_tag {
+  flex: 1;
+}
+
+.gestion_paiements_action {
+  width: 120px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 900px) {
+  .gestion_paiements_search {
+    width: 100%;
+  }
+
+  .gestion_paiements_row {
+    flex-wrap: wrap;
+  }
+
+  .gestion_paiements_info {
+    flex: 1 1 100%;
+  }
+}

@@ -1,0 +1,74 @@
+.gestion_inscriptions {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.gestion_inscriptions_bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.gestion_inscriptions_search {
+  width: 280px;
+}
+
+.gestion_inscriptions_list {
+  border-top: 1px solid var(--line);
+}
+
+.gestion_inscriptions_row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.gestion_inscriptions_info {
+  flex: 3;
+}
+
+.gestion_inscriptions_name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.gestion_inscriptions_detail {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.gestion_inscriptions_date {
+  flex: 2;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.gestion_inscriptions_tag {
+  flex: 1;
+}
+
+.gestion_inscriptions_action {
+  width: 110px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 900px) {
+  .gestion_inscriptions_search {
+    width: 100%;
+  }
+
+  .gestion_inscriptions_row {
+    flex-wrap: wrap;
+  }
+
+  .gestion_inscriptions_info {
+    flex: 1 1 100%;
+  }
+}

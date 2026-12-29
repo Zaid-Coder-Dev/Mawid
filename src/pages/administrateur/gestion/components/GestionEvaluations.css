@@ -1,0 +1,52 @@
+.gestion_evaluations {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.gestion_evaluations_bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.gestion_evaluations_search {
+  width: 280px;
+}
+
+.gestion_evaluations_grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.gestion_evaluations_event {
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.gestion_evaluations_author {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.gestion_evaluations_comment {
+  margin: 12px 0 16px;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .gestion_evaluations_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gestion_evaluations_search {
+    width: 100%;
+  }
+}

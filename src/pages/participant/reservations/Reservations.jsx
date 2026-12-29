@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, Link } from 'react-router-dom';
 import AppShell from '../../../layouts/AppShell';
 import PageTitle from '../../../components/titles';
 import { Tabs } from '../../../components/navigation';
@@ -117,7 +117,7 @@ export default function Reservations() {
                   month={new Date(ligne.evenement.dateDebut).toLocaleDateString("fr-FR", { month: "short" })}
                 />
               }
-              title={ligne.evenement.titre}
+              title={<Link className="reservations_lien" to={"/evenements/" + ligne.evenement.id}>{ligne.evenement.titre}</Link>}
               meta={meta(ligne)}
               trailing={
                 <>
@@ -176,7 +176,7 @@ export default function Reservations() {
                   </div>
                   <div className="billet_infos">
                     <StatusTag status={ligne.inscription.statut} />
-                    <b>{ligne.evenement.titre}</b>
+                    <b><Link className="reservations_lien" to={"/evenements/" + ligne.evenement.id}>{ligne.evenement.titre}</Link></b>
                     <span>{meta(ligne)}</span>
                   </div>
                   <div className="billet_action">{action(ligne)}</div>

@@ -116,6 +116,10 @@
   background: var(--white);
 }
 
+.kpi:has(.kpi_link):hover {
+  background: var(--indigo-50);
+}
+
 .kpi_label {
   display: flex;
   justify-content: space-between;

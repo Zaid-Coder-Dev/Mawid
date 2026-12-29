@@ -1,0 +1,58 @@
+.retirer {
+  position: absolute;
+  top: 164px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.liste_item:has(.retirer) .event_card_title {
+  padding-right: 36px;
+}
+
+.retirer_dots {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.retirer_menu {
+  min-width: 120px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.retirer_item {
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--coral);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.retirer_item:hover {
+  background: var(--indigo-50);
+}
+
+.retirer_dots:hover {
+  background: var(--indigo-50);
+}
+
+@media (max-width: 550px) {
+  .retirer {
+    top: 140px;
+  }
+}

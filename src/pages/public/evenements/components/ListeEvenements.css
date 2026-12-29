@@ -22,6 +22,16 @@
   gap: 24px;
 }
 
+.liste_item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.liste_item .event_card {
+  flex: 1;
+}
+
 @media (max-width: 1000px) {
   .liste_grid {
     grid-template-columns: repeat(2, 1fr);

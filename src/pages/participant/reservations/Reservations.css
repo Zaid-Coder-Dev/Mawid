@@ -37,3 +37,7 @@
   .billet_carte { grid-template-columns: 80px minmax(0, 1fr); mask: none; }
   .billet_action { grid-column: 1 / -1; border-left: 0; border-top: 2px dashed var(--line); }
 }
+.reservations_liste .card, .billet_carte { position: relative; }
+.reservations_lien { color: inherit; text-decoration: none; }
+.reservations_lien::after { content: ""; position: absolute; inset: 0; }
+.reservations_liste .card button { position: relative; z-index: 1; }
