@@ -177,3 +177,18 @@
     font-size: 19px;
   }
 }
+
+.stars {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.star {
+  color: var(--line);
+  fill: var(--line);
+}
+
+.star_on {
+  color: var(--coral);
+  fill: var(--coral);
+}

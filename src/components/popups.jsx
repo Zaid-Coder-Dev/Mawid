@@ -30,7 +30,7 @@ export function Popup(props) {
 export function Drawer(props) {
   return (
     <>
-      <div className="drawer_scrim" />
+      <div className="drawer_scrim" onClick={props.onClose} />
       <aside className="drawer">
         <div className="drawer_head">
           <h2 className="drawer_title">{props.title}</h2>

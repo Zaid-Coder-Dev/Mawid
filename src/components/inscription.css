@@ -1,0 +1,10 @@
+.ticket { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin-bottom: 12px; }
+.ticket_tete { padding: 16px; background: var(--indigo-50); }
+.ticket_tete h3 { margin: 4px 0; font-size: 17px; }
+.ticket_tete p { margin: 0; font-size: 13px; color: var(--muted); }
+.ticket_corps { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 20px; border-top: 2px dashed var(--line); }
+.ticket_corps span { font-size: 12px; color: var(--muted); }
+.registration_bar { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 20px; background: var(--white); border: 1px solid var(--line); border-radius: 20px; }
+.registration_bar span { display: block; font-size: 12px; color: var(--muted); }
+.registration_places { min-width: 160px; }
+.registration_prix { margin-left: auto; font-size: 22px; }

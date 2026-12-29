@@ -7,7 +7,6 @@ import { EmptyState } from "../../../components/messages";
 import { Card } from "../../../components/cards";
 import { categories } from "../../../data/lists";
 import Cover from "./components/Cover";
-import Infos from "./components/Infos";
 import Programme from "./components/Programme";
 import Intervenants from "./components/Intervenants";
 import Reservation from "./components/Reservation";
@@ -51,11 +50,11 @@ function DetailEvenement() {
         <Link className="page_title_back" to="/evenements">← Événements</Link>
         <Cover event={event} />
         <PageTitle title={event.titre} subtitle={event.ville} />
-        {user && user.role === "participant" && event.statut === "termine" ? <Avis /> : null}
+        <Reservation event={event} />
+        {user && user.role === "participant" && event.statut === "termine" ? <Avis event={event} /> : null}
 
         <div className="detail_layout">
           <div className="detail_main">
-            <Infos event={event} />
             <Card title="Description">
               <p className="detail_text">{event.description}</p>
             </Card>
@@ -64,7 +63,6 @@ function DetailEvenement() {
           </div>
 
           <div className="detail_side">
-            <Reservation event={event} />
             <Lieu event={event} />
           </div>
         </div>

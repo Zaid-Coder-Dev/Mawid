@@ -1,0 +1,2 @@
+.ticket_ligne { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.ticket_actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }

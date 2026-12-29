@@ -1,16 +1,9 @@
-.reservation_price {
-  margin-bottom: 12px;
-  font-family: Fraunces, Georgia, serif;
-  font-size: 22px;
-  font-weight: 700;
+.reservation {
+  margin-bottom: 16px;
 }
 
 .reservation_account {
   margin-top: 12px;
   font-size: 13px;
   color: var(--muted);
-}
-
-.reservation_owner {
-  margin-bottom: 12px;
 }

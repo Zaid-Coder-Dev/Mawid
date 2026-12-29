@@ -1,0 +1,13 @@
+.next_event { display: flex; flex-wrap: wrap; position: relative; overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: 20px; }
+.next_event small { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; }
+.next_event_date { width: 220px; flex-grow: 0; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; color: var(--ink); background: color-mix(in srgb, var(--cat) 30%, var(--white)); }
+.next_event_date b { font-size: 44px; color: var(--ink); margin-right: 8px; }
+.next_event_date span { font-weight: 600; text-transform: uppercase; color: var(--ink); }
+.next_event_infos { flex: 1; min-width: 240px; padding: 24px 28px; }
+.next_event_infos h3 { margin: 12px 0; font-size: 22px; color: var(--ink); }
+.next_event_infos p { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.next_event_billet { width: 220px; flex-grow: 0; max-width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; padding: 20px; border-left: 2px dashed var(--line); color: var(--muted); }
+.next_event_billet b { font-size: 17px; color: var(--ink); }
+.next_event_billet a { font-size: 14px; color: var(--indigo); text-decoration: none; }
+.next_event_billet { position: relative; }
+.next_event_billet a::after { content: ""; position: absolute; inset: 0; }

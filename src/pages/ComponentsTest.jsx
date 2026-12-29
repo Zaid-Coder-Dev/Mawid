@@ -12,6 +12,8 @@ import { ProgressBar, LineGraph, BarGraph, RankingGraph, DonutGraph, RateGraph }
 import { Loader } from '../components/loader';
 import { Card, EventCard, KpiStrip } from '../components/cards';
 import { FilterPills, Pagination, Tabs } from '../components/navigation';
+import { ListRow } from '../components/rows';
+import { RegistrationBar, TicketCard } from '../components/inscription';
 import { useSelector } from 'react-redux';
 import './ComponentsTest.css';
 
@@ -227,6 +229,20 @@ export default function ComponentsTest() {
             <Demo name="DataTable" code={'<DataTable columns={["Nom", "Ville"]} rows={[["Amine", "Tétouan"]]} />'}>
               <DataTable columns={['Nom', 'Ville']} rows={[['Amine', 'Tétouan'], ['Sara', 'Rabat']]} />
             </Demo>
+          )}
+
+          {groupe === 'cards' && (
+            <>
+              <Demo name="ListRow" code={'<ListRow leading={...} title="..." meta="..." trailing={...} />'}>
+                <ListRow title="Atelier Développement Web" meta="Tétouan · RES-0412" trailing="100 MAD" />
+              </Demo>
+              <Demo name="RegistrationBar" code={'<RegistrationBar state="defaut" ... />'}>
+                <RegistrationBar state="defaut" date="12 – 15 avril 2025" lieu="Rabat" prises={120} capacite={200} prix={50} />
+              </Demo>
+              <Demo name="TicketCard" code={'<TicketCard ticket={...} state="confirmee" />'}>
+                <TicketCard state="confirmee" ticket={{ categorie: 'Atelier', titre: 'Atelier Développement Web', date: '12 octobre 2025', lieu: 'ISMO Tétouan', participant: 'Amine Berrada', numero: 'RES-0412' }} />
+              </Demo>
+            </>
           )}
 
           {groupe === 'titles' && (
