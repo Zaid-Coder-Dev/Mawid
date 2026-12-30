@@ -1,0 +1,14 @@
+{
+  "files": {
+    "main.css": "/Mawid/static/css/main.e126b781.css",
+    "main.js": "/Mawid/static/js/main.d932f280.js",
+    "static/media/logo-mark.png": "/Mawid/static/media/logo-mark.1dfca4b0e92ef72ffc9d.png",
+    "index.html": "/Mawid/index.html",
+    "main.e126b781.css.map": "/Mawid/static/css/main.e126b781.css.map",
+    "main.d932f280.js.map": "/Mawid/static/js/main.d932f280.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.e126b781.css",
+    "static/js/main.d932f280.js"
+  ]
+}
