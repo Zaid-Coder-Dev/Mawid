@@ -8,7 +8,6 @@ import inscriptions_reducer from "./slices/inscriptions_slice";
 import paiements_reducer from "./slices/paiements_slice";
 import evaluations_reducer from "./slices/evaluations_slice";
 
-// les données sont gardées dans le navigateur pour survivre à un rafraîchissement
 const CLE = "mawid_store_v2";
 
 function charger() {
