@@ -56,7 +56,7 @@ export default function RegistrationDrawer(props) {
       statut = "listeattente";
     }
     const ancien = props.inscription ? props.inscription.statut : "";
-    if (ancien === "confirmee") {
+    if (ancien === "confirmee" || ancien === "accepte") {
       statut = "confirmee";
     }
     if (props.inscription) {

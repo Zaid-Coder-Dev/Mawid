@@ -58,7 +58,7 @@ export default function Reservations() {
         if (inscription.statut === "confirmee") {
           listes.termines.push(ligne);
         }
-      } else if (inscription.statut === "listeattente" || inscription.statut === "placeproposee" || inscription.statut === "enattente") {
+      } else if (inscription.statut === "listeattente" || inscription.statut === "placeproposee" || inscription.statut === "enattente" || inscription.statut === "accepte") {
         listes.attente.push(ligne);
       } else {
         listes.avenir.push(ligne);
@@ -84,7 +84,7 @@ export default function Reservations() {
     if (onglet === "attente" && statut === "placeproposee") {
       return <PrimaryButton text="Accepter la place" onClick={() => setPlace(ligne)} />;
     }
-    if (onglet === "attente" && statut === "enattente") {
+    if (onglet === "attente" && (statut === "enattente" || statut === "accepte")) {
       const annuler = <SecondaryButton text="Annuler" onClick={() => setAAnnuler(ligne)} />;
       if (ligne.evenement.prix > 0 && !paiements.find((p) => p.inscriptionId === ligne.inscription.id)) {
         return (
@@ -168,6 +168,7 @@ export default function Reservations() {
         {onglet === "attente" ? (
           <>
             {groupe("Place proposée", listes.attente.filter((l) => l.inscription.statut === "placeproposee"))}
+            {groupe("À payer", listes.attente.filter((l) => l.inscription.statut === "accepte"))}
             {groupe("En attente", listes.attente.filter((l) => l.inscription.statut === "enattente"))}
             {groupe("Liste d’attente", listes.attente.filter((l) => l.inscription.statut === "listeattente"))}
           </>

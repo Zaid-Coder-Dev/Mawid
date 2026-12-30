@@ -16,7 +16,12 @@
 }
 
 .reservations_liste .list_row_trailing>button {
-  width: 100%;
+  justify-self: end;
+}
+
+.reservations_liste .list_row_trailing .btn {
+  padding: 7px 14px;
+  font-size: 13px;
 }
 
 @media (max-width: 500px) {

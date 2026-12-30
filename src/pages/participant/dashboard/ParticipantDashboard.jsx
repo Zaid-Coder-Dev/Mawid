@@ -122,9 +122,9 @@ export default function ParticipantDashboard() {
               rows={avenir.map((ligne) => [
                 <Link className="ligne_lien" to={"/evenements/" + ligne.evenement.id}><DateBadge day={jour(ligne.evenement)} month={mois(ligne.evenement)} /></Link>,
                 <Link className="ligne_lien" to={"/evenements/" + ligne.evenement.id}><b>{ligne.evenement.titre}</b><div className="dashboard_detail">{detail(ligne)}</div></Link>,
-                <Link className="ligne_lien" to={"/participant/reservations?onglet=" + (ligne.inscription.statut === "enattente" ? "attente" : "avenir")}>{ligne.inscription.numeroReservation}</Link>,
-                <Link className="ligne_lien" to={"/participant/reservations?onglet=" + (ligne.inscription.statut === "enattente" ? "attente" : "avenir")}><StatusTag status={ligne.inscription.statut} /></Link>,
-                <Link className="ligne_lien" to={"/participant/reservations?onglet=" + (ligne.inscription.statut === "enattente" ? "attente" : "avenir")}><ChevronRight size={18} /></Link>,
+                <Link className="ligne_lien" to={"/participant/reservations?onglet=" + (["enattente", "accepte"].includes(ligne.inscription.statut) ? "attente" : "avenir")}>{ligne.inscription.numeroReservation}</Link>,
+                <Link className="ligne_lien" to={"/participant/reservations?onglet=" + (["enattente", "accepte"].includes(ligne.inscription.statut) ? "attente" : "avenir")}><StatusTag status={ligne.inscription.statut} /></Link>,
+                <Link className="ligne_lien" to={"/participant/reservations?onglet=" + (["enattente", "accepte"].includes(ligne.inscription.statut) ? "attente" : "avenir")}><ChevronRight size={18} /></Link>,
               ])}
             />
           </div>
