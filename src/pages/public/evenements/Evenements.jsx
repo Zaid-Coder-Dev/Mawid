@@ -9,7 +9,7 @@ import "./Evenements.css";
 
 function Evenements() {
   const user = useSelector(state => state.auth.utilisateur);
-  const evenements = useSelector(state => state.evenements);
+  const evenements = useSelector(state => state.evenements.evenements);
   const filtres = useSelector(state => state.filtres);
 
   const staff = user && (user.role === "organisateur" || user.role === "administrateur");

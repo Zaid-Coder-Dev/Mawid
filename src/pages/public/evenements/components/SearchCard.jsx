@@ -8,7 +8,7 @@ import "./SearchCard.css";
 function SearchCard() {
   const dispatch = useDispatch();
   const filtres = useSelector(state => state.filtres);
-  const evenements = useSelector(state => state.evenements);
+  const evenements = useSelector(state => state.evenements.evenements);
   const villes = getVilles(evenements);
 
   const pills = [{ value: "Tous", label: "Tous" }];
