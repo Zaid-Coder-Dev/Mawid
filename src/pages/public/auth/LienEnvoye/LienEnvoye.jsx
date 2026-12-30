@@ -87,7 +87,7 @@ export default function LienEnvoye() {
         {content}
       </div>
       <AuthPanel titre="Votre code arrive.">
-        <EnvoyeArt />
+        <EnvoyeArt code={code} />
       </AuthPanel>
     </div>
   );

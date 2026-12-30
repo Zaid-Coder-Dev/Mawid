@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { changerInscrits } from "../../../store/slices/evenements_slice";
 import { useSelector, useDispatch } from 'react-redux';
 import { useSearchParams, Link } from 'react-router-dom';
 import AppShell from '../../../layouts/AppShell';
@@ -148,7 +149,7 @@ export default function Reservations() {
         items={[
           { value: "avenir", label: "À venir", count: listes.avenir.length },
           { value: "termines", label: "Terminés", count: listes.termines.length },
-          { value: "attente", label: "Liste d’attente", count: listes.attente.length },
+          { value: "attente", label: "Non confirmées", count: listes.attente.length },
           { value: "annulees", label: "Annulées", count: listes.annulees.length },
         ]}
         value={onglet}
@@ -218,6 +219,7 @@ export default function Reservations() {
           onAccept={() => {
             if (place.evenement.prix === 0) {
               dispatch(changerStatut({ id: place.inscription.id, statut: "confirmee" }));
+              dispatch(changerInscrits({ id: place.evenement.id, nombre: 1 }));
             } else {
               setAPayer(place);
             }
@@ -273,6 +275,9 @@ export default function Reservations() {
           onCancel={() => setAAnnuler(null)}
           onConfirm={() => {
             dispatch(annulerInscription(aAnnuler.inscription.id));
+            if (aAnnuler.inscription.statut === "confirmee") {
+              dispatch(changerInscrits({ id: aAnnuler.evenement.id, nombre: -1 }));
+            }
             if (new Date(aAnnuler.evenement.dateDebut) > new Date()) {
               dispatch(rembourserPaiement(aAnnuler.inscription.id));
             }

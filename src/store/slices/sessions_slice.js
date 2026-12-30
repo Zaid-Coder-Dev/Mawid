@@ -1,10 +1,34 @@
+
 import { createSlice } from "@reduxjs/toolkit";
 import db from "../../data/db.json";
+import { deleteEvent } from "./evenements_slice";
 
 const sessionsSlice = createSlice({
   name: "sessions",
   initialState: db.sessions,
-  reducers: {},
+  reducers: {
+    addSession(state, action) {
+      const id = state.length
+        ? Math.max(...state.map((s) => s.id)) + 1
+        : 1;
+
+      state.push({ ...action.payload, id });
+    },
+    updateSession(state, action) {
+      for (let i = 0; i < state.length; i++) {
+        if (state[i].id === action.payload.id) {
+          state[i] = action.payload;
+        }
+      }
+    },
+  },
+  extraReducers: (builder) => {
+    builder.addCase(deleteEvent, (state, action) =>
+      state.filter((s) => Number(s.evenementId) !== Number(action.payload))
+    );
+  },
 });
 
+export const addSession = sessionsSlice.actions.addSession;
+export const updateSession = sessionsSlice.actions.updateSession;
 export default sessionsSlice.reducer;

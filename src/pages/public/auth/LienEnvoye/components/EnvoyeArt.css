@@ -1,132 +1,34 @@
-.envoye_art {
-  position: absolute;
-  inset: 0 0 110px 0;
-  z-index: -1;
-}
+.auth_art_mail { display:grid; place-items:center; }
+.mail_visual { position:relative; width:min(560px,100%); height:min(470px,100%); }
+.mail_glow { position:absolute; width:350px; height:260px; left:50%; top:48%; border-radius:50%; background:rgba(255,255,255,.08); filter:blur(45px); transform:translate(-50%,-50%); }
+.mail_caption { display:none; }
+.mail_envelope { position:absolute; left:50%; top:57%; width:min(410px,82%); height:260px; transform:translate(-50%,-50%); filter:drop-shadow(0 30px 40px rgba(8,5,37,.32)); }
+.mail_back { position:absolute; inset:0; border:1px solid rgba(255,255,255,.62); border-radius:20px; background:linear-gradient(145deg,#f2efff 0%,#d7d0fb 48%,#b9b0ed 100%); box-shadow:inset 0 2px 0 rgba(255,255,255,.8),inset 0 -12px 28px rgba(93,76,177,.12); }
+.mail_letter { position:absolute; z-index:1; left:28px; right:28px; top:-112px; height:205px; box-sizing:border-box; padding:19px 21px; border:1px solid rgba(255,255,255,.85); border-radius:18px; background:linear-gradient(145deg,#fff 0%,#f5f2ff 100%); box-shadow:0 15px 35px rgba(13,9,50,.16); color:#25213f; }
+.mail_letter_brand { display:flex; align-items:center; gap:7px; color:#6556c9; font-size:11px; font-weight:800; letter-spacing:.15em; }
+.mail_letter_brand span { width:9px; height:9px; border-radius:50%; background:#f0643c; }
+.mail_letter > strong { display:block; margin-top:14px; font-size:15px; }
+.mail_letter_code { display:flex; gap:7px; margin-top:13px; }
+.mail_letter_code i { display:grid; place-items:center; flex:1; min-width:0; height:34px; border:1px solid #e2def4; border-radius:9px; background:#f7f5ff; color:#6556c9; font-size:17px; font-style:normal; font-weight:700; }
+.mail_letter > small { display:block; margin-top:10px; color:#817b9a; font-size:10px; }
+.mail_flap { position:absolute; z-index:2; left:0; right:0; top:0; height:140px; border-radius:20px 20px 0 0; background:linear-gradient(155deg,#b9b0f3 0%,#8d80e2 55%,#7062d0 100%); clip-path:polygon(0 0,100% 0,50% 100%); filter:drop-shadow(0 5px 8px rgba(47,35,126,.12)); }
+.mail_front { position:absolute; z-index:3; inset:0; border:1px solid rgba(255,255,255,.76); border-radius:20px; background:linear-gradient(145deg,rgba(249,247,255,.99),rgba(224,219,250,.985) 55%,rgba(194,185,241,.99)); box-shadow:inset 0 2px 0 rgba(255,255,255,.92),inset 0 -15px 28px rgba(83,65,168,.14); }
+.mail_seal { position:absolute; z-index:4; left:50%; top:66%; display:grid; place-items:center; width:54px; height:54px; border-radius:50%; background:#f0643c; color:#fff; box-shadow:0 8px 20px rgba(73,39,105,.22); transform:translate(-50%,-50%); }
+.mail_sent { position:absolute; z-index:5; right:0; bottom:0; display:flex; align-items:center; gap:12px; padding:13px 16px; border:1px solid rgba(255,255,255,.23); border-radius:16px; background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.07)); box-shadow:0 16px 38px rgba(9,6,38,.2); backdrop-filter:blur(16px); color:#fff; }
+.mail_sent_check { display:grid; place-items:center; flex:0 0 28px; width:28px; height:28px; border-radius:50%; background:rgba(142,224,189,.22); color:#a9f2d0; }
+.mail_sent strong,.mail_sent small { display:block; }
+.mail_sent strong { font-size:12px; }
+.mail_sent small { margin-top:3px; color:rgba(255,255,255,.72); font-size:10px; }
+.mail_sent > svg { margin-left:5px; color:#ffb28e; }
+@media(max-width:1100px) { .mail_visual { transform:scale(.88); } }
+@media(max-height:720px) { .mail_visual { transform:scale(.78); } }
+@media(prefers-reduced-motion:reduce) { .mail_letter,.mail_flap { animation:none; } }
 
-.envoye_art_scene {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.envoye_art_blob {
-  fill: var(--white);
-  fill-opacity: 0.1;
-}
-
-.envoye_art_mail {
-  animation: envoye_art_bob 4s ease-in-out infinite alternate;
-}
-
-.envoye_art_body {
-  fill: var(--white);
-  stroke: var(--indigo-deep);
-  stroke-width: 4;
-}
-
-.envoye_art_flap {
-  fill: var(--indigo-50);
-  stroke: var(--indigo-deep);
-  stroke-width: 4;
-  stroke-linejoin: round;
-}
-
-.envoye_art_fold {
-  fill: none;
-  stroke: var(--indigo-50);
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-
-.envoye_art_badge {
-  fill: var(--coral);
-  stroke: var(--indigo-deep);
-  stroke-width: 4;
-}
-
-.envoye_art_check {
-  fill: none;
-  stroke: var(--white);
-  stroke-width: 6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 44;
-  animation: envoye_art_draw 4s ease-in-out infinite;
-}
-
-.envoye_art_wave {
-  fill: none;
-  stroke: var(--coral);
-  stroke-width: 2;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: envoye_art_ripple 3s ease-out infinite;
-}
-
-.envoye_art_wave_2 {
-  animation-delay: 1.5s;
-}
-
-.envoye_art_pill {
-  animation: envoye_art_bob 5s ease-in-out infinite alternate;
-}
-
-.envoye_art_coral {
-  fill: var(--coral);
-}
-
-.envoye_art_white {
-  fill: var(--white);
-}
-
-.envoye_art_light {
-  fill: var(--indigo-50);
-}
-
-@keyframes envoye_art_bob {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes envoye_art_draw {
-  0% {
-    stroke-dashoffset: 44;
-    opacity: 1;
-  }
-  30% {
-    stroke-dashoffset: 0;
-  }
-  90% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 0;
-  }
-}
-
-@keyframes envoye_art_ripple {
-  from {
-    transform: scale(1);
-    opacity: 0.8;
-  }
-  to {
-    transform: scale(2.6);
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .envoye_art_mail,
-  .envoye_art_pill,
-  .envoye_art_check,
-  .envoye_art_wave {
-    animation: none;
-  }
-}
+/* Restore the envelope opening and letter arrival animations. */
+.mail_letter { animation:mail_rise 1s .25s cubic-bezier(.2,.75,.25,1) both; }
+.mail_flap { transform-origin:top; animation:mail_open .8s .15s ease-out both; }
+.mail_sent { animation:mail_sent_in .7s .8s cubic-bezier(.2,.75,.25,1) both; }
+@keyframes mail_rise { from { transform:translateY(55px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+@keyframes mail_open { from { transform:rotateX(65deg); opacity:.5; } to { transform:rotateX(0); opacity:1; } }
+@keyframes mail_sent_in { from { opacity:0; transform:translateY(14px) rotate(2deg); } to { opacity:1; transform:translateY(0) rotate(2deg); } }
+@media(prefers-reduced-motion:reduce) { .mail_letter,.mail_flap,.mail_sent { animation:none; } }

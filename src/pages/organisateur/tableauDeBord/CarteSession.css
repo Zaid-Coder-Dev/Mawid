@@ -1,0 +1,35 @@
+.session_card_wrapper {
+  cursor: pointer;
+  border-radius: 16px;
+  transition: transform 0.15s ease;
+}
+
+.session_card_wrapper:hover {
+  transform: translateY(-2px);
+}
+
+.session_ligne {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.session_infos {
+  min-width: 0;
+}
+
+.session_titre {
+  margin: 0 0 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.session_lieu {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}

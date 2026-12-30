@@ -1,10 +1,11 @@
 import { useSelector } from "react-redux";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import AppShell from "../../../layouts/AppShell";
 import PublicLayout from "../../../layouts/PublicLayout";
 import PageTitle from "../../../components/titles";
 import { EmptyState } from "../../../components/messages";
 import { Card } from "../../../components/cards";
+import { SecondaryButton } from "../../../components/buttons";
 import { categories } from "../../../data/lists";
 import Cover from "./components/Cover";
 import Programme from "./components/Programme";
@@ -16,6 +17,7 @@ import "./DetailEvenement.css";
 
 function DetailEvenement() {
   const params = useParams();
+  const navigate = useNavigate();
   const user = useSelector((state) => state.auth.utilisateur);
   const evenements = useSelector((state) => state.evenements);
   const sessions = useSelector((state) => state.sessions);
@@ -51,6 +53,9 @@ function DetailEvenement() {
         <Cover event={event} />
         <PageTitle title={event.titre} subtitle={event.ville} />
         <Reservation event={event} />
+        {user && user.role === "organisateur" && event.organisateurId === user.id ? (
+          <SecondaryButton text="Gérer" onClick={() => navigate("/organisateur/evenements/" + event.id)} />
+        ) : null}
         {user && user.role === "participant" && event.statut === "termine" ? <Avis event={event} /> : null}
 
         <div className="detail_layout">

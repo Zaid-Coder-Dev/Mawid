@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { LayoutDashboard, CalendarDays, Ticket, User, Info, ChevronUp, CirclePlus, Users, ClipboardList, LogOut, LogIn, UserPlus, FlaskConical } from 'lucide-react';
+import { LayoutDashboard, CalendarDays, Ticket, User, Info, ChevronUp, CirclePlus, FolderKanban, Users, ClipboardList, LogOut, LogIn, UserPlus, FlaskConical } from 'lucide-react';
 
 import logo from '../assets/logo-mark.png';
 import { deconnecter } from '../store/slices/auth_slice';
@@ -24,8 +24,9 @@ const links = {
   ],
   organisateur: [
     { path: '/organisateur/dashboard', label: 'Tableau de bord', Icon: LayoutDashboard },
-    { path: '/organisateur/evenements', label: 'Mes événements', Icon: CalendarDays },
-    { path: '/organisateur/evenements/nouveau', label: 'Créer un événement', Icon: CirclePlus },
+    { path: '/evenements', label: 'Événements', Icon: CalendarDays },
+    { path: '/organisateur/evenements', label: 'Mes événements', Icon: FolderKanban },
+    { path: '/organisateur/nouvel-evenement', label: 'Créer un événement', Icon: CirclePlus },
     { path: '/a-propos', label: 'À propos', Icon: Info },
   ],
   administrateur: [

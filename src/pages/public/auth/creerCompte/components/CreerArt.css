@@ -1,67 +1,52 @@
-.art_creer {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+@import '../../components/AuthArt.css';
+
+.auth_art_create {
+  inset: 0 0 118px;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 2vw, 26px);
 }
 
-.art_scene {
-  display: block;
-  width: 100%;
-  height: 100%;
+.create_visual {
+  position: relative;
+  box-sizing: border-box;
+  width: min(470px, 100%);
+  max-height: 100%;
+  padding: clamp(17px, 2vw, 24px);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.27);
+  border-radius: 30px;
+  background: linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.065));
+  box-shadow: 0 35px 90px rgba(12,8,42,.28),inset 0 1px 0 rgba(255,255,255,.24);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  transform: rotate(-1deg);
+  animation: create_float 8s ease-in-out infinite alternate;
 }
-
-.art_blob {
-  fill: var(--white);
-  fill-opacity: 0.1;
-}
-
-.art_anneau {
-  fill: none;
-  stroke: var(--white);
-  stroke-opacity: 0.35;
-  stroke-width: 1.5;
-  stroke-dasharray: 3 9;
-}
-
-/* The ring and its dots turn slowly around the group */
-.art_orbite {
-  transform-origin: 200px 270px;
-  animation: art_tourne 40s linear infinite;
-}
-
-@keyframes art_tourne {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.art_personne {
-  animation: art_bob 4s ease-in-out infinite alternate;
-}
-
-@keyframes art_bob {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-8px);
-  }
-}
-
-.art_contour {
-  stroke: var(--indigo-deep);
-  stroke-width: 4;
-}
-
-.art_indigo { fill: var(--indigo); }
-.art_coral { fill: var(--coral); }
-.art_white { fill: var(--white); }
-.art_light { fill: var(--indigo-50); }
-.art_coral_light { fill: var(--coral-50); }
-
-@media (prefers-reduced-motion: reduce) {
-  .art_orbite,
-  .art_personne {
-    animation: none;
-  }
-}
+.create_visual::before { content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(125deg,rgba(255,255,255,.15),transparent 38%,rgba(255,255,255,.025)); }
+.create_visual_glow { position:absolute; width:220px; height:220px; top:-130px; right:-70px; border-radius:50%; background:rgba(240,100,60,.22); filter:blur(25px); }
+.create_visual_heading,.create_visual_footer { position:relative; display:flex; align-items:center; gap:11px; color:#fff; }
+.create_visual_heading { margin-bottom:clamp(12px,2vh,18px); font-size:14px; font-weight:650; letter-spacing:.02em; }
+.create_visual_mark { display:grid; place-items:center; width:36px; height:36px; border:1px solid rgba(255,255,255,.2); border-radius:11px; background:rgba(255,255,255,.13); }
+.create_visual_count { margin-left:auto; color:rgba(255,255,255,.58); font-size:10px; letter-spacing:.1em; text-transform:uppercase; }
+.create_category_grid { position:relative; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(9px,1.2vw,13px); }
+.create_category_tile { position:relative; display:flex; min-width:0; min-height:clamp(88px,13vh,126px); flex-direction:column; justify-content:space-between; padding:clamp(12px,1.4vw,17px); overflow:hidden; border:1px solid rgba(255,255,255,.2); border-radius:19px; background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.055)); box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 28px rgba(10,7,38,.12); animation:create_tile_in .7s both; animation-delay:calc(var(--tile-index)*100ms); }
+.create_category_tile::after { content:''; position:absolute; width:100px; height:100px; right:-42px; bottom:-54px; border:1px solid rgba(255,255,255,.13); border-radius:28px; transform:rotate(35deg); }
+.create_category_icon { display:grid; place-items:center; width:clamp(34px,4vw,43px); height:clamp(34px,4vw,43px); border:1px solid rgba(255,255,255,.2); border-radius:14px; background:rgba(255,255,255,.13); color:#fff; }
+.create_category_icon svg { width:24px; height:24px; }
+.create_category_name { color:#fff; font-size:clamp(13px,1.25vw,16px); font-weight:650; }
+.create_category_number { position:absolute; top:15px; right:15px; color:rgba(255,255,255,.42); font-size:10px; letter-spacing:.1em; }
+.create_coral { background:linear-gradient(145deg,rgba(240,100,60,.29),rgba(255,255,255,.055)); }
+.create_peach { background:linear-gradient(145deg,rgba(255,185,151,.2),rgba(255,255,255,.055)); }
+.create_blue { background:linear-gradient(145deg,rgba(100,159,219,.22),rgba(255,255,255,.055)); }
+.create_visual_footer { margin-top:clamp(11px,1.7vh,16px); padding:11px 13px; border:1px solid rgba(255,255,255,.14); border-radius:16px; background:rgba(14,10,49,.17); }
+.create_people { display:flex; flex:0 0 auto; padding-left:4px; }
+.create_people i { width:21px; height:21px; margin-left:-4px; border:2px solid rgba(35,27,83,.9); border-radius:50%; background:linear-gradient(145deg,#ffd2b8,#ef8c72); }
+.create_people i:nth-child(2){background:linear-gradient(145deg,#c6b8ff,#7565d8)} .create_people i:nth-child(3){background:linear-gradient(145deg,#b6e3dc,#579c94)} .create_people i:nth-child(4){background:linear-gradient(145deg,#ffe2a8,#d99a45)}
+.create_visual_footer strong,.create_visual_footer small { display:block; } .create_visual_footer strong { font-size:11px; } .create_visual_footer small { margin-top:3px; color:rgba(255,255,255,.58); font-size:10px; } .create_visual_footer > svg { flex:0 0 auto; margin-left:auto; color:rgba(255,255,255,.75); }
+@keyframes create_float { to { transform:translateY(-5px) rotate(0deg); } }
+@keyframes create_tile_in { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+@media(max-width:1100px) { .create_visual { width:min(440px,100%); } }
+@media(max-height:720px) { .create_visual { padding:14px 17px; } .create_visual_heading { margin-bottom:10px; } .create_category_tile { min-height:clamp(76px,12vh,100px); padding:11px; } .create_visual_footer { margin-top:9px; padding:9px 11px; } }
+@media(max-width:420px) { .create_visual { padding:14px; } .create_category_tile { min-height:88px; } }
+@media(prefers-reduced-motion:reduce) { .create_visual,.create_category_tile { animation:none; } }

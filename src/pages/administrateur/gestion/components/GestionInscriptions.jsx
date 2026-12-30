@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { changerInscrits } from "../../../../store/slices/evenements_slice";
 import { useSelector, useDispatch } from "react-redux";
 import { KpiStrip } from "../../../../components/cards";
 import { SearchInput } from "../../../../components/inputs";
@@ -82,6 +83,10 @@ function GestionInscriptions() {
 
   function confirmer() {
     dispatch(annulerInscription(aAnnuler.id));
+    if (aAnnuler.statut === "confirmee") {
+      const inscription = inscriptions.find((item) => item.id === aAnnuler.id);
+      dispatch(changerInscrits({ id: inscription.evenementId, nombre: -1 }));
+    }
     setAAnnuler(null);
     setMessage("Inscription annulée");
   }

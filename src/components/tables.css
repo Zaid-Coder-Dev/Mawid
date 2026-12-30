@@ -1,6 +1,10 @@
 .data_table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--white);
   font-size: 14px;
 }
 

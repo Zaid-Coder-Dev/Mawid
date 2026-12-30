@@ -9,9 +9,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;               /* allow wrapping instead of overflow */
+  gap: 12px 24px;
   box-sizing: border-box;
-  height: var(--nav_h);
-  padding: 0 56px;
+  min-height: var(--nav_h);
+  padding: 12px 56px;
 }
 
 .public_logo {
@@ -22,6 +24,7 @@
   font-size: 20px;
   color: var(--ink);
   text-decoration: none;
+  flex-shrink: 0;
 }
 
 .public_logo img {
@@ -32,25 +35,34 @@
 .public_links {
   display: flex;
   align-items: center;
-  gap: 32px;
+  flex-wrap: wrap;               /* key: let items wrap */
+  justify-content: flex-end;
+  gap: 12px 32px;
   font-size: 15px;
+  min-width: 0;                  /* key: allow shrinking */
+  max-width: 100%;
 }
 
 .public_links a {
   color: var(--muted);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .public_links a:hover {
   color: var(--ink);
 }
 
-
+/* Split button: flexible, shrinkable, wraps on tiny screens */
 .public_split {
   display: flex;
+  flex-wrap: wrap;
   border: 1px solid var(--indigo);
   border-radius: 999px;
   overflow: hidden;
+  max-width: 100%;
+  flex: 0 1 auto;                /* can shrink but not grow */
+  min-width: 0;
 }
 
 .public_split button {
@@ -60,6 +72,10 @@
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
+  box-sizing: border-box;
+  white-space: nowrap;
+  flex: 1 1 auto;                /* buttons share available width */
+  min-width: 0;
 }
 
 .public_split_left {
@@ -80,7 +96,6 @@
   background: var(--indigo-deep);
 }
 
-
 /* Tablet */
 @media (max-width: 768px) {
   .public_layout {
@@ -88,11 +103,12 @@
   }
 
   .public_nav {
-    padding: 0 28px;
+    padding: 10px 28px;
+    gap: 10px 18px;
   }
 
   .public_links {
-    gap: 18px;
+    gap: 10px 18px;
   }
 
   .public_split button {
@@ -104,31 +120,36 @@
 /* Phone */
 @media (max-width: 550px) {
   .public_layout {
-    --nav_h: 150px;
+    --nav_h: auto;               /* don't force 150px; let content decide */
   }
 
   .public_nav {
     flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 18px;
-    padding: 0 20px;
+    align-items: stretch;        /* full-width children */
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 14px 20px;
+  }
+
+  .public_logo {
+    align-self: flex-start;
   }
 
   .public_links {
     width: 100%;
+    justify-content: flex-start;
     flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 14px;
+    gap: 12px 16px;
     font-size: 14px;
   }
 
   .public_split {
     width: 100%;
+    border-radius: 12px;         /* pill looks odd when full-width; optional */
   }
 
   .public_split button {
-    flex: 1;
+    flex: 1 1 50%;               /* two buttons share the row, wrap if needed */
     padding: 11px 10px;
     font-size: 13px;
   }
@@ -137,11 +158,11 @@
 /* Small phones */
 @media (max-width: 360px) {
   .public_nav {
-    padding: 0 16px;
+    padding: 12px 16px;
   }
 
   .public_links {
-    gap: 12px;
+    gap: 10px 12px;
   }
 
   .public_split button {

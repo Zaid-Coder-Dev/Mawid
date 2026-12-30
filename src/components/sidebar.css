@@ -94,22 +94,7 @@
   color: var(--white);
 }
 
-.sidebar_item.active::after {
-  content: '';
-  position: absolute;
-  right: 14px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--coral);
-  opacity: 0;
-  transition: opacity 0.15s;
-}
 
-.sidebar:hover .sidebar_item.active::after,
-.sidebar:focus-within .sidebar_item.active::after {
-  opacity: 1;
-}
 
 
 
@@ -174,9 +159,6 @@
     margin-top: 0;
   }
 
-  .sidebar_item.active::after {
-    display: none;
-  }
 }
 
 /* Small phones */

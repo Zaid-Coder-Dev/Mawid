@@ -1,14 +1,56 @@
-.reservations_liste { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
-.reservations_liste .list_row_trailing { display: grid; grid-template-columns: 150px 190px; align-items: center; }
-.reservations_liste .list_row_trailing > :first-child { justify-self: start; }
-.reservations_liste .list_row_trailing > button { width: 100%; }
-@media (max-width: 500px) {
-  .reservations_liste .list_row_trailing { grid-template-columns: 1fr; width: 100%; }
+.reservations_liste {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
 }
-.reservations_annulees .list_row_trailing > :first-child { grid-column: 2; justify-self: end; }
-.reservations_actions { display: flex; flex-direction: column; gap: 8px; }
-.reservations_titre { margin: 8px 0 0; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-.reservations_tickets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+.reservations_liste .list_row_trailing {
+  display: grid;
+  grid-template-columns: 150px 190px;
+  align-items: center;
+}
+
+.reservations_liste .list_row_trailing> :first-child {
+  justify-self: start;
+}
+
+.reservations_liste .list_row_trailing>button {
+  width: 100%;
+}
+
+@media (max-width: 500px) {
+  .reservations_liste .list_row_trailing {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+}
+
+.reservations_annulees .list_row_trailing> :first-child {
+  grid-column: 2;
+  justify-self: end;
+}
+
+.reservations_actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reservations_titre {
+  margin: 8px 0 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.reservations_tickets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
 .billet_carte {
   display: grid;
   grid-template-columns: 112px minmax(0, 1fr) 130px;
@@ -23,21 +65,95 @@
     radial-gradient(circle 10px at calc(100% - 130px) 100%, transparent 97%, black);
   mask-composite: intersect;
 }
-.billet_date { display: flex; flex-direction: column; justify-content: center; align-items: center; background: color-mix(in srgb, var(--cat) 30%, var(--white)); }
-.billet_date b { font-size: 32px; line-height: 1; }
-.billet_date span { margin-top: 6px; font-size: 12px; font-weight: 600; text-transform: uppercase; }
-.billet_infos { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; padding: 20px; }
-.billet_infos > span:last-child { font-size: 12px; color: var(--muted); }
-.billet_action { display: flex; justify-content: center; align-items: center; padding: 12px; text-align: center; border-left: 2px dashed var(--line); }
-.billet_action .btn_secondary { padding: 0; border: 0; background: none; color: var(--indigo); }
+
+.billet_date {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: color-mix(in srgb, var(--cat) 30%, var(--white));
+}
+
+.billet_date b {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.billet_date span {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.billet_infos {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px;
+}
+
+.billet_infos>span:last-child {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.billet_action {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  text-align: center;
+  border-left: 2px dashed var(--line);
+  position: relative;
+  z-index: 1;
+}
+
+.billet_action .btn_secondary {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--indigo);
+}
+
 @media (max-width: 1100px) {
-  .reservations_tickets { grid-template-columns: minmax(0, 1fr); }
+  .reservations_tickets {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
+
 @media (max-width: 550px) {
-  .billet_carte { grid-template-columns: 80px minmax(0, 1fr); mask: none; }
-  .billet_action { grid-column: 1 / -1; border-left: 0; border-top: 2px dashed var(--line); }
+  .billet_carte {
+    grid-template-columns: 80px minmax(0, 1fr);
+    mask: none;
+  }
+
+  .billet_action {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 2px dashed var(--line);
+  }
 }
-.reservations_liste .card, .billet_carte { position: relative; }
-.reservations_lien { color: inherit; text-decoration: none; }
-.reservations_lien::after { content: ""; position: absolute; inset: 0; }
-.reservations_liste .card button { position: relative; z-index: 1; }
+
+.reservations_liste .card,
+.billet_carte {
+  position: relative;
+}
+
+.reservations_lien {
+  color: inherit;
+  text-decoration: none;
+}
+
+.reservations_lien::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.reservations_liste .card button {
+  position: relative;
+  z-index: 1;
+}

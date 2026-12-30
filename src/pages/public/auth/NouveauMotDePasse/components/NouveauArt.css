@@ -1,134 +1,28 @@
-.nouveau_art {
-  position: absolute;
-  inset: 0 0 110px 0;
-  z-index: -1;
-}
-
-.nouveau_art_scene {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.nouveau_art_sun_glow {
-  fill: var(--coral);
-  fill-opacity: 0.25;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: nouveau_art_breathe 6s ease-in-out infinite alternate;
-}
-
-.nouveau_art_sun {
-  fill: var(--coral);
-}
-
-.nouveau_art_ring {
-  fill: none;
-  stroke: var(--white);
-  stroke-opacity: 0.35;
-  stroke-width: 1.5;
-  stroke-dasharray: 3 9;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: nouveau_art_turn 40s linear infinite;
-}
-
-.nouveau_art_card {
-  animation: nouveau_art_bob 5s ease-in-out infinite alternate;
-}
-
-.nouveau_art_card_box {
-  fill: var(--indigo-deep);
-  fill-opacity: 0.55;
-  stroke: var(--white);
-  stroke-opacity: 0.35;
-  stroke-width: 1.5;
-}
-
-.nouveau_art_field {
-  fill: var(--white);
-}
-
-.nouveau_art_dot {
-  fill: var(--indigo-deep);
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: nouveau_art_type 8s ease-in-out infinite both;
-}
-
-.nouveau_art_seg_back {
-  fill: var(--white);
-  fill-opacity: 0.2;
-}
-
-.nouveau_art_seg {
-  fill: var(--coral);
-  transform-box: fill-box;
-  transform-origin: left center;
-  animation: nouveau_art_fill 8s ease-in-out infinite both;
-}
-
-@keyframes nouveau_art_type {
-  0%,
-  6% {
-    opacity: 0;
-    transform: scale(0.3);
-  }
-  12%,
-  88% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(0.3);
-  }
-}
-
-@keyframes nouveau_art_fill {
-  0%,
-  4% {
-    transform: scaleX(0);
-  }
-  14%,
-  90% {
-    transform: scaleX(1);
-  }
-  100% {
-    transform: scaleX(0);
-  }
-}
-
-@keyframes nouveau_art_breathe {
-  from {
-    transform: scale(0.92);
-  }
-  to {
-    transform: scale(1.08);
-  }
-}
-
-@keyframes nouveau_art_turn {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes nouveau_art_bob {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-8px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nouveau_art_sun_glow,
-  .nouveau_art_ring,
-  .nouveau_art_card,
-  .nouveau_art_dot,
-  .nouveau_art_seg {
-    animation: none;
-  }
-}
+.auth_art_newpass { display:grid; place-items:center; }
+.newpass_visual { position:relative; width:min(470px,92%); padding:12px 0; }
+.newpass_halo { position:absolute; inset:10% 5%; border-radius:50%; background:rgba(91,75,217,.22); filter:blur(55px); }
+.newpass_card { position:relative; box-sizing:border-box; width:100%; padding:clamp(20px,2.4vw,28px) clamp(22px,2.8vw,30px) 22px; overflow:hidden; border:1px solid rgba(255,255,255,.28); border-radius:27px; background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.075)); box-shadow:0 28px 70px rgba(9,6,39,.25),inset 0 1px 0 rgba(255,255,255,.24); backdrop-filter:blur(22px); color:#fff; transform:rotate(-1deg); }
+.newpass_card::before { content:''; position:absolute; width:230px; height:230px; top:-155px; right:-75px; border-radius:50%; background:rgba(240,100,60,.18); filter:blur(8px); }
+.newpass_topline { position:relative; display:flex; align-items:center; justify-content:space-between; color:rgba(255,255,255,.7); font-size:11px; letter-spacing:.09em; text-transform:uppercase; }
+.newpass_topline span { display:flex; align-items:center; gap:8px; }
+.newpass_topline > svg { color:rgba(255,255,255,.8); }
+.newpass_lock { position:relative; display:grid; place-items:center; width:clamp(88px,11vh,112px); height:clamp(86px,10.5vh,108px); margin:18px auto 15px; border:1px solid rgba(255,255,255,.22); border-radius:27px; background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.07)); box-shadow:0 15px 30px rgba(10,7,39,.16),inset 0 1px 0 rgba(255,255,255,.2); }
+.newpass_shackle { position:absolute; top:14px; width:40px; height:43px; border:6px solid rgba(255,255,255,.88); border-bottom:0; border-radius:25px 25px 0 0; }
+.newpass_lock_body { position:absolute; bottom:13px; display:grid; place-items:center; width:67px; height:55px; border:1px solid rgba(255,255,255,.35); border-radius:16px; background:linear-gradient(145deg,#8174e9,#5143bd); color:#fff; box-shadow:0 8px 20px rgba(22,14,82,.25); }
+.newpass_card h3 { position:relative; margin:0; text-align:center; font-family:Poppins,sans-serif; font-size:clamp(20px,2vw,24px); font-weight:650; }
+.newpass_card > p { position:relative; margin:7px 0 17px; color:rgba(255,255,255,.68); font-size:12px; line-height:1.5; text-align:center; }
+.newpass_strength { position:relative; padding:12px 14px; border:1px solid rgba(255,255,255,.16); border-radius:15px; background:rgba(14,10,49,.16); }
+.newpass_strength > div { display:flex; justify-content:space-between; gap:10px; color:rgba(255,255,255,.7); font-size:10px; }
+.newpass_strength strong { color:#fff; font-weight:600; }
+.newpass_strength > i { display:block; height:5px; margin-top:9px; overflow:hidden; border-radius:9px; background:rgba(255,255,255,.15); }
+.newpass_strength > i b { display:block; width:35%; height:100%; border-radius:inherit; background:linear-gradient(90deg,#f0643c,#ffb28e); transition:width .3s; }
+.newpass_strength > i.is_ready b { width:100%; background:linear-gradient(90deg,#8ee0bd,#baffdf); }
+.newpass_rules { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:13px; }
+.newpass_rule { display:flex; align-items:center; gap:7px; color:rgba(255,255,255,.76); font-size:10px; line-height:1.35; }
+.newpass_rule > span { display:grid; place-items:center; flex:0 0 18px; width:18px; height:18px; border:1px solid rgba(255,255,255,.35); border-radius:50%; background:rgba(255,255,255,.08); }
+.newpass_rule > span.is_ok { border-color:#8ee0bd; background:rgba(71,190,140,.24); color:#baffdf; }
+.newpass_float_tag { position:absolute; right:-3px; bottom:-2px; display:flex; align-items:center; gap:9px; padding:11px 14px; border:1px solid rgba(255,255,255,.24); border-radius:14px; background:linear-gradient(135deg,rgba(255,255,255,.19),rgba(255,255,255,.07)); box-shadow:0 15px 35px rgba(10,7,40,.18); backdrop-filter:blur(15px); color:#fff; font-size:10px; transform:rotate(2deg); }
+.newpass_float_tag span { width:8px; height:8px; border-radius:50%; background:#8ee0bd; box-shadow:0 0 12px #8ee0bd; }
+@media(max-width:1100px) { .newpass_visual { width:min(430px,90%); } }
+@media(max-height:720px) { .newpass_visual { width:min(420px,88%); } .newpass_card { padding:17px 22px 18px; } .newpass_lock { margin:12px auto 10px; } .newpass_card > p { margin-bottom:12px; } .newpass_rules { margin-top:10px; } }
+@media(prefers-reduced-motion:reduce) { .newpass_strength b { transition:none; } }

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { changerInscrits } from "../../../../store/slices/evenements_slice";
 import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { Drawer } from '../../../../components/popups';
@@ -24,7 +25,7 @@ export default function RegistrationDrawer(props) {
   const [erreur, setErreur] = useState("");
   const [refuse, setRefuse] = useState(false);
   const evenement = props.evenement;
-  const complet = !props.inscription && evenement.inscrits >= evenement.capaciteMax;
+  const [complet] = useState(!props.inscription && evenement.inscrits >= evenement.capaciteMax);
   const payant = !complet && evenement.prix > 0;
   const aujourdhui = new Date().toISOString().slice(0, 10);
 
@@ -54,10 +55,17 @@ export default function RegistrationDrawer(props) {
     if (complet) {
       statut = "listeattente";
     }
+    const ancien = props.inscription ? props.inscription.statut : "";
+    if (ancien === "confirmee") {
+      statut = "confirmee";
+    }
     if (props.inscription) {
       dispatch(changerStatut({ id: id, statut: statut }));
     } else {
       dispatch(ajouterInscription({ id: id, numeroReservation: "RES-0" + (500 + id), participantId: utilisateur.id, evenementId: evenement.id, dateInscription: aujourdhui, statut: statut, presence: "" }));
+    }
+    if (ancien !== "confirmee" && statut === "confirmee") {
+      dispatch(changerInscrits({ id: evenement.id, nombre: 1 }));
     }
     if (payant) {
       dispatch(ajouterPaiement({ id: paiements.length + 1, inscriptionId: id, montant: evenement.prix, date: aujourdhui, mode: mode, statut: "accepte" }));
@@ -95,7 +103,7 @@ export default function RegistrationDrawer(props) {
             {complet && evenement.prix > 0 && <li>Le paiement n’est demandé qu’après acceptation.</li>}
           </ol>
           <div className="drawer_bas">
-          <PrimaryButton text="Voir mes réservations" onClick={() => { props.onClose(); navigate("/participant/reservations?onglet=" + (complet || evenement.validationManuelle ? "attente" : "avenir")); }} />
+          <PrimaryButton text="Voir mes réservations" onClick={() => { props.onClose(); navigate("/participant/reservations?onglet=" + (complet || (evenement.validationManuelle && (!props.inscription || props.inscription.statut !== "confirmee")) ? "attente" : "avenir")); }} />
           <SecondaryButton text="Fermer" onClick={props.onClose} />
           </div>
         </>

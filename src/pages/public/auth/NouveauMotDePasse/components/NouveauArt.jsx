@@ -1,49 +1,26 @@
+import { LockKeyhole, ShieldCheck, Check, Fingerprint } from 'lucide-react';
+import '../../components/AuthArt.css';
 import './NouveauArt.css';
 
-const points = [0, 1, 2, 3, 4, 5, 6, 7];
-const segments = [0, 1, 2, 3];
-
-function NouveauArt() {
+export default function NouveauArt({ password = '', confirm = '' }) {
+  const regles = [
+    { texte: '8 caractères au moins', ok: password.length >= 8 },
+    { texte: 'Mots de passe identiques', ok: password !== '' && password === confirm },
+  ];
   return (
-    <div className="nouveau_art">
-      <svg className="nouveau_art_scene" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid meet">
-        <circle className="nouveau_art_sun_glow" cx="200" cy="250" r="140" />
-        <circle className="nouveau_art_sun" cx="200" cy="250" r="78" />
-        <circle className="nouveau_art_ring" cx="200" cy="250" r="118" />
-
-        <g className="nouveau_art_card">
-          <rect className="nouveau_art_card_box" x="60" y="215" width="280" height="140" rx="22" />
-          <rect className="nouveau_art_field" x="84" y="243" width="232" height="44" rx="12" />
-
-          {points.map((i) => (
-            <circle
-              key={i}
-              className="nouveau_art_dot"
-              cx={106 + i * 26}
-              cy="265"
-              r="6"
-              style={{ animationDelay: i * 0.4 + 's' }}
-            />
-          ))}
-
-          {segments.map((i) => (
-            <g key={i}>
-              <rect className="nouveau_art_seg_back" x={84 + i * 60} y="313" width="52" height="8" rx="4" />
-              <rect
-                className="nouveau_art_seg"
-                x={84 + i * 60}
-                y="313"
-                width="52"
-                height="8"
-                rx="4"
-                style={{ animationDelay: i * 1.6 + 's' }}
-              />
-            </g>
-          ))}
-        </g>
-      </svg>
+    <div className="auth_art auth_art_newpass">
+      <div className="newpass_visual">
+        <div className="newpass_halo" />
+        <div className="newpass_card">
+          <div className="newpass_topline"><span><ShieldCheck size={15} /> Nouvelle protection</span><Fingerprint size={21} /></div>
+          <div className="newpass_lock"><div className="newpass_shackle" /><div className="newpass_lock_body"><LockKeyhole size={37} strokeWidth={1.5} /></div></div>
+          <h3>Votre compte, vos clés.</h3>
+          <p>Un nouveau mot de passe pour repartir sereinement.</p>
+          <div className="newpass_strength"><div><span>Solidité du mot de passe</span><strong>{password.length >= 8 ? 'Renforcée' : 'À compléter'}</strong></div><i className={password.length >= 8 ? 'is_ready' : ''}><b /></i></div>
+          <div className="newpass_rules">{regles.map((r) => <div className="newpass_rule" key={r.texte}><span className={r.ok ? 'is_ok' : ''}>{r.ok && <Check size={12} />}</span>{r.texte}</div>)}</div>
+        </div>
+        <div className="newpass_float_tag"><span /> Chiffrement activé</div>
+      </div>
     </div>
   );
 }
-
-export default NouveauArt;

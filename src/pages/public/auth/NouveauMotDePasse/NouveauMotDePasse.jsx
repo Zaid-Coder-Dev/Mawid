@@ -82,7 +82,7 @@ export default function NouveauMotDePasse() {
         {content}
       </div>
       <AuthPanel titre="Un nouveau départ.">
-        <NouveauArt />
+        <NouveauArt password={password} confirm={confirm} />
       </AuthPanel>
     </div>
   );
