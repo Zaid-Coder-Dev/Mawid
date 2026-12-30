@@ -9,9 +9,10 @@ import { filtrer } from "../../../../store/slices/filtres_slice";
 import "./Hero.css";
 
 function Hero() {
+
   const [categorie, setCategorie] = useState("Tous");
   const [ville, setVille] = useState("");
-  const evenements = useSelector((state) => state.evenements);
+  const evenements = useSelector((state) => state.evenements.evenements);
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const vedette = evenements.find((item) => item.statut === "publie");

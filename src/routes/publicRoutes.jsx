@@ -6,8 +6,7 @@ import MotDePasseOublie from '../pages/public/auth/motDePasseOublie/MotDePasseOu
 import LienEnvoye from '../pages/public/auth/LienEnvoye/LienEnvoye';
 import NouveauMotDePasse from '../pages/public/auth/NouveauMotDePasse/NouveauMotDePasse';
 import Accueil from '../pages/public/accueil/Accueil';
-import Evenements from '../pages/public/evenements/Evenements';
-import DetailEvenement from '../pages/public/detailEvenement/DetailEvenement';
+import Evenements from '../pages/public/evenements/Evenements'
 export default function publicRoutes() {
   return (
     <>
@@ -18,8 +17,7 @@ export default function publicRoutes() {
       <Route path="/nouveau-mot-de-passe" element={<NouveauMotDePasse />} />
       {/* ////////////////////////////////////////////////////////////// */}
       <Route path="/" element={<Accueil />} />
-      <Route path="/evenements" element={<Evenements/>} />
-      <Route path="/evenements/:id" element={<DetailEvenement />} />
+      <Route path="/evenements" element={<Evenements/>} /> 
     </>
   );
 }

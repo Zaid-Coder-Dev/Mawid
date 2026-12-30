@@ -73,7 +73,7 @@ export default function ComponentsTest() {
   const [popup, setPopup] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [toast, setToast] = useState(false);
-  const evenements = useSelector((state) => state.evenements);
+  const evenements = useSelector((state) => state.evenements.evenements);
 
   const items = [];
   for (let i = 0; i < groupes.length; i++) {

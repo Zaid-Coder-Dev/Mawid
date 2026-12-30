@@ -7,7 +7,7 @@ import "./ProchainsEvenements.css";
 
 function ProchainsEvenements() {
   const [categorie, setCategorie] = useState("Tous");
-  const evenements = useSelector((state) => state.evenements);
+  const evenements = useSelector((state) => state.evenements.evenements);
 
   const prochains = evenements.filter(
     (item) =>
