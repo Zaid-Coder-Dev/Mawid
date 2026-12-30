@@ -24,8 +24,9 @@ export default function OngletApercu(props) {
   const mesInscriptions = props.inscriptions.filter(
     (i) => Number(i.evenementId) === Number(props.evenement.id)
   );
-  const mesPaiements = props.paiements.filter(
-    (p) => Number(p.evenementId) === Number(props.evenement.id)
+  // un paiement est lié à une inscription, pas directement à l'événement
+  const mesPaiements = props.paiements.filter((p) =>
+    mesInscriptions.some((i) => Number(i.id) === Number(p.inscriptionId))
   );
   const mesEvaluations = props.evaluations.filter(
     (ev) => Number(ev.evenementId) === Number(props.evenement.id)
@@ -37,7 +38,7 @@ export default function OngletApercu(props) {
   const left = max - insc;
 
   const revenus = mesPaiements
-    .filter((p) => p.statut === "paye" || p.statut === "confirme")
+    .filter((p) => p.statut === "accepte")
     .reduce((total, p) => total + Number(p.montant || 0), 0);
 
   const noteMoyenne = mesEvaluations.length

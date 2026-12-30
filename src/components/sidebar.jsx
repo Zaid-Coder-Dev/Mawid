@@ -63,12 +63,12 @@ export default function Sidebar() {
         </NavLink>
       ))}
 
-      <NavLink to="/test" className="sidebar_item sidebar_bottom">
+      {/* <NavLink to="/test" className="sidebar_item sidebar_bottom">
         <FlaskConical size={22} strokeWidth={1.7} />
         <span className="sidebar_label">Components</span>
-      </NavLink>
+      </NavLink> */}
 
-      <ThemeToggle className="theme_toggle sidebar_item" label={true} />
+      <ThemeToggle className="theme_toggle sidebar_item sidebar_bottom" label={true} />
 
       {utilisateur && menuOuvert && (
         <div className="sidebar_menu">

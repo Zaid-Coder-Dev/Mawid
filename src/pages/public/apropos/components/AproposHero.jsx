@@ -13,8 +13,12 @@ function AproposHero() {
         <p className="apropos_hero_motto">Chaque événement mérite sa place.</p>
       </div>
       <div className="apropos_hero_video">
-        <img src={process.env.PUBLIC_URL + "/images/evenements/atelier-developpement-web.jpg"} alt="" />
-        <div className="apropos_hero_soon">Vidéo bientôt disponible</div>
+        <video
+          src={process.env.PUBLIC_URL + "/videos/mawid-demo.mp4"}
+          controls
+          preload="metadata"
+          playsInline
+        />
       </div>
     </section>
   );
