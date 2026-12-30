@@ -19,6 +19,7 @@ export default function ParticipantDashboard() {
   const inscriptions = useSelector((state) => state.inscriptions);
   const evenements = useSelector((state) => state.evenements);
   const paiements = useSelector((state) => state.paiements);
+  const evaluations = useSelector((state) => state.evaluations);
   const dispatch = useDispatch();
   const [aQuitter, setAQuitter] = useState(null);
 
@@ -47,7 +48,7 @@ export default function ParticipantDashboard() {
         if (evenement.statut === "termine") {
           if (inscription.statut === "confirmee") {
             termines = termines + 1;
-            if (inscription.presence === "present") {
+            if (inscription.presence === "present" && !evaluations.some((a) => a.participantId === utilisateur.id && a.evenementId === evenement.id)) {
               aEvaluer = aEvaluer + 1;
             }
           }

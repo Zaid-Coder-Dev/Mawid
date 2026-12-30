@@ -15,6 +15,7 @@ import EtapeSessions from "./EtapeSessions";
 import EtapePrix from "./EtapePrix";
 import EtapeApercu from "./EtapeApercu";
 import CarteApercu from "./CarteApercu";
+import { categories } from "../../../data/lists";
 import "./CreerEvenement.css";
 
 function CreerEvenement() {
@@ -112,7 +113,7 @@ function CreerEvenement() {
         ville: formData.ville.trim(),
         capaciteMax: Number(formData.capacite),
         prix: formData.estGratuit ? 0 : Number(formData.prix),
-        image: formData.imageUrl || "/images/evenements/" + formData.categorie.toLowerCase() + ".svg",
+        image: formData.imageUrl || categories.find((c) => c.value === formData.categorie).image,
         statut: statut,
         validationManuelle: formData.validationManuelle,
         organisateurId: utilisateur.id,

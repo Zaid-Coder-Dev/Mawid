@@ -13,6 +13,7 @@ import Intervenants from "./components/Intervenants";
 import Reservation from "./components/Reservation";
 import Lieu from "./components/Lieu";
 import Avis from "./components/Avis";
+import ListeAvis from "./components/ListeAvis";
 import "./DetailEvenement.css";
 
 function DetailEvenement() {
@@ -65,6 +66,7 @@ function DetailEvenement() {
             </Card>
             {programme.length > 0 ? <Programme sessions={programme} /> : null}
             {equipe.length > 0 ? <Intervenants personnes={equipe} /> : null}
+            <ListeAvis eventId={event.id} />
           </div>
 
           <div className="detail_side">

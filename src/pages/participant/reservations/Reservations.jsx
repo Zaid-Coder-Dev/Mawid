@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { changerInscrits } from "../../../store/slices/evenements_slice";
 import { useSelector, useDispatch } from 'react-redux';
@@ -23,6 +24,7 @@ import { categories } from '../../../data/lists';
 import './Reservations.css';
 
 export default function Reservations() {
+  const navigate = useNavigate();
   const utilisateur = useSelector((state) => state.auth.utilisateur);
   const inscriptions = useSelector((state) => state.inscriptions);
   const evenements = useSelector((state) => state.evenements);
@@ -72,7 +74,11 @@ export default function Reservations() {
 
   function action(ligne) {
     const statut = ligne.inscription.statut;
+    const dejaNote = evaluations.some((e) => e.participantId === utilisateur.id && e.evenementId === ligne.evenement.id);
     if (onglet === "termines" && ligne.inscription.presence === "present") {
+      if (dejaNote) {
+        return <SecondaryButton text="Voir mon avis" onClick={() => navigate("/evenements/" + ligne.evenement.id)} />;
+      }
       return <PrimaryButton text="Évaluer" onClick={() => setAEvaluer(ligne)} />;
     }
     if (onglet === "attente" && statut === "placeproposee") {
@@ -207,7 +213,7 @@ export default function Reservations() {
           evenement={aEvaluer.evenement}
           onClose={() => setAEvaluer(null)}
           onSend={(avis) => {
-            dispatch(ajouterEvaluation({ id: evaluations.length + 1, participantId: utilisateur.id, evenementId: aEvaluer.evenement.id, note: avis.note, commentaire: avis.commentaire }));
+            dispatch(ajouterEvaluation({ id: Math.max(0, ...evaluations.map((e) => e.id)) + 1, participantId: utilisateur.id, evenementId: aEvaluer.evenement.id, note: avis.note, commentaire: avis.commentaire }));
             setAEvaluer(null);
           }}
         />

@@ -18,7 +18,7 @@ function Avis(props) {
   const avis = evaluations.find((e) => e.participantId === user.id && e.evenementId === props.event.id);
 
   function envoyer(valeur) {
-    dispatch(ajouterEvaluation({ id: evaluations.length + 1, participantId: user.id, evenementId: props.event.id, note: valeur.note, commentaire: valeur.commentaire }));
+    dispatch(ajouterEvaluation({ id: Math.max(0, ...evaluations.map((e) => e.id)) + 1, participantId: user.id, evenementId: props.event.id, note: valeur.note, commentaire: valeur.commentaire }));
     setOuvert(false);
   }
 
