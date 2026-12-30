@@ -59,7 +59,7 @@
   background: var(--ink);
   color: var(--white);
   font-size: 14px;
-  box-shadow: 0 12px 32px rgba(27, 22, 51, 0.25);
+  box-shadow: 0 12px 32px var(--c_rgba_27_22_51_0p25);
   animation: toast-in 0.3s ease-out;
 }
 

@@ -31,15 +31,12 @@ function EtapeSessions(props) {
 
     if (editId !== null) {
       const modifiees = props.formData.sessions.map((s) =>
-        s.id === editId ? { ...newSession, id: editId } : s
+        s.id === editId ? Object.assign({}, newSession, { id: editId }) : s
       );
       props.onChange("sessions", modifiees);
       setEditId(null);
     } else {
-      props.onChange("sessions", [
-        ...props.formData.sessions,
-        { ...newSession, id: Date.now() },
-      ]);
+      props.onChange("sessions", props.formData.sessions.concat(Object.assign({}, newSession, { id: Date.now() })));
     }
 
     setNewSession(EMPTY_SESSION);
@@ -122,14 +119,14 @@ function EtapeSessions(props) {
             label="Début *"
             value={newSession.debut}
             onChange={(e) =>
-              setNewSession({ ...newSession, debut: e.target.value })
+              setNewSession(Object.assign({}, newSession, { debut: e.target.value }))
             }
           />
           <TimeInput
             label="Fin *"
             value={newSession.fin}
             onChange={(e) =>
-              setNewSession({ ...newSession, fin: e.target.value })
+              setNewSession(Object.assign({}, newSession, { fin: e.target.value }))
             }
           />
           <TextInput
@@ -137,7 +134,7 @@ function EtapeSessions(props) {
             placeholder="Ex. Salle 3"
             value={newSession.salle}
             onChange={(e) =>
-              setNewSession({ ...newSession, salle: e.target.value })
+              setNewSession(Object.assign({}, newSession, { salle: e.target.value }))
             }
           />
         </div>
@@ -146,7 +143,7 @@ function EtapeSessions(props) {
           placeholder="Ex. Base de données et requêtes"
           value={newSession.titre}
           onChange={(e) =>
-            setNewSession({ ...newSession, titre: e.target.value })
+            setNewSession(Object.assign({}, newSession, { titre: e.target.value }))
           }
         />
         <TextInput
@@ -154,7 +151,7 @@ function EtapeSessions(props) {
           placeholder="Nom de l'intervenant"
           value={newSession.intervenant}
           onChange={(e) =>
-            setNewSession({ ...newSession, intervenant: e.target.value })
+            setNewSession(Object.assign({}, newSession, { intervenant: e.target.value }))
           }
         />
 

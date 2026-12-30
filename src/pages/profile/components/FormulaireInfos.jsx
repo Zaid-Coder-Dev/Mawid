@@ -32,14 +32,13 @@ function FormulaireInfos(props) {
     }
 
     dispatch(
-      modifierUtilisateur({
-        ...props.utilisateur,
+      modifierUtilisateur(Object.assign({}, props.utilisateur, {
         prenom: prenom.trim(),
         nom: nom.trim(),
         email: emailPropre,
         telephone: telephone.trim(),
-        ville: ville.trim(),
-      })
+        ville: ville.trim()
+      }))
     );
     props.onFermer();
   }

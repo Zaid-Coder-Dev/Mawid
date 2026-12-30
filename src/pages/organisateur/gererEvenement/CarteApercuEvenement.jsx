@@ -1,45 +1,37 @@
 import { useState } from "react";
 import { Chip, DateBadge, StatusTag } from "../../../components/tags";
 import { ProgressBar } from "../../../components/Diagram";
+import { categories } from "../../../data/lists";
 import "./CarteApercuEvenement.css";
 
-const categories = [
-  { value: "concert",    label: "Concert",    couleur: "#f4a38f" },
-  { value: "atelier",    label: "Atelier",    couleur: "#9fd3dd" },
-  { value: "formation",  label: "Formation",  couleur: "#b8c4f0" },
-  { value: "conference", label: "Conférence", couleur: "#c9b8f0" },
-  { value: "sport",      label: "Sport",      couleur: "#a8e0c0" },
-];
-
 export default function CarteApercuEvenement(props) {
-  const { event } = props;
   const [imageEnErreur, setImageEnErreur] = useState(null);
 
   const categorie = categories.find(
-    (item) => item.value === event.categorie?.toLowerCase()
+    (item) => item.value === props.event.categorie
   );
-  const date = new Date(event.dateDebut);
+  const date = new Date(props.event.dateDebut);
   const day = date.getDate();
   const month = date.toLocaleDateString("fr-FR", { month: "short" });
 
-  const insc = event.inscrits || 0;
-  const max = event.capaciteMax || 0;
+  const insc = props.event.inscrits || 0;
+  const max = props.event.capaciteMax || 0;
   const percent = max ? (insc / max) * 100 : 0;
   const left = max - insc;
 
-  const couleur = categorie?.couleur || "#9fd3dd";
-  const hasImg = Boolean(event.image) && event.image !== imageEnErreur;
+  const couleur = categorie.couleur;
+  const hasImg = Boolean(props.event.image) && props.event.image !== imageEnErreur;
 
-  const imageSrc = event.image
-    ? event.image.startsWith("http") || event.image.startsWith("data:") || event.image.startsWith("blob:")
-      ? event.image
-      : process.env.PUBLIC_URL + event.image
+  const imageSrc = props.event.image
+    ? props.event.image.startsWith("http") || props.event.image.startsWith("data:") || props.event.image.startsWith("blob:")
+      ? props.event.image
+      : process.env.PUBLIC_URL + props.event.image
     : "";
 
   const degrade = `
     radial-gradient(circle at 88% 18%, rgba(255,255,255,.30) 0, transparent 40%),
     radial-gradient(circle at 10% 85%, rgba(255,255,255,.15) 0, transparent 32%),
-    linear-gradient(120deg, ${couleur} 0%, ${couleur}dd 60%, ${couleur}bb 100%)
+    linear-gradient(120deg, ${couleur} 0%, color-mix(in srgb, ${couleur} 87%, transparent) 60%, color-mix(in srgb, ${couleur} 73%, transparent) 100%)
   `;
 
   return (
@@ -53,22 +45,22 @@ export default function CarteApercuEvenement(props) {
             className="event_cover_img"
             src={imageSrc}
             alt=""
-            onError={() => setImageEnErreur(event.image)}
+            onError={() => setImageEnErreur(props.event.image)}
           />
         )}
 
         <div className="event_cover_content">
           <div className="event_cover_row">
-            {event.categorie ? <Chip text={event.categorie} /> : null}
-            <StatusTag status={event.statut} />
+            {props.event.categorie ? <Chip text={props.event.categorie} /> : null}
+            <StatusTag status={props.event.statut} />
           </div>
           <DateBadge day={day} month={month} />
         </div>
       </div>
 
       <div className="event_preview_body">
-        <h3 className="event_preview_title">{event.titre}</h3>
-        <div className="event_preview_place">{event.ville}</div>
+        <h3 className="event_preview_title">{props.event.titre}</h3>
+        <div className="event_preview_place">{props.event.ville}</div>
 
         <ProgressBar value={Math.min(percent, 100)} />
         <div className="event_preview_count">
@@ -77,7 +69,7 @@ export default function CarteApercuEvenement(props) {
 
         <div className="event_preview_bottom">
           <span className="event_preview_price">
-            {event.prix === 0 ? "Gratuit" : event.prix + " MAD"}
+            {props.event.prix === 0 ? "Gratuit" : props.event.prix + " MAD"}
           </span>
           <span
             className={

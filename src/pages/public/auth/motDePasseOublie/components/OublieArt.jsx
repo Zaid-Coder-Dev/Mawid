@@ -13,7 +13,7 @@ export default function OublieArt() {
           <div className="forgot_lock_body"><LockKeyhole size={42} strokeWidth={1.45} /></div>
           <span className="forgot_lock_spark"><Sparkles size={15} /></span>
         </div>
-        <div className="forgot_search" aria-hidden="true" />
+        <div className="forgot_search" />
         <div className="forgot_info forgot_info_top"><span><ShieldCheck size={15} /> Protection Mawid</span><strong>Votre compte est en sécurité.</strong></div>
         <div className="forgot_info forgot_info_bottom"><i /><span><strong>Récupération simple</strong><small>Un lien sécurisé, et vous êtes de retour.</small></span></div>
       </div>

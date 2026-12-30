@@ -44,8 +44,8 @@
   right: 0;
   bottom: 0;
   padding: 60px 14px 20px;
-  background: linear-gradient(transparent, rgba(27, 22, 51, 0.85));
-  color: #FFFFFF;
+  background: linear-gradient(transparent, var(--c_rgba_27_22_51_0p85));
+  color: var(--c_ffffff);
   text-align: center;
 }
 

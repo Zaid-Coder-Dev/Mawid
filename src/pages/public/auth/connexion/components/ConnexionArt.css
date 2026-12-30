@@ -49,9 +49,9 @@
   gap: 6px;
   width: min(280px, 62%);
   padding: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid var(--c_rgba_255_255_255_0p3);
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--c_rgba_255_255_255_0p12);
   backdrop-filter: blur(8px);
   animation: art_float 7s ease-in-out infinite alternate;
 }
@@ -98,14 +98,14 @@
 }
 
 .art_card_meta {
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--c_rgba_255_255_255_0p8);
   font-size: 13px;
 }
 
 .art_card_bar {
   height: 4px;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--c_rgba_255_255_255_0p2);
 }
 
 .art_card_bar div {

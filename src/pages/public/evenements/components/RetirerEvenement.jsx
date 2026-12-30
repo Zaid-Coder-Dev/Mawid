@@ -30,7 +30,7 @@ function RetirerEvenement(props) {
     <>
       {utilisateur && utilisateur.role === "administrateur" && props.event.statut !== "annule" && (
         <div className="retirer" onMouseLeave={() => setMenu(false)}>
-          <button className="retirer_dots" aria-label="Options" onClick={() => setMenu(!menu)}>
+          <button className="retirer_dots" onClick={() => setMenu(!menu)}>
             <MoreVertical size={18} />
           </button>
 

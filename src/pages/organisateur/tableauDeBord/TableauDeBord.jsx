@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import PageTitle from "../../../components/titles";
@@ -25,32 +25,19 @@ function TableauDeBord() {
   const evaluations = useSelector((state) => state.evaluations);
   const [periode, setPeriode] = useState("6m");
 
-  const mesEvenements = useMemo(
-    () =>
-      evenements.filter(
+  const mesEvenements = evenements.filter(
         (e) => Number(e.organisateurId) === Number(utilisateur.id)
-      ),
-    [evenements, utilisateur.id]
-  );
+      );
 
-  const mesInscriptions = useMemo(
-    () =>
-      inscriptions.filter((i) =>
+  const mesInscriptions = inscriptions.filter((i) =>
         mesEvenements.some((e) => Number(e.id) === Number(i.evenementId))
-      ),
-    [inscriptions, mesEvenements]
-  );
+      );
 
-  const confirmes = useMemo(
-    () => mesInscriptions.filter((i) => i.statut === "confirmee"),
-    [mesInscriptions]
-  );
+  const confirmes = mesInscriptions.filter((i) => i.statut === "confirmee");
 
   const totalInscrits = confirmes.length;
 
-  const revenus = useMemo(
-    () =>
-      mesEvenements.reduce(
+  const revenus = mesEvenements.reduce(
         (total, e) =>
           total +
           confirmes.filter(
@@ -58,9 +45,7 @@ function TableauDeBord() {
           ).length *
             e.prix,
         0
-      ),
-    [mesEvenements, confirmes]
-  );
+      );
 
   const aVenir = mesEvenements.filter(
     (e) => e.statut === "publie" || e.statut === "encours"
@@ -69,7 +54,7 @@ function TableauDeBord() {
     (e) => e.statut === "encours"
   ).length;
 
-  const noteMoyenne = useMemo(() => {
+  function calculer_noteMoyenne() {
     if (!evaluations.length) return "0,0";
     let somme = 0;
     let count = 0;
@@ -82,7 +67,8 @@ function TableauDeBord() {
     }
     if (count === 0) return "0,0";
     return (somme / count).toFixed(1).replace(".", ",");
-  }, [evaluations]);
+  }
+  const noteMoyenne = calculer_noteMoyenne();
 
   const presences = mesInscriptions.filter(
     (i) => i.presence === "present"
@@ -105,7 +91,7 @@ function TableauDeBord() {
     return new Date(date).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
   }
 
-  const donneesPeriode = useMemo(() => {
+  function calculer_donneesPeriode() {
     const maintenant = new Date();
 
     if (periode === "7j") {
@@ -157,12 +143,11 @@ function TableauDeBord() {
       }
       const labels = ["S1", "S2", "S3", "S4"];
       const valeurs = semaines.map(
-        ({ debut, fin }) =>
-          confirmes.filter((i) => {
-            if (!i.dateInscription) return false;
-            const d = new Date(i.dateInscription);
-            return d >= debut && d <= fin;
-          }).length
+        item => confirmes.filter((i) => {
+          if (!i.dateInscription) return false;
+          const d = new Date(i.dateInscription);
+          return d >= item.debut && d <= item.fin;
+        }).length
       );
       const prixMoyen = evenementPrixMoyen(mesEvenements);
       return {
@@ -215,21 +200,18 @@ function TableauDeBord() {
         value: v * prixMoyen,
       })),
     };
-  }, [periode, confirmes, mesEvenements]);
+  }
+  const donneesPeriode = calculer_donneesPeriode();
 
   const inscriptionsParPeriode = donneesPeriode.inscriptions;
   const revenusParPeriode = donneesPeriode.revenus;
 
-  const participantsParEvenement = useMemo(
-    () =>
-      mesEvenements.slice(0, 3).map((e) => ({
+  const participantsParEvenement = mesEvenements.slice(0, 3).map((e) => ({
         label: e.titre,
         value: confirmes.filter(
           (i) => Number(i.evenementId) === Number(e.id)
         ).length,
-      })),
-    [mesEvenements, confirmes]
-  );
+      }));
 
   return (
     <div className="dashboard_page">

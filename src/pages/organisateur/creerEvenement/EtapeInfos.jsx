@@ -34,6 +34,12 @@ function EtapeInfos(props) {
           onChange={(e) => props.onChange("lieu", e.target.value)}
         />
       </div>
+      <TextInput
+        label="Ville *"
+        placeholder="Ex. Tétouan"
+        value={props.formData.ville}
+        onChange={(e) => props.onChange("ville", e.target.value)}
+      />
       <TextArea
         label="Description"
         placeholder="Décrivez l'événement en quelques phrases"

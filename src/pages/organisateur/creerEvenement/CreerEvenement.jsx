@@ -31,6 +31,7 @@ function CreerEvenement() {
     titre: "",
     categorie: "Atelier",
     lieu: "",
+    ville: "",
     description: "",
     dateDebut: "",
     heureDebut: "09:00",
@@ -50,16 +51,22 @@ function CreerEvenement() {
       if (formData.imageUrl) URL.revokeObjectURL(formData.imageUrl);
 
       const url = value ? URL.createObjectURL(value) : null;
-      setFormData((prev) => ({ ...prev, image: value, imageUrl: url }));
+      setFormData((prev) => (Object.assign({}, prev, {
+        image: value,
+        imageUrl: url
+      })));
       return;
     }
-    setFormData((prev) => ({ ...prev, [field]: value }));
+    setFormData((prev) => (Object.assign({}, prev, {
+      [field]: value
+    })));
   }
 
   function infosCompletes() {
     return (
       formData.titre.trim() !== "" &&
       formData.lieu.trim() !== "" &&
+      formData.ville.trim() !== "" &&
       formData.dateDebut !== "" &&
       formData.dateFin !== ""
     );
@@ -67,7 +74,7 @@ function CreerEvenement() {
 
   function quitter() {
     if (!infosCompletes()) {
-      setMessage("Complétez le titre, le lieu et les dates pour enregistrer un brouillon.");
+      setMessage("Complétez le titre, le lieu, la ville et les dates pour enregistrer un brouillon.");
       return;
     }
     handleSubmit("brouillon");
@@ -102,7 +109,7 @@ function CreerEvenement() {
         dateDebut: formData.dateDebut + "T" + formData.heureDebut,
         dateFin: formData.dateFin + "T" + formData.heureFin,
         adresse: formData.lieu,
-        ville: formData.lieu.split(",")[0].trim(),
+        ville: formData.ville.trim(),
         capaciteMax: Number(formData.capacite),
         prix: formData.estGratuit ? 0 : Number(formData.prix),
         image: formData.imageUrl || "/images/evenements/" + formData.categorie.toLowerCase() + ".svg",
@@ -116,7 +123,9 @@ function CreerEvenement() {
     let sessionId = prochainId(sessions);
     let intervenantId = prochainId(intervenants);
     for (let i = 0; i < formData.sessions.length; i++) {
-      const session = { ...formData.sessions[i], evenementId: id };
+      const session = Object.assign({}, formData.sessions[i], {
+        evenementId: id
+      });
       const nom = (session.intervenant || "").trim();
       const personne = intervenants.find((item) => item.prenom + " " + item.nom === nom);
       let choisi = personne ? personne.id : null;

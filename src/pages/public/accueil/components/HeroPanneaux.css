@@ -18,12 +18,12 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(27, 22, 51, 0.43);
+  background: var(--c_rgba_27_22_51_0p43);
   transition: background 0.4s;
 }
 
 .panneau:hover::before {
-  background: rgba(27, 22, 51, 0.25);
+  background: var(--c_rgba_27_22_51_0p25);
 }
 
 .panneau_ouvert {
@@ -34,9 +34,9 @@
 .panneau_ouvert:hover::before {
   background: linear-gradient(
     to bottom,
-    rgba(27, 22, 51, 0.06) 20%,
-    rgba(27, 22, 51, 0.28) 53%,
-    rgba(27, 22, 51, 0.76) 100%
+    var(--c_rgba_27_22_51_0p06) 20%,
+    var(--c_rgba_27_22_51_0p28) 53%,
+    var(--c_rgba_27_22_51_0p76) 100%
   );
 }
 
@@ -46,11 +46,11 @@
   bottom: 24px;
   transform: translateX(-50%) rotate(180deg);
   writing-mode: vertical-rl;
-  color: #FFFFFF;
+  color: var(--c_ffffff);
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.22);
+  text-shadow: 0 1px 8px var(--c_rgba_0_0_0_0p22);
 }
 
 .panneau_ouvert .panneau_titre {
@@ -62,8 +62,8 @@
   left: 32px;
   right: 32px;
   bottom: 54px;
-  color: #FFFFFF;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.18);
+  color: var(--c_ffffff);
+  text-shadow: 0 1px 10px var(--c_rgba_0_0_0_0p18);
 }
 
 .panneau_details h2 {
@@ -94,14 +94,14 @@
   justify-content: center;
   width: 25px;
   height: 25px;
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--c_rgba_255_255_255_0p72);
   border-radius: 50%;
   transition: transform 0.25s, background 0.25s;
 }
 
 .panneau_ouvert:hover .panneau_indication span {
   transform: translateX(3px);
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--c_rgba_255_255_255_0p14);
 }
 
 @media (max-width: 768px) {

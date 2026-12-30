@@ -17,7 +17,6 @@ export default function publicRoutes() {
       <Route path="/mot-de-passe-oublie" element={<MotDePasseOublie />} />
       <Route path="/lien-envoye" element={<LienEnvoye />} />
       <Route path="/nouveau-mot-de-passe" element={<NouveauMotDePasse />} />
-      {/* ////////////////////////////////////////////////////////////// */}
       <Route path="/" element={<Accueil />} />
       <Route path="/evenements" element={<Evenements/>} />
       <Route path="/evenements/:id" element={<DetailEvenement />} />

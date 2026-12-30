@@ -21,7 +21,7 @@
 .sidebar:hover,
 .sidebar:focus-within {
   width: 232px;
-  box-shadow: 12px 0 32px rgba(27, 22, 51, 0.08);
+  box-shadow: 12px 0 32px var(--c_rgba_27_22_51_0p08);
 }
 
 .sidebar_logo {
@@ -87,7 +87,7 @@
   background: var(--indigo);
   color: var(--white);
   font-weight: 600;
-  box-shadow: 0 3px 10px rgba(91, 75, 217, 0.18);
+  box-shadow: 0 3px 10px var(--c_rgba_91_75_217_0p18);
 }
 
 .sidebar_item.active svg {
@@ -124,13 +124,13 @@
     overflow-y: hidden;
     border-right: none;
     border-top: 1px solid var(--line);
-    box-shadow: 0 -4px 20px rgba(27, 22, 51, 0.06);
+    box-shadow: 0 -4px 20px var(--c_rgba_27_22_51_0p06);
   }
 
   .sidebar:hover,
   .sidebar:focus-within {
     width: 100%;
-    box-shadow: 0 -4px 20px rgba(27, 22, 51, 0.06);
+    box-shadow: 0 -4px 20px var(--c_rgba_27_22_51_0p06);
   }
 
   .sidebar_logo {
@@ -221,7 +221,7 @@
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--white);
-  box-shadow: 0 8px 24px rgba(27, 22, 51, 0.12);
+  box-shadow: 0 8px 24px var(--c_rgba_27_22_51_0p12);
   white-space: nowrap;
   overflow: hidden;
 }

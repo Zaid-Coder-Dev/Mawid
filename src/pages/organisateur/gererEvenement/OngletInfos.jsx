@@ -2,7 +2,7 @@ import { Card } from "../../../components/cards";
 import { SecondaryButton } from "../../../components/buttons";
 import CarteApercuEvenement from "./CarteApercuEvenement";
 
-const val = (v) => ((v ?? "") !== "" ? v : "—");
+const val = (v) => (v !== undefined && v !== "") ? v : "—";
 
 const fmt = (d) =>
   d
@@ -14,36 +14,36 @@ const fmt = (d) =>
         .replace(",", " ·")
     : "—";
 
-function Champ({ label, children, full }) {
+function Champ(props) {
   return (
-    <div className={"detail_field" + (full ? " detail_field_full" : "")}>
-      <dt>{label}</dt>
-      <dd>{children}</dd>
+    <div className={"detail_field" + (props.full ? " detail_field_full" : "")}>
+      <dt>{props.label}</dt>
+      <dd>{props.children}</dd>
     </div>
   );
 }
 
-function Bloc({ title, onEdit, meta, children }) {
+function Bloc(props) {
   return (
     <Card>
       <div className="detail_block_head">
-        <h3 className="detail_block_title">{title}</h3>
-        {meta && <span className="detail_block_meta">{meta}</span>}
-        {onEdit && <SecondaryButton text="Modifier" onClick={onEdit} />}
+        <h3 className="detail_block_title">{props.title}</h3>
+        {props.meta && <span className="detail_block_meta">{props.meta}</span>}
+        {props.onEdit && <SecondaryButton text="Modifier" onClick={props.onEdit} />}
       </div>
-      {children}
+      {props.children}
     </Card>
   );
 }
 
-function Carte({ lat, lng }) {
-  if (!lat || !lng) return null;
+function Carte(props) {
+  if (!props.lat || !props.lng) return null;
   return (
     <div className="detail_map">
       <div className="detail_map_canvas"><span className="detail_map_pin" /></div>
       <div className="detail_map_footer">
-        <span>Position : {lat} · {lng}</span>
-        <a className="detail_map_link" href={`https://www.google.com/maps?q=${lat},${lng}`} target="_blank" rel="noreferrer">
+        <span>Position : {props.lat} · {props.lng}</span>
+        <a className="detail_map_link" href={`https://www.google.com/maps?q=${props.lat},${props.lng}`} target="_blank" rel="noreferrer">
           Itinéraire →
         </a>
       </div>
@@ -51,11 +51,11 @@ function Carte({ lat, lng }) {
   );
 }
 
-function ListeSessions({ sessions }) {
-  if (sessions.length === 0) return <p className="detail_field_hint">Aucune session programmée.</p>;
+function ListeSessions(props) {
+  if (props.sessions.length === 0) return <p className="detail_field_hint">Aucune session programmée.</p>;
   return (
     <ul className="detail_sessions">
-      {sessions.map((s) => (
+      {props.sessions.map((s) => (
         <li key={s.id} className="detail_session">
           <span className="detail_session_time">{val(s.debut)} – {val(s.fin)}</span>
           <span className="detail_session_body">
@@ -69,19 +69,17 @@ function ListeSessions({ sessions }) {
 }
 
 export default function OngletInfos(props) {
-  const { evenement: e, sessions, onEdit, onImage, onSessions } = props;
+  const hasImg = Boolean(props.evenement.image);
 
-  const hasImg = Boolean(e.image);
-
-  const duree = sessions.reduce((t, s) => {
+  const duree = props.sessions.reduce((t, s) => {
     if (!s.debut || !s.fin) return t;
     const [dh, dm] = s.debut.split(":").map(Number);
     const [fh, fm] = s.fin.split(":").map(Number);
     return t + (fh * 60 + fm) - (dh * 60 + dm);
   }, 0);
 
-  const meta = sessions.length
-    ? `${sessions.length} sessions · ${Math.floor(duree / 60)} h ${String(duree % 60).padStart(2, "0")}`
+  const meta = props.sessions.length
+    ? `${props.sessions.length} sessions · ${Math.floor(duree / 60)} h ${String(duree % 60).padStart(2, "0")}`
     : "";
 
   return (
@@ -99,12 +97,12 @@ export default function OngletInfos(props) {
 
       <Card>
         <div className="detail_preview_full">
-          <CarteApercuEvenement event={e} />
+          <CarteApercuEvenement event={props.evenement} />
           <div className="detail_image_meta">
             <span className="detail_image_file">
-              {hasImg ? e.image.split("/").pop() + " · 1200 × 675 px" : "Aucune image"}
+              {hasImg ? props.evenement.image.split("/").pop() + " · 1200 × 675 px" : "Aucune image"}
             </span>
-            <SecondaryButton text="Changer l'image" onClick={onImage} />
+            <SecondaryButton text="Changer l'image" onClick={props.onImage} />
           </div>
         </div>
       </Card>
@@ -112,38 +110,38 @@ export default function OngletInfos(props) {
       <div className="detail_infos_grid">
         <div className="detail_col">
 
-          <Bloc title="Informations de base" onEdit={() => onEdit("base")}>
+          <Bloc title="Informations de base" onEdit={() => props.onEdit("base")}>
             <dl className="detail_fields">
-              <Champ label="TITRE" full>{val(e.titre)}</Champ>
-              <Champ label="CATÉGORIE">{val(e.categorie)}</Champ>
-              <Champ label="STATUT">{val(e.statut === "publie" ? "Publié" : e.statut)}</Champ>
-              <Champ label="DESCRIPTION" full>{val(e.description)}</Champ>
+              <Champ label="TITRE" full>{val(props.evenement.titre)}</Champ>
+              <Champ label="CATÉGORIE">{val(props.evenement.categorie)}</Champ>
+              <Champ label="STATUT">{val(props.evenement.statut === "publie" ? "Publié" : props.evenement.statut)}</Champ>
+              <Champ label="DESCRIPTION" full>{val(props.evenement.description)}</Champ>
             </dl>
           </Bloc>
 
-          <Bloc title="Date et lieu" onEdit={() => onEdit("date")}>
+          <Bloc title="Date et lieu" onEdit={() => props.onEdit("date")}>
             <dl className="detail_fields detail_fields_inline">
-              <Champ label="Début">{fmt(e.dateDebut)}</Champ>
-              <Champ label="Fin">{fmt(e.dateFin)}</Champ>
-              <Champ label="Lieu ou adresse">{val(e.adresse)}</Champ>
-              <Champ label="Ville">{val(e.ville)}</Champ>
+              <Champ label="Début">{fmt(props.evenement.dateDebut)}</Champ>
+              <Champ label="Fin">{fmt(props.evenement.dateFin)}</Champ>
+              <Champ label="Lieu ou adresse">{val(props.evenement.adresse)}</Champ>
+              <Champ label="Ville">{val(props.evenement.ville)}</Champ>
             </dl>
-            <Carte lat={e.latitude} lng={e.longitude} />
+            <Carte lat={props.evenement.latitude} lng={props.evenement.longitude} />
           </Bloc>
 
         </div>
 
         <div className="detail_col">
 
-          <Bloc title="Prix et capacité" onEdit={() => onEdit("prix")}>
+          <Bloc title="Prix et capacité" onEdit={() => props.onEdit("prix")}>
             <dl className="detail_fields detail_fields_rows">
-              <Champ label="Prix">{val(e.prix)} MAD par personne</Champ>
-              <Champ label="Capacité">{val(e.capaciteMax)} places</Champ>
+              <Champ label="Prix">{val(props.evenement.prix)} MAD par personne</Champ>
+              <Champ label="Capacité">{val(props.evenement.capaciteMax)} places</Champ>
               <Champ label="Inscriptions">
-                {e.validationManuelle ? "Validation manuelle" : "Validation automatique"}
+                {props.evenement.validationManuelle ? "Validation manuelle" : "Validation automatique"}
               </Champ>
             </dl>
-            {e.validationManuelle && (
+            {props.evenement.validationManuelle && (
               <p className="detail_field_hint">
                 Vous acceptez ou refusez chaque demande avant qu'elle soit confirmée.
               </p>
@@ -151,8 +149,8 @@ export default function OngletInfos(props) {
           </Bloc>
 
           <Bloc title="Programme" meta={meta}>
-            <ListeSessions sessions={sessions} />
-            <button className="detail_link" onClick={onSessions}>
+            <ListeSessions sessions={props.sessions} />
+            <button className="detail_link" onClick={props.onSessions}>
               Voir et modifier les sessions →
             </button>
           </Bloc>

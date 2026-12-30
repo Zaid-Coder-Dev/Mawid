@@ -25,7 +25,7 @@ function Background(props) {
 
       <div className={'bg_wrap' + nuit}>
         <div className="bg_tile">
-          <svg className="bg_svg" aria-hidden="true">
+          <svg className="bg_svg">
             <defs>
               <radialGradient id={'bg_grad_i' + n}>
                 <stop offset="0" className="bg_stop_i" stopOpacity="0.3" />
@@ -36,7 +36,6 @@ function Background(props) {
                 <stop offset="1" className="bg_stop_c" stopOpacity="0" />
               </radialGradient>
 
-              {/* One tile, repeated over the whole page */}
               <pattern id={'bg_pattern' + n} width={tileWidth} height={tileHeight} patternUnits="userSpaceOnUse">
                 {blobs.map((b, i) => (
                   <circle key={'blob' + i} cx={b.x} cy={b.y} r={b.r} fill={'url(#bg_grad_' + b.c + n + ')'} />

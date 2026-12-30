@@ -26,7 +26,7 @@ function FormulaireProfil(props) {
     if (choisies.includes(valeur)) {
       setChoisies(choisies.filter((c) => c !== valeur));
     } else {
-      setChoisies([...choisies, valeur]);
+      setChoisies(choisies.concat(valeur));
     }
   }
 
@@ -45,8 +45,7 @@ function FormulaireProfil(props) {
     }
 
     dispatch(
-      modifierUtilisateur({
-        ...u,
+      modifierUtilisateur(Object.assign({}, u, {
         bio: bio.trim(),
         categoriesPreferees: choisies,
         loisirs: loisirs.split(',').map((l) => l.trim()).filter((l) => l !== ''),
@@ -55,8 +54,8 @@ function FormulaireProfil(props) {
         dateNaissance: naissance,
         ville: ville.trim(),
         email: emailPropre,
-        telephone: telephone.trim(),
-      })
+        telephone: telephone.trim()
+      }))
     );
     props.onFermer();
   }

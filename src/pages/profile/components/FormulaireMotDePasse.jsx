@@ -25,7 +25,9 @@ function FormulaireMotDePasse(props) {
       return;
     }
 
-    dispatch(modifierUtilisateur({ ...props.utilisateur, motDePasse: nouveau }));
+    dispatch(modifierUtilisateur(Object.assign({}, props.utilisateur, {
+      motDePasse: nouveau
+    })));
     props.onReussi();
   }
 

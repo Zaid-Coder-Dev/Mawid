@@ -1,25 +1,25 @@
 .auth_art_mail { display:grid; place-items:center; }
 .mail_visual { position:relative; width:min(560px,100%); height:min(470px,100%); }
-.mail_glow { position:absolute; width:350px; height:260px; left:50%; top:48%; border-radius:50%; background:rgba(255,255,255,.08); filter:blur(45px); transform:translate(-50%,-50%); }
+.mail_glow { position:absolute; width:350px; height:260px; left:50%; top:48%; border-radius:50%; background:var(--c_rgba_255_255_255_p08); filter:blur(45px); transform:translate(-50%,-50%); }
 .mail_caption { display:none; }
-.mail_envelope { position:absolute; left:50%; top:57%; width:min(410px,82%); height:260px; transform:translate(-50%,-50%); filter:drop-shadow(0 30px 40px rgba(8,5,37,.32)); }
-.mail_back { position:absolute; inset:0; border:1px solid rgba(255,255,255,.62); border-radius:20px; background:linear-gradient(145deg,#f2efff 0%,#d7d0fb 48%,#b9b0ed 100%); box-shadow:inset 0 2px 0 rgba(255,255,255,.8),inset 0 -12px 28px rgba(93,76,177,.12); }
-.mail_letter { position:absolute; z-index:1; left:28px; right:28px; top:-112px; height:205px; box-sizing:border-box; padding:19px 21px; border:1px solid rgba(255,255,255,.85); border-radius:18px; background:linear-gradient(145deg,#fff 0%,#f5f2ff 100%); box-shadow:0 15px 35px rgba(13,9,50,.16); color:#25213f; }
-.mail_letter_brand { display:flex; align-items:center; gap:7px; color:#6556c9; font-size:11px; font-weight:800; letter-spacing:.15em; }
-.mail_letter_brand span { width:9px; height:9px; border-radius:50%; background:#f0643c; }
+.mail_envelope { position:absolute; left:50%; top:57%; width:min(410px,82%); height:260px; transform:translate(-50%,-50%); filter:drop-shadow(0 30px 40px var(--c_rgba_8_5_37_p32)); }
+.mail_back { position:absolute; inset:0; border:1px solid var(--c_rgba_255_255_255_p62); border-radius:20px; background:linear-gradient(145deg,var(--c_f2efff) 0%,var(--c_d7d0fb) 48%,var(--c_b9b0ed) 100%); box-shadow:inset 0 2px 0 var(--c_rgba_255_255_255_p8),inset 0 -12px 28px var(--c_rgba_93_76_177_p12); }
+.mail_letter { position:absolute; z-index:1; left:28px; right:28px; top:-112px; height:205px; box-sizing:border-box; padding:19px 21px; border:1px solid var(--c_rgba_255_255_255_p85); border-radius:18px; background:linear-gradient(145deg,var(--c_fff) 0%,var(--c_f5f2ff) 100%); box-shadow:0 15px 35px var(--c_rgba_13_9_50_p16); color:var(--c_25213f); }
+.mail_letter_brand { display:flex; align-items:center; gap:7px; color:var(--c_6556c9); font-size:11px; font-weight:800; letter-spacing:.15em; }
+.mail_letter_brand span { width:9px; height:9px; border-radius:50%; background:var(--c_f0643c); }
 .mail_letter > strong { display:block; margin-top:14px; font-size:15px; }
 .mail_letter_code { display:flex; gap:7px; margin-top:13px; }
-.mail_letter_code i { display:grid; place-items:center; flex:1; min-width:0; height:34px; border:1px solid #e2def4; border-radius:9px; background:#f7f5ff; color:#6556c9; font-size:17px; font-style:normal; font-weight:700; }
-.mail_letter > small { display:block; margin-top:10px; color:#817b9a; font-size:10px; }
-.mail_flap { position:absolute; z-index:2; left:0; right:0; top:0; height:140px; border-radius:20px 20px 0 0; background:linear-gradient(155deg,#b9b0f3 0%,#8d80e2 55%,#7062d0 100%); clip-path:polygon(0 0,100% 0,50% 100%); filter:drop-shadow(0 5px 8px rgba(47,35,126,.12)); }
-.mail_front { position:absolute; z-index:3; inset:0; border:1px solid rgba(255,255,255,.76); border-radius:20px; background:linear-gradient(145deg,rgba(249,247,255,.99),rgba(224,219,250,.985) 55%,rgba(194,185,241,.99)); box-shadow:inset 0 2px 0 rgba(255,255,255,.92),inset 0 -15px 28px rgba(83,65,168,.14); }
-.mail_seal { position:absolute; z-index:4; left:50%; top:66%; display:grid; place-items:center; width:54px; height:54px; border-radius:50%; background:#f0643c; color:#fff; box-shadow:0 8px 20px rgba(73,39,105,.22); transform:translate(-50%,-50%); }
-.mail_sent { position:absolute; z-index:5; right:0; bottom:0; display:flex; align-items:center; gap:12px; padding:13px 16px; border:1px solid rgba(255,255,255,.23); border-radius:16px; background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.07)); box-shadow:0 16px 38px rgba(9,6,38,.2); backdrop-filter:blur(16px); color:#fff; }
-.mail_sent_check { display:grid; place-items:center; flex:0 0 28px; width:28px; height:28px; border-radius:50%; background:rgba(142,224,189,.22); color:#a9f2d0; }
+.mail_letter_code i { display:grid; place-items:center; flex:1; min-width:0; height:34px; border:1px solid var(--c_e2def4); border-radius:9px; background:var(--c_f7f5ff); color:var(--c_6556c9); font-size:17px; font-style:normal; font-weight:700; }
+.mail_letter > small { display:block; margin-top:10px; color:var(--c_817b9a); font-size:10px; }
+.mail_flap { position:absolute; z-index:2; left:0; right:0; top:0; height:140px; border-radius:20px 20px 0 0; background:linear-gradient(155deg,var(--c_b9b0f3) 0%,var(--c_8d80e2) 55%,var(--c_7062d0) 100%); clip-path:polygon(0 0,100% 0,50% 100%); filter:drop-shadow(0 5px 8px var(--c_rgba_47_35_126_p12)); }
+.mail_front { position:absolute; z-index:3; inset:0; border:1px solid var(--c_rgba_255_255_255_p76); border-radius:20px; background:linear-gradient(145deg,var(--c_rgba_249_247_255_p99),var(--c_rgba_224_219_250_p985) 55%,var(--c_rgba_194_185_241_p99)); box-shadow:inset 0 2px 0 var(--c_rgba_255_255_255_p92),inset 0 -15px 28px var(--c_rgba_83_65_168_p14); }
+.mail_seal { position:absolute; z-index:4; left:50%; top:66%; display:grid; place-items:center; width:54px; height:54px; border-radius:50%; background:var(--c_f0643c); color:var(--c_fff); box-shadow:0 8px 20px var(--c_rgba_73_39_105_p22); transform:translate(-50%,-50%); }
+.mail_sent { position:absolute; z-index:5; right:0; bottom:0; display:flex; align-items:center; gap:12px; padding:13px 16px; border:1px solid var(--c_rgba_255_255_255_p23); border-radius:16px; background:linear-gradient(135deg,var(--c_rgba_255_255_255_p18),var(--c_rgba_255_255_255_p07)); box-shadow:0 16px 38px var(--c_rgba_9_6_38_p2); backdrop-filter:blur(16px); color:var(--c_fff); }
+.mail_sent_check { display:grid; place-items:center; flex:0 0 28px; width:28px; height:28px; border-radius:50%; background:var(--c_rgba_142_224_189_p22); color:var(--c_a9f2d0); }
 .mail_sent strong,.mail_sent small { display:block; }
 .mail_sent strong { font-size:12px; }
-.mail_sent small { margin-top:3px; color:rgba(255,255,255,.72); font-size:10px; }
-.mail_sent > svg { margin-left:5px; color:#ffb28e; }
+.mail_sent small { margin-top:3px; color:var(--c_rgba_255_255_255_p72); font-size:10px; }
+.mail_sent > svg { margin-left:5px; color:var(--c_ffb28e); }
 @media(max-width:1100px) { .mail_visual { transform:scale(.88); } }
 @media(max-height:720px) { .mail_visual { transform:scale(.78); } }
 @media(prefers-reduced-motion:reduce) { .mail_letter,.mail_flap { animation:none; } }

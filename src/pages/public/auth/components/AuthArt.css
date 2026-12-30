@@ -19,48 +19,48 @@
   height: 340px;
   top: 9%;
   left: 13%;
-  background: radial-gradient(circle, rgba(255,255,255,.15), transparent 68%);
+  background: radial-gradient(circle, var(--c_rgba_255_255_255_p15), transparent 68%);
 }
 .auth_art::after {
   width: 290px;
   height: 290px;
   right: 2%;
   bottom: 1%;
-  background: radial-gradient(circle, rgba(240,100,60,.16), transparent 70%);
+  background: radial-gradient(circle, var(--c_rgba_240_100_60_p16), transparent 70%);
 }
 .auth_art_scene { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
 .auth_glass {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(255,255,255,.25);
+  border: 1px solid var(--c_rgba_255_255_255_p25);
   border-radius: 24px;
-  color: #fff;
-  background: linear-gradient(135deg, rgba(255,255,255,.19), rgba(255,255,255,.075));
-  box-shadow: 0 24px 65px rgba(13,9,43,.2), inset 0 1px 0 rgba(255,255,255,.2);
+  color: var(--c_fff);
+  background: linear-gradient(135deg, var(--c_rgba_255_255_255_p19), var(--c_rgba_255_255_255_p075));
+  box-shadow: 0 24px 65px var(--c_rgba_13_9_43_p2), inset 0 1px 0 var(--c_rgba_255_255_255_p2);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
-.auth_glass::before { content: ''; position: absolute; inset: 0; background: linear-gradient(125deg, rgba(255,255,255,.12), transparent 42%); pointer-events: none; }
+.auth_glass::before { content: ''; position: absolute; inset: 0; background: linear-gradient(125deg, var(--c_rgba_255_255_255_p12), transparent 42%); pointer-events: none; }
 .auth_glass_main { width: min(330px, 82%); padding: 24px; animation: auth_glass_float 8s ease-in-out infinite alternate; }
 .auth_glass_small { position: absolute; width: 190px; padding: 15px 17px; border-radius: 17px; animation: auth_glass_float 9s ease-in-out infinite alternate-reverse; }
 .auth_glass_top { top: 11%; right: 4%; }
 .auth_glass_bottom { bottom: 8%; left: 3%; }
-.auth_glass_label { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,.7); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
-.auth_glass_title { margin: 13px 0 7px; color: #fff; font-family: Poppins,sans-serif; font-size: 22px; font-weight: 650; line-height: 1.3; }
-.auth_glass_text { margin: 0; color: rgba(255,255,255,.72); font-size: 12px; line-height: 1.55; }
-.auth_glass_icon { display: grid; place-items: center; width: 43px; height: 43px; border: 1px solid rgba(255,255,255,.22); border-radius: 14px; background: rgba(255,255,255,.14); color: #fff; }
-.auth_glass_pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid rgba(255,255,255,.2); border-radius: 99px; background: rgba(255,255,255,.1); color: rgba(255,255,255,.88); font-size: 11px; }
-.auth_glass_line { height: 5px; overflow: hidden; margin-top: 14px; border-radius: 99px; background: rgba(255,255,255,.15); }
-.auth_glass_line span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#F0643C,#ffb28e); }
+.auth_glass_label { display: flex; align-items: center; gap: 8px; color: var(--c_rgba_255_255_255_p7); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.auth_glass_title { margin: 13px 0 7px; color: var(--c_fff); font-family: Poppins,sans-serif; font-size: 22px; font-weight: 650; line-height: 1.3; }
+.auth_glass_text { margin: 0; color: var(--c_rgba_255_255_255_p72); font-size: 12px; line-height: 1.55; }
+.auth_glass_icon { display: grid; place-items: center; width: 43px; height: 43px; border: 1px solid var(--c_rgba_255_255_255_p22); border-radius: 14px; background: var(--c_rgba_255_255_255_p14); color: var(--c_fff); }
+.auth_glass_pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--c_rgba_255_255_255_p2); border-radius: 99px; background: var(--c_rgba_255_255_255_p1); color: var(--c_rgba_255_255_255_p88); font-size: 11px; }
+.auth_glass_line { height: 5px; overflow: hidden; margin-top: 14px; border-radius: 99px; background: var(--c_rgba_255_255_255_p15); }
+.auth_glass_line span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,var(--c_f0643c),var(--c_ffb28e)); }
 .auth_glass_dots { display: flex; gap: 7px; margin-top: 17px; }
-.auth_glass_dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.38); }
-.auth_glass_dots i:first-child { background: #F0643C; }
-.auth_glass_rule { display: flex; align-items: center; gap: 9px; margin-top: 13px; color: rgba(255,255,255,.85); font-size: 12px; }
-.auth_glass_check { display: grid; place-items: center; flex: 0 0 19px; width: 19px; height: 19px; border: 1px solid rgba(255,255,255,.38); border-radius: 50%; background: rgba(255,255,255,.08); }
-.auth_glass_check.ok { border-color: #8ee0bd; background: rgba(71,190,140,.25); color: #baffdf; }
+.auth_glass_dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--c_rgba_255_255_255_p38); }
+.auth_glass_dots i:first-child { background: var(--c_f0643c); }
+.auth_glass_rule { display: flex; align-items: center; gap: 9px; margin-top: 13px; color: var(--c_rgba_255_255_255_p85); font-size: 12px; }
+.auth_glass_check { display: grid; place-items: center; flex: 0 0 19px; width: 19px; height: 19px; border: 1px solid var(--c_rgba_255_255_255_p38); border-radius: 50%; background: var(--c_rgba_255_255_255_p08); }
+.auth_glass_check.ok { border-color: var(--c_8ee0bd); background: var(--c_rgba_71_190_140_p25); color: var(--c_baffdf); }
 .auth_code { display: flex; gap: 8px; margin-top: 19px; }
-.auth_code span { display: grid; place-items: center; flex: 1; min-width: 0; height: 47px; border: 1px solid rgba(255,255,255,.23); border-radius: 11px; background: rgba(255,255,255,.13); color: #fff; font-size: 20px; font-weight: 650; }
-.auth_art_orbit { position: absolute; width: 390px; height: 390px; border: 1px solid rgba(255,255,255,.11); border-radius: 50%; box-shadow: 0 0 0 35px rgba(255,255,255,.025), 0 0 0 75px rgba(255,255,255,.018); }
+.auth_code span { display: grid; place-items: center; flex: 1; min-width: 0; height: 47px; border: 1px solid var(--c_rgba_255_255_255_p23); border-radius: 11px; background: var(--c_rgba_255_255_255_p13); color: var(--c_fff); font-size: 20px; font-weight: 650; }
+.auth_art_orbit { position: absolute; width: 390px; height: 390px; border: 1px solid var(--c_rgba_255_255_255_p11); border-radius: 50%; box-shadow: 0 0 0 35px var(--c_rgba_255_255_255_p025), 0 0 0 75px var(--c_rgba_255_255_255_p018); }
 @keyframes auth_glass_float { from { transform: translateY(5px) rotate(-1deg); } to { transform: translateY(-9px) rotate(1deg); } }
 @media (max-width: 1100px) { .auth_glass_small { width: 165px; } .auth_glass_top { right: 0; } .auth_glass_bottom { left: 0; } }
 @media (max-height: 700px) { .auth_art { inset-bottom: 90px; padding: 18px; } .auth_glass_main { padding: 19px; } .auth_glass_top { top: 5%; } .auth_glass_bottom { bottom: 3%; } }

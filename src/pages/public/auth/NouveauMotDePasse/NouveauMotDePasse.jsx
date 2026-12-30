@@ -39,7 +39,9 @@ export default function NouveauMotDePasse() {
       return;
     }
 
-    dispatch(connecter({ ...user, motDePasse: password }));
+    dispatch(connecter(Object.assign({}, user, {
+      motDePasse: password
+    })));
     navigate(`/${user.role}/dashboard`, { replace: true });
   }
 

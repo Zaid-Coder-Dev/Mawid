@@ -2,7 +2,7 @@ import { Mail, ShieldCheck, Sparkles, Check } from 'lucide-react';
 import '../../components/AuthArt.css';
 import './EnvoyeArt.css';
 
-export default function EnvoyeArt({ code = '' }) {
+export default function EnvoyeArt(props) {
   return (
     <div className="auth_art auth_art_mail">
       <div className="mail_visual">
@@ -12,7 +12,7 @@ export default function EnvoyeArt({ code = '' }) {
           <div className="mail_letter">
             <span className="mail_letter_brand"><span /> MAWID</span>
             <strong>Votre code de vérification</strong>
-            <div className="mail_letter_code">{[0,1,2,3,4,5].map((i) => <i key={i}>{code[i] || '•'}</i>)}</div>
+            <div className="mail_letter_code">{[0,1,2,3,4,5].map((i) => <i key={i}>{props.code[i] || '•'}</i>)}</div>
             <small>Validez votre adresse e-mail pour continuer.</small>
           </div>
           <div className="mail_back" />

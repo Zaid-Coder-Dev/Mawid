@@ -49,7 +49,7 @@ function OngletSessions(props) {
   }
 
   function ouvrirEdition(s) {
-    setCourante({ ...s });
+    setCourante(Object.assign({}, s));
     setEditMode(true);
     setErreur("");
     setPopup(true);
@@ -144,7 +144,9 @@ function OngletSessions(props) {
                 label="Titre de la session *"
                 value={courante.titre}
                 onChange={(e) =>
-                  setCourante({ ...courante, titre: e.target.value })
+                  setCourante(Object.assign({}, courante, {
+                    titre: e.target.value
+                  }))
                 }
                 placeholder="Ex. Base de données"
               />
@@ -154,14 +156,18 @@ function OngletSessions(props) {
                   label="Début *"
                   value={courante.debut}
                   onChange={(e) =>
-                    setCourante({ ...courante, debut: e.target.value })
+                    setCourante(Object.assign({}, courante, {
+                      debut: e.target.value
+                    }))
                   }
                 />
                 <TimeInput
                   label="Fin *"
                   value={courante.fin}
                   onChange={(e) =>
-                    setCourante({ ...courante, fin: e.target.value })
+                    setCourante(Object.assign({}, courante, {
+                      fin: e.target.value
+                    }))
                   }
                 />
               </div>
@@ -170,7 +176,9 @@ function OngletSessions(props) {
                 label="Salle"
                 value={courante.salle}
                 onChange={(e) =>
-                  setCourante({ ...courante, salle: e.target.value })
+                  setCourante(Object.assign({}, courante, {
+                    salle: e.target.value
+                  }))
                 }
                 placeholder="Ex. Salle 3"
               />
@@ -179,7 +187,9 @@ function OngletSessions(props) {
                 label="Intervenant"
                 value={courante.intervenant}
                 onChange={(e) =>
-                  setCourante({ ...courante, intervenant: e.target.value })
+                  setCourante(Object.assign({}, courante, {
+                    intervenant: e.target.value
+                  }))
                 }
                 placeholder="Nom de l'intervenant"
               />

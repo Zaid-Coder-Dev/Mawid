@@ -43,7 +43,6 @@ function HeroPanneaux() {
           }}
           role="button"
           tabIndex={0}
-          aria-label={index === numero ? "Voir les événements : " + item.nom : "Afficher la catégorie " + item.nom}
           onMouseEnter={() => setNumero(index)}
           onClick={() => activer(index, item.nom)}
           onKeyDown={(event) => {
@@ -60,7 +59,7 @@ function HeroPanneaux() {
               <p>{item.texte}</p>
               <div className="panneau_indication">
                 Explorer cette catégorie
-                <span aria-hidden="true">→</span>
+                <span>→</span>
               </div>
             </div>
           ) : null}

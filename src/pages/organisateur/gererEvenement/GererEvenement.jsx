@@ -19,10 +19,10 @@ import { Popup } from "../../../components/popups";
 import { cancelEvent, deleteEvent, updateEvent } from "../../../store/slices/evenements_slice";
 import "./GererEvenement.css";
 
-const val = (v) => (v ?? "") !== "" ? v : "—";
+const val = (v) => (v !== undefined && v !== "") ? v : "—";
 
 export default function GererEvenement() {
-  const { id } = useParams();
+  const params = useParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
@@ -45,7 +45,7 @@ export default function GererEvenement() {
   const [popupSupprimer, setPopupSupprimer] = useState(false);
 
   const e = evenements.find(
-    (x) => x.id === Number(id) && utilisateur && x.organisateurId === utilisateur.id
+    (x) => x.id === Number(params.id) && utilisateur && x.organisateurId === utilisateur.id
   );
 
   if (!e) {
@@ -78,7 +78,6 @@ export default function GererEvenement() {
     { value: "statistiques", label: "Statistiques" },
   ];
 
-  // un brouillon n'a ni inscrits, ni avis, ni statistiques
   if (estBrouillon) {
     onglets = onglets.filter((o) => ["apercu", "infos", "sessions"].includes(o.value));
   }
@@ -106,15 +105,17 @@ export default function GererEvenement() {
     }
     if (type === "prix") {
       setForm({
-        prix: e.prix ?? 0,
-        capaciteMax: e.capaciteMax ?? 0,
+        prix: e.prix || 0,
+        capaciteMax: e.capaciteMax || 0,
         validationManuelle: !!e.validationManuelle,
       });
     }
     setPopup(type);
   };
 
-  const setChamp = (k, v) => setForm((f) => ({ ...f, [k]: v }));
+  const setChamp = (k, v) => setForm((f) => (Object.assign({}, f, {
+    [k]: v
+  })));
 
   const choisirFichier = (ev) => {
     const file = ev.target.files[0];

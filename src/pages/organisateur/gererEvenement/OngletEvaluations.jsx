@@ -17,7 +17,10 @@ function OngletEvaluations(props) {
     .filter((e) => Number(e.evenementId) === Number(props.eventId))
     .map((e) => {
       const u = allUtilisateurs.find((x) => Number(x.id) === Number(e.participantId));
-      return { ...e, prenom: u ? u.prenom : "Inconnu", nom: u ? u.nom : "" };
+      return Object.assign({}, e, {
+        prenom: u ? u.prenom : "Inconnu",
+        nom: u ? u.nom : ""
+      });
     });
 
   const total = evaluations.length;

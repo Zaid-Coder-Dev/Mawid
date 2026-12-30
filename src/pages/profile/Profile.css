@@ -83,7 +83,7 @@
 }
 
 .profil_who span {
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--c_rgba_255_255_255_0p85);
   font-size: 14px;
 }
 

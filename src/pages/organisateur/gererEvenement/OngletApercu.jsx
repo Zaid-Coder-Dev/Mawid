@@ -4,7 +4,7 @@ import { StatusTag } from "../../../components/tags";
 import { PrimaryButton, SecondaryButton } from "../../../components/buttons";
 import { categories } from "../../../data/lists";
 
-const val = (v) => ((v ?? "") !== "" ? v : "—");
+const val = (v) => (v !== undefined && v !== "") ? v : "—";
 const fmt = (d) =>
   d
     ? new Date(d)
@@ -19,21 +19,20 @@ const fmt = (d) =>
     : "—";
 
 export default function OngletApercu(props) {
-  const { evenement: e, sessions, inscriptions, paiements, evaluations, onOuvrirOnglet } = props;
   const user = props.user;
 
-  const mesInscriptions = inscriptions.filter(
-    (i) => Number(i.evenementId) === Number(e.id)
+  const mesInscriptions = props.inscriptions.filter(
+    (i) => Number(i.evenementId) === Number(props.evenement.id)
   );
-  const mesPaiements = paiements.filter(
-    (p) => Number(p.evenementId) === Number(e.id)
+  const mesPaiements = props.paiements.filter(
+    (p) => Number(p.evenementId) === Number(props.evenement.id)
   );
-  const mesEvaluations = evaluations.filter(
-    (ev) => Number(ev.evenementId) === Number(e.id)
+  const mesEvaluations = props.evaluations.filter(
+    (ev) => Number(ev.evenementId) === Number(props.evenement.id)
   );
 
-  const insc = e.inscrits || 0;
-  const max = e.capaciteMax || 0;
+  const insc = props.evenement.inscrits || 0;
+  const max = props.evenement.capaciteMax || 0;
   const pct = max ? (insc / max) * 100 : 0;
   const left = max - insc;
 
@@ -55,7 +54,7 @@ export default function OngletApercu(props) {
     { label: "Refusées", value: mesInscriptions.filter((i) => i.statut === "refuse").length },
   ];
 
-  const couleur = categories.find((c) => c.value === e.categorie)?.couleur || "#9fd3dd";
+  const couleur = categories.find((c) => c.value === props.evenement.categorie).couleur;
 
   return (
     <div className="detail_blocks">
@@ -79,7 +78,7 @@ export default function OngletApercu(props) {
         </Card>
       )}
 
-      {e.statut !== "brouillon" && (
+      {props.evenement.statut !== "brouillon" && (
         <>
         <KpiStrip
           items={[
@@ -100,7 +99,7 @@ export default function OngletApercu(props) {
             },
             {
               label: "Sessions",
-              value: sessions.length,
+              value: props.sessions.length,
               hint: "programmées",
             },
           ]}
@@ -114,7 +113,7 @@ export default function OngletApercu(props) {
             </p>
             <PrimaryButton
               text="Voir les inscriptions"
-              onClick={() => onOuvrirOnglet("inscriptions")}
+              onClick={() => props.onOuvrirOnglet("inscriptions")}
             />
           </Card>
 
@@ -129,12 +128,12 @@ export default function OngletApercu(props) {
         </>
       )}
 
-      <Card title={`Programme (${sessions.length} sessions)`}>
-        {sessions.length === 0 ? (
+      <Card title={`Programme (${props.sessions.length} sessions)`}>
+        {props.sessions.length === 0 ? (
           <p className="detail_field_hint">Aucune session programmée.</p>
         ) : (
           <ul className="detail_sessions">
-            {sessions.slice(0, 4).map((s) => (
+            {props.sessions.slice(0, 4).map((s) => (
               <li key={s.id} className="detail_session">
                 <span className="detail_session_time">
                   {val(s.debut)} – {val(s.fin)}
@@ -151,7 +150,7 @@ export default function OngletApercu(props) {
         )}
         <SecondaryButton
           text="Voir toutes les sessions"
-          onClick={() => onOuvrirOnglet("sessions")}
+          onClick={() => props.onOuvrirOnglet("sessions")}
         />
       </Card>
 
@@ -159,27 +158,27 @@ export default function OngletApercu(props) {
         <div className="detail_fields detail_fields_inline">
           <div className="detail_field">
             <dt>Statut</dt>
-            <dd><StatusTag status={e.statut} /></dd>
+            <dd><StatusTag status={props.evenement.statut} /></dd>
           </div>
           <div className="detail_field">
             <dt>Catégorie</dt>
-            <dd>{val(e.categorie)}</dd>
+            <dd>{val(props.evenement.categorie)}</dd>
           </div>
           <div className="detail_field">
             <dt>Prix</dt>
-            <dd>{val(e.prix)} MAD</dd>
+            <dd>{val(props.evenement.prix)} MAD</dd>
           </div>
           <div className="detail_field">
             <dt>Validation</dt>
-            <dd>{e.validationManuelle ? "Manuelle" : "Automatique"}</dd>
+            <dd>{props.evenement.validationManuelle ? "Manuelle" : "Automatique"}</dd>
           </div>
           <div className="detail_field">
             <dt>Début</dt>
-            <dd>{fmt(e.dateDebut)}</dd>
+            <dd>{fmt(props.evenement.dateDebut)}</dd>
           </div>
           <div className="detail_field">
             <dt>Fin</dt>
-            <dd>{fmt(e.dateFin)}</dd>
+            <dd>{fmt(props.evenement.dateFin)}</dd>
           </div>
         </div>
       </Card>

@@ -50,19 +50,18 @@ function CarteProfil() {
     if (choisies.includes(valeur)) {
       setChoisies(choisies.filter((c) => c !== valeur));
     } else {
-      setChoisies([...choisies, valeur]);
+      setChoisies(choisies.concat(valeur));
     }
   }
 
   function enregistrer() {
     dispatch(
-      modifierUtilisateur({
-        ...utilisateur,
+      modifierUtilisateur(Object.assign({}, utilisateur, {
         photo: photo,
         bio: bio.trim(),
         loisirs: loisirs.split(',').map((l) => l.trim()).filter((l) => l !== ''),
-        categoriesPreferees: choisies,
-      })
+        categoriesPreferees: choisies
+      }))
     );
     setModification(false);
   }

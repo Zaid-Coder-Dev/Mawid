@@ -1,11 +1,10 @@
 export function versPage(session, intervenants) {
   const personne = intervenants.find((item) => item.id === session.intervenantId);
-  return {
-    ...session,
+  return Object.assign({}, session, {
     debut: session.heureDebut,
     fin: session.heureFin,
-    intervenant: personne ? personne.prenom + " " + personne.nom : "",
-  };
+    intervenant: personne ? personne.prenom + " " + personne.nom : ""
+  });
 }
 
 export function versStore(session, id, date, intervenantId) {

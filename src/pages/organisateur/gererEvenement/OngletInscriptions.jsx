@@ -22,12 +22,11 @@ function OngletInscriptions(props) {
       const u = allUtilisateurs.find(
         (x) => Number(x.id) === Number(i.participantId)
       );
-      return {
-        ...i,
+      return Object.assign({}, i, {
         prenom: u ? u.prenom : "Inconnu",
         nom: u ? u.nom : "",
-        email: u ? u.email : "",
-      };
+        email: u ? u.email : ""
+      });
     });
 
   const onglets = [

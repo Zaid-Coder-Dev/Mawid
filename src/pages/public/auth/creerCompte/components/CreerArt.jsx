@@ -19,13 +19,11 @@ export default function CreerArt() {
           <span className="create_visual_count">04 univers</span>
         </div>
         <div className="create_category_grid">
-          {categories.map(({ nom, icon: Icon, couleur }, index) => (
-            <div className={'create_category_tile create_' + couleur} key={nom} style={{ '--tile-index': index }}>
-              <span className="create_category_icon"><Icon size={25} strokeWidth={1.7} /></span>
-              <span className="create_category_name">{nom}</span>
-              <span className="create_category_number">0{index + 1}</span>
-            </div>
-          ))}
+          {categories.map((item, index) => (<div className={'create_category_tile create_' + item.couleur} key={item.nom} style={{ '--tile-index': index }}>
+            <span className="create_category_icon"><item.icon size={25} strokeWidth={1.7} /></span>
+            <span className="create_category_name">{item.nom}</span>
+            <span className="create_category_number">0{index + 1}</span>
+          </div>))}
         </div>
         <div className="create_visual_footer">
           <span className="create_people"><i /><i /><i /><i /></span>

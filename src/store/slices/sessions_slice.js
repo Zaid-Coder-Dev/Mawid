@@ -8,11 +8,16 @@ const sessionsSlice = createSlice({
   initialState: db.sessions,
   reducers: {
     addSession(state, action) {
-      const id = state.length
-        ? Math.max(...state.map((s) => s.id)) + 1
-        : 1;
+      let id = 1;
+      for (let i = 0; i < state.length; i++) {
+        if (state[i].id >= id) {
+          id = state[i].id + 1;
+        }
+      }
 
-      state.push({ ...action.payload, id });
+      state.push(Object.assign({}, action.payload, {
+        id
+      }));
     },
     updateSession(state, action) {
       for (let i = 0; i < state.length; i++) {

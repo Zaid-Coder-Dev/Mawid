@@ -45,15 +45,14 @@ function CarteInfos() {
     }
 
     dispatch(
-      modifierUtilisateur({
-        ...utilisateur,
+      modifierUtilisateur(Object.assign({}, utilisateur, {
         prenom: prenom.trim(),
         nom: nom.trim(),
         dateNaissance: naissance,
         ville: ville.trim(),
         email: emailPropre,
-        telephone: telephone.trim(),
-      })
+        telephone: telephone.trim()
+      }))
     );
     setModification(false);
   }

@@ -16,41 +16,41 @@
 }
 
 .btn_primary {
-  background: #5B4BD9;
-  color: #FFFFFF;
-  box-shadow: 0 3px 8px rgba(91, 75, 217, 0.16);
+  background: var(--c_5b4bd9);
+  color: var(--c_ffffff);
+  box-shadow: 0 3px 8px var(--c_rgba_91_75_217_0p16);
 }
 
 .btn_primary:hover {
-  background: #4938C4;
-  box-shadow: 0 4px 12px rgba(91, 75, 217, 0.24);
+  background: var(--c_4938c4);
+  box-shadow: 0 4px 12px var(--c_rgba_91_75_217_0p24);
 }
 
 .btn_secondary {
-  background: #F0EDFF;
-  color: #5142C5;
-  box-shadow: inset 0 0 0 1px #D8D1FF;
+  background: var(--c_f0edff);
+  color: var(--c_5142c5);
+  box-shadow: inset 0 0 0 1px var(--c_d8d1ff);
 }
 
 .btn_secondary:hover {
-  background: #E5DFFF;
-  box-shadow: inset 0 0 0 1px #C6BBFF;
+  background: var(--c_e5dfff);
+  box-shadow: inset 0 0 0 1px var(--c_c6bbff);
 }
 
 .btn_danger {
-  background: #FCE8E1;
-  color: #C34D36;
-  box-shadow: inset 0 0 0 1px #F3C5B9;
+  background: var(--c_fce8e1);
+  color: var(--c_c34d36);
+  box-shadow: inset 0 0 0 1px var(--c_f3c5b9);
 }
 
 .btn_danger:hover {
-  background: #F7D8CE;
-  box-shadow: inset 0 0 0 1px #EBAF9F;
+  background: var(--c_f7d8ce);
+  box-shadow: inset 0 0 0 1px var(--c_ebaf9f);
 }
 
 .btn:disabled {
-  background: #E8E5EE;
-  color: #9691A3;
+  background: var(--c_e8e5ee);
+  color: var(--c_9691a3);
   box-shadow: none;
   cursor: not-allowed;
   transform: none;
@@ -71,13 +71,13 @@
 }
 
 .iconbtn:hover {
-  background: #F0EDFF;
-  color: #5142C5;
+  background: var(--c_f0edff);
+  color: var(--c_5142c5);
 }
 
 .btn:focus-visible,
 .iconbtn:focus-visible {
-  outline: 3px solid #7568E8;
+  outline: 3px solid var(--c_7568e8);
   outline-offset: 2px;
 }
 

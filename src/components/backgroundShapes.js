@@ -1,6 +1,3 @@
-// Positions of the background shapes inside one tile of 1400 x 1800.
-// c = color: i (indigo), c (coral), d (deep indigo). o = opacity. a = angle.
-// Shapes were placed so they never touch each other, even across the tile edges.
 
 export const tileWidth = 1400;
 export const tileHeight = 1800;

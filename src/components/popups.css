@@ -5,7 +5,7 @@
   display: grid;
   place-items: center;
   padding: 24px;
-  background: rgba(27, 22, 51, 0.4);
+  background: var(--c_rgba_27_22_51_0p4);
 }
 
 .dialog {
@@ -19,7 +19,7 @@
   border: 1px solid var(--line);
   border-radius: 20px;
   background: var(--white);
-  box-shadow: 0 24px 64px rgba(27, 22, 51, 0.18);
+  box-shadow: 0 24px 64px var(--c_rgba_27_22_51_0p18);
 }
 
 .dialog_title {
@@ -45,7 +45,7 @@
   position: fixed;
   inset: 0;
   z-index: 20;
-  background: rgba(27, 22, 51, 0.3);
+  background: var(--c_rgba_27_22_51_0p3);
 }
 
 .drawer {
@@ -64,7 +64,7 @@
   border: 1px solid var(--line);
   border-radius: 20px 0 0 20px;
   background: var(--white);
-  box-shadow: -12px 0 32px rgba(27, 22, 51, 0.1);
+  box-shadow: -12px 0 32px var(--c_rgba_27_22_51_0p1);
   animation: drawer-in 0.2s ease-out;
 }
 

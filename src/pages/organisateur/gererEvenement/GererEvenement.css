@@ -186,13 +186,13 @@
 
 .detail_image_placeholder {
   background-image:
-    radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.35) 0, transparent 38%),
-    radial-gradient(circle at 12% 85%, rgba(255, 255, 255, 0.18) 0, transparent 32%),
+    radial-gradient(circle at 88% 18%, var(--c_rgba_255_255_255_0p35) 0, transparent 38%),
+    radial-gradient(circle at 12% 85%, var(--c_rgba_255_255_255_0p18) 0, transparent 32%),
     linear-gradient(
       120deg,
-      var(--glass, #9fd3dd) 0%,
-      color-mix(in srgb, var(--glass, #9fd3dd) 82%, #ffffff 18%) 55%,
-      color-mix(in srgb, var(--glass, #9fd3dd) 70%, #000000 10%) 100%
+      var(--glass, var(--c_9fd3dd)) 0%,
+      color-mix(in srgb, var(--glass, var(--c_9fd3dd)) 82%, var(--c_ffffff) 18%) 55%,
+      color-mix(in srgb, var(--glass, var(--c_9fd3dd)) 70%, var(--c_000000) 10%) 100%
     );
   background-size: cover;
   background-position: center;
@@ -257,8 +257,8 @@
   position: relative;
   height: 140px;
   background:
-    linear-gradient(90deg, #f5e9c8 0 8%, transparent 8%),
-    linear-gradient(#eef3ee, #e3ece6);
+    linear-gradient(90deg, var(--c_f5e9c8) 0 8%, transparent 8%),
+    linear-gradient(var(--c_eef3ee), var(--c_e3ece6));
 }
 
 .detail_map_pin {
@@ -268,10 +268,10 @@
   width: 18px;
   height: 18px;
   background: var(--coral);
-  border: 3px solid #fff;
+  border: 3px solid var(--c_fff);
   border-radius: 50% 50% 50% 0;
   transform: translate(-50%, -50%) rotate(-45deg);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, .15);
+  box-shadow: 0 4px 10px var(--c_rgba_0_0_0_p15);
 }
 
 .detail_map_footer {
@@ -540,7 +540,7 @@
 .org_dialog_overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--c_rgba_0_0_0_0p5);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -554,7 +554,7 @@
   width: min(560px, 92vw);
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 40px var(--c_rgba_0_0_0_0p25);
   z-index: 1001;
 }
 
@@ -718,7 +718,7 @@
 }
 .detail_alert_info .detail_alert_icon {
   background: var(--indigo);
-  color: #fff;
+  color: var(--c_fff);
 }
 
 .detail_alert_warning {
@@ -728,7 +728,7 @@
 }
 .detail_alert_warning .detail_alert_icon {
   background: var(--coral);
-  color: #fff;
+  color: var(--c_fff);
 }
 
 .detail_alert_danger {
@@ -738,7 +738,7 @@
 }
 .detail_alert_danger .detail_alert_icon {
   background: var(--danger);
-  color: #fff;
+  color: var(--c_fff);
 }
 
 .detail_tab {

@@ -20,7 +20,7 @@
   right: 0;
   z-index: 1;
   height: 45%;
-  background: linear-gradient(rgba(27, 22, 51, 0.78), transparent);
+  background: linear-gradient(var(--c_rgba_27_22_51_0p78), transparent);
   pointer-events: none;
 }
 
@@ -44,8 +44,8 @@
   font-family: Fraunces, Georgia, serif;
   font-size: clamp(30px, 3.2vw, 46px);
   line-height: 1.1;
-  color: #FFFFFF;
-  text-shadow: 0 2px 14px rgba(27, 22, 51, 0.25);
+  color: var(--c_ffffff);
+  text-shadow: 0 2px 14px var(--c_rgba_27_22_51_0p25);
 }
 
 .public_layout:has(.hero) .public_nav {
@@ -55,7 +55,7 @@
 
 .public_layout:has(.hero) .public_logo,
 .public_layout:has(.hero) .public_links a {
-  color: #FFFFFF;
+  color: var(--c_ffffff);
 }
 
 .hero .panneaux {
@@ -64,16 +64,16 @@
   height: 100%;
   mask-image: linear-gradient(
     to bottom,
-    #000000 0%,
-    #000000 76%,
-    rgba(0, 0, 0, 0.72) 88%,
+    var(--c_000000) 0%,
+    var(--c_000000) 76%,
+    var(--c_rgba_0_0_0_0p72) 88%,
     transparent 100%
   );
   -webkit-mask-image: linear-gradient(
     to bottom,
-    #000000 0%,
-    #000000 76%,
-    rgba(0, 0, 0, 0.72) 88%,
+    var(--c_000000) 0%,
+    var(--c_000000) 76%,
+    var(--c_rgba_0_0_0_0p72) 88%,
     transparent 100%
   );
 }
